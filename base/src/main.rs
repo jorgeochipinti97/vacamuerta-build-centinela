@@ -326,12 +326,17 @@ async fn hablar(a: &App, texto: &str) -> u64 {
         return id;
     }
     let path = std::env::temp_dir().join(format!("copiloto_{id}.wav"));
-    let _ = tokio::process::Command::new("say")
-        .args(["-v", "Paulina", "-o"])
-        .arg(&path)
-        .args(["--file-format=WAVE", "--data-format=LEI16@22050", texto])
-        .status()
-        .await;
+    // macOS: voz del sistema. Linux (servidor): espeak-ng, mismo formato (WAV 22050 Hz, 16 bits, mono)
+    let mut voz = if cfg!(target_os = "macos") {
+        let mut c = tokio::process::Command::new("say");
+        c.args(["-v", "Paulina", "-o"]).arg(&path).args(["--file-format=WAVE", "--data-format=LEI16@22050", texto]);
+        c
+    } else {
+        let mut c = tokio::process::Command::new("espeak-ng");
+        c.args(["-v", "es-419", "-s", "155", "-w"]).arg(&path).arg(texto);
+        c
+    };
+    let _ = voz.status().await;
     let bytes = tokio::fs::read(&path).await.unwrap_or_default();
     let _ = tokio::fs::remove_file(&path).await;
     a.audios.lock().unwrap().insert(id, bytes);
