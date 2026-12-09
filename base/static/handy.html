@@ -117,7 +117,7 @@ function avanzar(ms){const L=PASOS[lista];if(paso<L.length-1){const l=lista,n=pa
 $('cprev').onclick=()=>{if(paso>0){paso--;cue()}};$('cnext').onclick=()=>{if(paso<PASOS[lista].length-1){paso++;cue()}};
 $('ctabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;lista=b.dataset.l;paso=0;cue()};
 cue();
-let pressed=false,baseTx=false,quien='martin',ctx,stream,proc,src,chunks=[],rec=false,busy=false;
+let txAt=0,pressed=false,baseTx=false,quien='martin',ctx,stream,proc,src,chunks=[],rec=false,busy=false;
 function quienes(){fetch('/api/estado').then(r=>r.json()).then(e=>{let ks=Object.keys(e.personas||{});if(!ks.includes(quien))quien=ks[0];ks=[quien,...ks.filter(k=>k!==quien)];
   $('who').innerHTML=ks.map(k=>'<button data-k="'+k+'" aria-pressed="'+(k===quien)+'">'+e.personas[k].nombre+'</button>').join('')})}
 quienes();
@@ -126,7 +126,7 @@ $('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;quien=b.dat
 
 async function audioInit(){
   if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)()}
-  if(ctx.state==='suspended')await ctx.resume();
+  if(ctx.state!=='running'){try{await ctx.resume()}catch(_){}}
   if(!stream){
     stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
     src=ctx.createMediaStreamSource(stream);
@@ -175,7 +175,7 @@ async function radioPlay(id){
 }
 async function down(e){
   e.preventDefault();if(busy||rec||pressed)return;
-  if(baseTx){$('st').textContent='CANAL OCUPADO';$('base').textContent='La base está transmitiendo. Esperá que termine.';return}
+  if(baseTx&&Date.now()-txAt<16000){$('st').textContent='CANAL OCUPADO';$('base').textContent='La base está transmitiendo. Esperá que termine.';return}
   try{await audioInit()}catch(err){$('base').textContent='Sin permiso de micrófono: '+err.message;return}
   chunks=[];pressed=true;beep(ctx.currentTime,900,.06);setTimeout(()=>{if(pressed)rec=true},140);
   fetch('/api/cos',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({quien,on:true})});
@@ -185,7 +185,7 @@ async function up(e){
   e&&e.preventDefault();if(!pressed)return;pressed=false;rec=false;$('lvl').style.width='0';
   $('ptt').classList.remove('tx');noise(ctx.currentTime,.2,.3);
   await fetch('/api/cos',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({quien,on:false})});
-  const blob=await wav(chunks,ctx.sampleRate);if(blob.size<24000){$('st').textContent='LISTO';return}
+  const blob=await wav(chunks,ctx.sampleRate);if(blob.size<24000){$('st').textContent='LISTO';$('base').textContent='No se grabó. Mantené apretado HABLAR y repetí.';try{stream.getTracks().forEach(t=>t.stop());proc.disconnect();src.disconnect()}catch(_){}stream=null;return}
   busy=true;$('ptt').classList.add('busy');$('st').textContent='BASE PROCESANDO';$('base').textContent='…';
   try{
     const r=await (await fetch('/api/ptt?quien='+quien,{method:'POST',body:blob})).json();
@@ -209,12 +209,12 @@ function bipUp(e){e&&e.preventDefault();if(!bipOn)return;bipOn=false;bp.classLis
 bp.addEventListener('pointerdown',bipDown);bp.addEventListener('pointerup',bipUp);bp.addEventListener('pointerleave',bipUp);bp.addEventListener('pointercancel',bipUp);
 
 const es=new EventSource('/api/events');
-es.onopen=()=>$('link').textContent='BASE CONECTADA';
+es.onopen=()=>{baseTx=false;$('link').textContent='BASE CONECTADA'};
 es.onerror=()=>$('link').textContent='SIN BASE';
 $('bsup').onclick=()=>{$('bsup').hidden=true;fetch('/api/supervisor',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({quien})})};
 es.onmessage=m=>{const v=JSON.parse(m.data);
   if(v.tipo==='datos')quienes();
-  if(v.tipo==='pines'){baseTx=v.ptt;const ocup=v.ptt||(v.actividad&&v.quien!==quien);$('link').textContent=v.ptt?'BASE TRANSMITIENDO':ocup?'CANAL OCUPADO':'BASE CONECTADA';$('link').style.color=ocup?'#ffb020':''}
+  if(v.tipo==='pines'){baseTx=v.ptt;if(v.ptt)txAt=Date.now();const ocup=v.ptt||(v.actividad&&v.quien!==quien);$('link').textContent=v.ptt?'BASE TRANSMITIENDO':ocup?'CANAL OCUPADO':'BASE CONECTADA';$('link').style.color=ocup?'#ffb020':''}
   if(v.tipo==='tx'&&(v.para===quien||v.para==='todos')){
     if(v.para==='todos'||v.decision==='REPASO'||(v.decision||'').startsWith('SUPERVISOR')){if((v.decision||'').startsWith('SUPERVISOR'))$('bsup').hidden=true;$('base').textContent='Base: '+v.texto;$('dec').textContent=v.decision;$('dec').className='dec '+v.decision;$('dec').hidden=false}
     const sigue=v.para===quien&&!['REPETIR','CONFIRMAR','REPASO'].includes(v.decision);
