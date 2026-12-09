@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datos de la locación · Centinela</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("tema")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+<link rel="stylesheet" href="/kit.css">
+</head>
+<body>
+<div id="lock" hidden><b>Centinela · Administración</b><p>Ingresá el PIN que muestra la PC de la base al arrancar.</p><input id="pin" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn save" id="pinok" style="position:static">Entrar</button><span id="lockerr"></span></div>
+<header>
+  <div class="top">
+    <a class="back" href="/" id="back">← CONSOLA</a>
+    <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M7.4 7.4a6.5 6.5 0 0 0 0 9.2M16.6 7.4a6.5 6.5 0 0 1 0 9.2M4.2 4.2a11 11 0 0 0 0 15.6M19.8 4.2a11 11 0 0 1 0 15.6"/></svg>Centinela <span>Administración · Locación 3</span></div>
+    <div class="sp"></div>
+    <span id="st">Cargando…</span>
+    <button class="btn" id="iab" aria-pressed="true">Asistente</button>
+    <button class="btn ic" id="thm" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+    <button class="btn save" id="save" disabled>Guardar</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <i id="tind" aria-hidden="true"></i>
+    <button class="tab" data-t="conversaciones" aria-selected="true">Conversaciones<small id="nc"></small></button>
+    <button class="tab" data-t="permisos" aria-selected="false">Permisos de hoy<small id="np"></small></button>
+    <button class="tab" data-t="turno" aria-selected="false">Turno</button>
+    <button class="tab" data-t="personas" aria-selected="false">Personas<small id="npe"></small></button>
+    <button class="tab" data-t="catalogos" aria-selected="false">Catálogos</button>
+  </nav>
+</header>
+
+<div class="shell">
+<main>
+  <div id="errs"><b>No se guardó. Corregí esto:</b><ul id="errl"></ul></div>
+  <div id="view"></div>
+</main>
+<aside id="ia" aria-label="Asistente">
+<div class="ia-in">
+  <div class="ia-h"><h2>Asistente</h2><small id="iamot"></small><button class="btn ic" id="iax" type="button" aria-label="Cerrar el asistente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg></button></div>
+  <div class="ia-m" id="iam" aria-live="polite"></div>
+  <form class="ia-f" id="iaf"><input id="iaq" placeholder="Preguntá sobre las conversaciones" autocomplete="off" aria-label="Pregunta"><button class="btn save">Enviar</button></form>
+</div>
+</aside>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=x=>String(x).padStart(2,'0');
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'persona';
+const isoDT=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const isoD=d=>isoDT(d).slice(0,10);
+let D=null,tab='conversaciones',PIN=localStorage.getItem('pin')||'';
+
+// acceso a datos por ruta "a.b.0.c"
+const get=p=>p.split('.').reduce((o,k)=>o?.[k],D);
+function set(p,v){const ks=p.split('.'),last=ks.pop();const o=ks.reduce((o,k)=>o[k]??=({}),D);o[last]=v}
+function dirty(){$('st').textContent='Cambios sin guardar';$('st').className='dirty';$('save').disabled=false}
+
+const inp=(p,label,o={})=>`<label class="f"><span>${label}${o.src?` <em class="src">· ${o.src}</em>`:''}</span><input data-p="${p}" ${o.t?`type="${o.t}"`:''} ${o.k?`data-k="${o.k}"`:''} ${o.cls?`class="${o.cls}"`:''} ${o.list?`list="${o.list}"`:''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.min!=null?`min="${o.min}" max="${o.max}"`:''} value="${esc(o.k==='list'?(get(p)||[]).join(', '):get(p))}"></label>`;
+const sel=(p,label,opts,o={})=>`<label class="f"><span>${label}${o.src?` <em class="src">· ${o.src}</em>`:''}</span><select data-p="${p}">${opts.map(([v,t])=>`<option value="${esc(v)}" ${String(get(p)??'')===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const sw=(p,label)=>`<label class="sw"><input type="checkbox" data-p="${p}" data-k="bool" ${get(p)?'checked':''}><span></span>${label}</label>`;
+const chips=(p,opts)=>`<div class="chips">${opts.map(([v,t,crit])=>`<span class="chip ${crit?'crit':''} ${(get(p)||[]).includes(v)?'on':''}" data-tog="${p}" data-v="${esc(v)}">${esc(t)}</span>`).join('')}</div>`;
+const del=p=>`<button class="btn x" data-del="${p}" title="Quitar">✕</button>`;
+
+const mans=()=>D.catalogos.maniobras;
+const manOpts=()=>mans().map(m=>[m.codigo,m.nombre,m.critica]);
+const pers=()=>Object.entries(D.personas);
+
+function capEstado(c){const def=D.catalogos.capacitaciones.find(x=>x.codigo===c.codigo);if(!def||!c.fecha)return['no','SIN DATO'];
+  const v=new Date(c.fecha+'T00:00');v.setMonth(v.getMonth()+(def.vigencia_meses||12));const dias=Math.floor((v-new Date())/864e5);
+  return dias<0?['no','VENCIDA']:dias<30?['wa','VENCE '+isoD(v)]:['ok','HASTA '+isoD(v)]}
+
+const V={
+permisos:()=>`<p class="intro"><b>El papel del permiso, pasado a datos.</b> <b>Lo carga quien emite el permiso</b> (supervisor de la operadora o jefe de equipo); nadie se emite un permiso a sí mismo (HSG250 §26). La base solo responde "sí" si la persona figura como ejecutante de un permiso <b>activo</b>, vigente, que incluye esa maniobra y es para ese lugar. Campos según la Ficha Técnica SRT de la actividad petrolera, las Reglas de Oro (SRT · Neuquén · sindicato) y HSG250.</p>
+<section class="card"><div class="h"><h2>Permisos de trabajo</h2><button class="btn" data-add="permiso">+ Nuevo permiso</button></div>
+${D.permisos.map((pm,i)=>{const P='permisos.'+i,vig=mans().filter(m=>pm.maniobras.includes(m.codigo)).some(m=>m.requiere_vigia);return`
+<div class="item ${pm.estado==='activo'?'':'off'}">
+ <div class="grid">
+  ${inp(P+'.numero','Número',{cls:'id',ph:'PT-0000'})}
+  ${sel(P+'.estado','Estado',[['borrador','Borrador'],['activo','Activo'],['suspendido','Suspendido'],['cerrado','Cerrado']],{src:'HSG250'})}
+  ${inp(P+'.tipo','Tipo',{ph:'frío, caliente, confinado…'})}
+  ${inp(P+'.lugar','Lugar',{list:'lugares',ph:'ej. tanque 4'})}
+  ${inp(P+'.desde','Desde',{t:'datetime-local'})}
+  ${inp(P+'.hasta','Hasta',{t:'datetime-local'})}
+ </div>
+ <div class="grid w">${inp(P+'.tarea','Tarea',{ph:'qué se hace'})}${sel(P+'.emisor','Emitió y firmó',[['','— elegir —'],...pers().filter(([k])=>!pm.ejecutantes.includes(k)).map(([k,p])=>[k,p.nombre+' · '+p.puesto])],{src:'HSG250 §26'})}</div>
+ <div><div class="lbl" style="margin-bottom:6px">Maniobras que incluye</div>${chips(P+'.maniobras',manOpts())}</div>
+ <div class="grid w">
+  <div><div class="lbl" style="margin-bottom:6px">Ejecutantes</div>${chips(P+'.ejecutantes',pers().map(([k,p])=>[k,p.id+' · '+p.nombre]))}</div>
+  <div>${sel(P+'.vigia','Vigía'+(vig?' · obligatorio':''),[['','— sin vigía —'],...pers().filter(([k])=>!pm.ejecutantes.includes(k)).map(([k,p])=>[k,p.id+' · '+p.nombre])],{src:vig?'Ficha SRT · OSHA':''})}</div>
+ </div>
+ <div class="row" style="justify-content:flex-end">${del(P)}</div>
+</div>`}).join('')||'<p class="hint">No hay permisos cargados.</p>'}
+</section>`,
+
+turno:()=>`<p class="intro"><b>Quién trabaja hoy y cuánto descansó.</b> <b>Lo carga el jefe de equipo</b> (criterio del producto: es quien reparte las funciones de la cuadrilla, Manual SRT de la industria petrolera). La ley pide <b>12 h de descanso entre jornadas</b> (LCT art. 197): si no se cumplen, la base frena. Día de diagrama y trabajo solo se marcan como alerta; maniobra crítica estando solo se frena (criterio del producto: no hay norma general).</p>
+<section class="card"><div class="h"><h2>Turno</h2><div style="width:170px">${inp('turno.fecha','',{t:'date'})}</div></div>
+${pers().map(([k,p])=>{const T='turno.personas.'+k,t=D.turno.personas[k];
+ if(!t)return`<div class="item off"><div class="row" style="justify-content:space-between"><b>${esc(p.id)} · ${esc(p.nombre)}</b><button class="btn sm" data-addturno="${k}">+ Está en el turno</button></div></div>`;
+ const h=t.inicio&&t.fin_turno_anterior?(new Date(t.inicio)-new Date(t.fin_turno_anterior))/36e5:null;
+ return`<div class="item"><div class="row" style="justify-content:space-between"><b>${esc(p.id)} · ${esc(p.nombre)}</b>
+ ${h==null?'':`<span class="tag ${h>=12?'ok':'no'}">DESCANSO ${h.toFixed(0)} H</span>`}</div>
+ <div class="grid">${inp(T+'.inicio','Empieza',{t:'datetime-local'})}${inp(T+'.fin_turno_anterior','Terminó el anterior',{t:'datetime-local',src:'LCT 197'})}
+ ${inp(T+'.dia_diagrama','Día de diagrama',{t:'number',k:'num',min:1,max:28})}${sw(T+'.solo','Trabaja solo')}</div>
+ <div class="row" style="justify-content:flex-end"><button class="btn sm" data-del="${T}">Sacar del turno</button></div></div>`}).join('')}
+</section>`,
+
+personas:()=>`<p class="intro"><b>Legajo mínimo.</b> <b>Lo carga cada empleador</b> (la contratista por su gente): capacitación y examen médico son su obligación (Ley 19.587 art. 9 a y k); la operadora responde solidariamente (art. 3). Capacitaciones con fecha: vencen según el catálogo (CCT 644/12 art. 13: al menos anual). Apto médico vigente (Ley 19.587 art. 9 · CCT art. 15). Registro de capacitación con DNI y puesto (Res. SRT 905/15, Anexo I, 15.2.3).</p>
+<section class="card"><div class="h"><h2>Personas y handys</h2><button class="btn" data-add="persona">+ Agregar persona</button></div>
+${pers().map(([k,p])=>{const P='personas.'+k,apto=p.apto_medico_vence&&new Date(p.apto_medico_vence+'T23:59')>=new Date();return`
+<div class="item">
+ <div class="grid">${inp(P+'.id','ID radio',{cls:'id'})}${inp(P+'.nombre','Nombre')}${inp(P+'.dni','DNI',{ph:'sin puntos'})}
+ ${sel(P+'.puesto','Puesto',(D.catalogos.puestos.includes(p.puesto)?D.catalogos.puestos:[p.puesto,...D.catalogos.puestos]).map(r=>[r,r]))}${inp(P+'.empresa','Empresa')}
+ ${inp(P+'.apto_medico_vence','Apto médico vence',{t:'date'})}</div>
+ <div><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="lbl">Capacitaciones ${apto?'':'<span class="tag no">Apto médico vencido</span>'}</span><button class="btn sm" data-addcap="${k}">+ Capacitación</button></div>
+ <div class="caps">${(p.capacitaciones||[]).map((c,j)=>{const[cl,tx]=capEstado(c);return`<div class="cap">
+  ${sel(P+'.capacitaciones.'+j+'.codigo','',D.catalogos.capacitaciones.map(x=>[x.codigo,x.nombre]))}${inp(P+'.capacitaciones.'+j+'.fecha','',{t:'date'})}
+  <span class="tag ${cl}">${tx}</span>${del(P+'.capacitaciones.'+j)}</div>`}).join('')||'<p class="hint">Sin capacitaciones: no puede hacer ninguna maniobra.</p>'}</div></div>
+ <div class="row" style="justify-content:flex-end">${del(P)}</div>
+</div>`}).join('')}
+</section>`,
+
+catalogos:()=>`<p class="intro"><b>Lo define el Servicio de Higiene y Seguridad, una vez</b> (Dto. 1338/96 art. 10 · Res. SRT 905/15). Maniobras alineadas a las 9 Life-Saving Rules de IOGP (Report 459) y a la normativa argentina de cada una. ▲ crítica: nunca estando solo.</p>
+<section class="card"><div class="h"><h2>Maniobras críticas</h2><button class="btn" data-add="maniobra">+ Maniobra</button></div>
+${mans().map((m,i)=>{const P='catalogos.maniobras.'+i;return`<div class="item">
+ <div class="grid">${inp(P+'.codigo','Código',{ph:'MAYUSCULAS_Y_GUION'})}${inp(P+'.nombre','Nombre')}${inp(P+'.regla_iogp','Regla IOGP')}
+ ${sw(P+'.critica','CRÍTICA')}${sw(P+'.requiere_permiso','PIDE PERMISO')}${sw(P+'.requiere_vigia','PIDE VIGÍA')}</div>
+ <div class="grid w">${inp(P+'.claves','Cómo se dice por radio (coma)',{k:'list'})}${inp(P+'.norma','Norma')}</div>
+ <div class="grid w">${inp(P+'.frase','Cómo la nombra la base al aire',{ph:'ej. abrir líneas de alta presión'})}${inp(P+'.no_hacer','Al frenar dice',{ph:'ej. No toques la válvula.'})}${inp(P+'.recaudos','Recaudos mientras espera · los define HSE',{ph:'sin distancias ni valores inventados'})}</div>
+ <div class="row" style="justify-content:flex-end">${del(P)}</div></div>`}).join('')}
+</section>
+<section class="card"><div class="h"><h2>Capacitaciones</h2><button class="btn" data-add="capacitacion">+ Capacitación</button></div>
+${D.catalogos.capacitaciones.map((c,i)=>{const P='catalogos.capacitaciones.'+i;return`<div class="item">
+ <div class="grid">${inp(P+'.codigo','Código')}${inp(P+'.nombre','Nombre')}${inp(P+'.vigencia_meses','Vigencia (meses)',{t:'number',k:'num',min:1,max:60})}</div>
+ <div><div class="lbl" style="margin-bottom:6px">Habilita para</div>${chips(P+'.habilita',manOpts())}</div>
+ <div class="row" style="justify-content:flex-end">${del(P)}</div></div>`}).join('')}
+</section>
+${(D.catalogos.pozos||[]).length?`<section class="card"><div class="h"><h2>Pozos reales de la locación</h2><span class="src">Capítulo IV · Secretaría de Energía</span></div>
+<div class="caps">${D.catalogos.pozos.map(p=>`<div class="item" style="flex-direction:row;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 12px"><b style="font:600 15px var(--mono);min-width:90px">${esc(p.alias)}</b><span style="font-size:14px">${esc(p.sigla)}</span><span class="hint">${esc(p.yacimiento)} · ${esc(p.operadora)} · ${esc(p.extraccion)}</span><a class="hint" style="margin-left:auto;color:var(--c)" target="_blank" href="https://www.google.com/maps?q=${p.lat},${p.lon}">${(+p.lat).toFixed(4)}, ${(+p.lon).toFixed(4)} ↗</a></div>`).join('')}</div></section>`:''}
+<section class="card"><div class="grid w">
+ ${inp('catalogos.puestos','Puestos de la cuadrilla (coma)',{k:'list'})}${inp('catalogos.lugares','Lugares de la locación (coma)',{k:'list'})}
+ ${inp('supervisor_whatsapp','WhatsApp del supervisor',{ph:'5492991234567'})}${inp('repaso.pregunta','Pregunta de repaso · H04')}
+</div></section>`};
+
+/* ── Conversaciones: todo lo que se habló por radio, con números y descarga ── */
+let REG=[],cf='',cq='';
+const DCOL=d=>/FRENAR|DETENER|EMERGENCIA/.test(d)?'r':/AUTORIZ|CONFIRMADO|OK/.test(d)?'g':/REPETIR|SIN RESPUESTA/.test(d)?'a':'c';
+const det=(e,t)=>(e.detalle||[]).filter(x=>x.tipo===t).map(x=>x.valor);
+const cuenta=f=>{const m={};REG.forEach(e=>[].concat(f(e)).filter(Boolean).forEach(k=>m[k]=(m[k]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const barras=(tit,rows,col)=>`<div class="cv-box"><h3>${tit}</h3>${rows.length?rows.slice(0,6).map(([k,n])=>`<div class="cv-bar"><span>${esc(k)}</span><i><u class="${col?col(k):'c'}" style="width:${Math.round(n/rows[0][1]*100)}%"></u></i><b>${n}</b></div>`).join(''):'<p class="cv-empty">Sin datos todavía</p>'}</div>`;
+function cvLista(){const q=cq.toLowerCase();const L=REG.map((e,i)=>[e,i]).filter(([e])=>(!cf||e.decision===cf)&&(!q||JSON.stringify(e).toLowerCase().includes(q))).reverse();
+  return L.length?`<div class="cv-t"><table><thead><tr><th>Hora</th><th>Persona</th><th>Maniobra</th><th>Qué dijo</th><th>Decisión</th><th>Qué contestó la base</th><th class="n">Tiempo</th></tr></thead><tbody>${L.map(([e,i])=>{const man=det(e,'maniobra')[0],h=(e.hora||'').split('T');
+    return `<tr><td><a href="#c=${i}" aria-label="Abrir la conversación">${esc(h[1]||'')}</a><span>${esc(h[0]||'')}</span></td><td><b>${esc(e.quien||'Sin identificar')}</b><span>handy ${esc(e.handy||'—')}</span></td><td>${esc(man||'—')}</td><td class="x">${esc(e.dijo||'(sin audio entendible)')}</td><td><em class="tag ${({r:'no',g:'ok',a:'wa',c:''})[DCOL(e.decision||'')]}">${esc((e.decision||'—').toLowerCase())}</em></td><td class="x">${e.respuesta?esc(e.respuesta):'<span>No contestó</span>'}</td><td class="n">${e.segundos!=null?e.segundos+' s':'—'}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="cv-empty">No hay conversaciones con ese filtro.</p>'}
+function cvDet(i){const e=REG[i],man=det(e,'maniobra')[0],regs=det(e,'regla'),ped=det(e,'intent')[0],h=(e.hora||'').split('T');
+  return `<section class="cv cv-d"><nav class="row"><a class="btn" href="#">‹ Conversaciones</a><span class="sp"></span>${i>0?`<a class="btn" href="#c=${i-1}">Anterior</a>`:''}${i<REG.length-1?`<a class="btn" href="#c=${i+1}">Siguiente</a>`:''}</nav>
+  <div class="cv-top"><div><h1>${esc(e.quien||'Sin identificar')}</h1><p>${esc(h[0]||'')} · ${esc(h[1]||'')} · handy ${esc(e.handy||'—')}</p></div><em class="tag ${({r:'no',g:'ok',a:'wa',c:''})[DCOL(e.decision||'')]}">${esc((e.decision||'—').toLowerCase())}</em></div>
+  <div class="cv-kpi"><div><b>${e.segundos!=null?e.segundos:'—'}<i> s</i></b><span>Tiempo de respuesta</span></div><div><b class="t">${esc(man||'—')}</b><span>Maniobra</span></div><div><b class="t">${esc(ped||'—')}</b><span>Qué pidió</span></div></div>
+  <article class="cv-it"><p class="cv-q">${esc(e.dijo||'(sin audio entendible)')}</p>${e.respuesta?`<p class="cv-a">${esc(e.respuesta)}</p>`:'<p class="cv-a no">La base no contestó</p>'}</article>
+  <div class="cv-box"><h3>Reglas que se revisaron</h3>${regs.length?`<ul>${regs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:'<p class="cv-empty">Esta llamada no pasó por reglas.</p>'}</div></section>`}
+V.conversaciones=()=>{const hm=location.hash.match(/^#c=(\d+)/);if(hm&&REG[+hm[1]])return cvDet(+hm[1]);const n=REG.length,fr=REG.filter(e=>DCOL(e.decision||'')==='r').length,au=REG.filter(e=>/AUTORIZ/.test(e.decision||'')).length,ne=REG.filter(e=>/REPETIR|SIN RESPUESTA/.test(e.decision||'')).length;
+  const ts=REG.map(e=>e.segundos).filter(x=>typeof x==='number'&&x>0),tm=ts.length?(ts.reduce((a,b)=>a+b,0)/ts.length).toFixed(1):'—';
+  const decs=cuenta(e=>e.decision);
+  return `<section class="cv">
+  <div class="cv-top"><div><h1>Conversaciones</h1><p>Todo lo que se habló por radio con la base. Se actualiza solo.</p></div>
+    <div class="cv-dl"><button class="btn" data-dl="csv">Descargar CSV</button><button class="btn" data-dl="jsonl">Descargar JSONL</button><button class="btn" data-dl="toml">Descargar TOML</button></div></div>
+  <div class="cv-kpi"><div><b>${n}</b><span>Llamadas</span></div><div class="r"><b>${fr}</b><span>Frenadas</span></div><div class="g"><b>${au}</b><span>Autorizadas</span></div><div class="a"><b>${ne}</b><span>No entendió o sin respuesta</span></div><div><b>${tm}<i> s</i></b><span>Tiempo medio de respuesta</span></div></div>
+  <div class="cv-grid">${barras('Por decisión',decs,DCOL)}${barras('Por persona',cuenta(e=>e.quien))}${barras('Por maniobra',cuenta(e=>det(e,'maniobra')))}${barras('Qué pidieron',cuenta(e=>det(e,'intent')))}</div>
+  <div class="cv-fil"><button class="cv-ch${cf?'':' on'}" data-cf="">Todas · ${n}</button>${decs.map(([k,c])=>`<button class="cv-ch${cf===k?' on':''}" data-cf="${esc(k)}">${esc(k)} · ${c}</button>`).join('')}<input id="cvq" placeholder="Buscar por persona, maniobra o frase" value="${esc(cq)}"></div>
+  <div id="cvl">${cvLista()}</div></section>`};
+async function cargarReg(){try{const r=await fetch('/api/registro',{headers:{'x-pin':PIN}});if(!r.ok)return;const j=await r.json();const ch=j.length!==REG.length;REG=j;$('nc').textContent=REG.length;if(ch&&tab==='conversaciones'&&D&&!location.hash&&document.activeElement?.id!=='cvq')render()}catch(e){}}
+setInterval(cargarReg,5000);
+addEventListener('hashchange',()=>{if(!D)return;tab='conversaciones';render();scrollTo(0,0);const v=$('view');v.classList.remove('in');void v.offsetWidth;v.classList.add('in')});
+function bajar(nombre,txt,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cf]');if(c){cf=c.dataset.cf;render();return}
+  const d=e.target.closest('[data-dl]');if(!d)return;const f=new Date().toISOString().slice(0,10);
+  if(d.dataset.dl==='toml'){const s=x=>JSON.stringify(String(x??''));bajar(`centinela-conversaciones-${f}.toml`,`# Centinela · conversaciones por radio, para entrenar o evaluar modelos\n# entrada = lo que dijo el operario · decision = lo que resolvió la regla · respuesta = lo que contestó la base\n\n[dataset]\nnombre = "centinela-conversaciones"\ngenerado = ${s(new Date().toISOString())}\ntotal = ${REG.length}\nidioma = "es-AR"\n\n`+REG.map(x=>`[[conversacion]]\nhora = ${s(x.hora)}\nhandy = ${s(x.handy)}\nquien = ${s(x.quien)}\nentrada = ${s(x.dijo)}\ndecision = ${s(x.decision)}\nrespuesta = ${s(x.respuesta)}\nsegundos = ${typeof x.segundos==='number'?x.segundos:0}\nmaniobra = ${s(det(x,'maniobra')[0])}\npedido = ${s(det(x,'intent')[0])}\nreglas = [${det(x,'regla').map(s).join(', ')}]\n`).join('\n'),'application/toml');return}
+  if(d.dataset.dl==='jsonl')bajar(`centinela-conversaciones-${f}.jsonl`,REG.map(x=>JSON.stringify(x)).join('\n')+'\n','application/x-ndjson');
+  else{const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['hora','handy','quien','dijo','decision','respuesta','segundos','maniobra','pedido','reglas']].concat(REG.map(x=>[x.hora,x.handy,x.quien,x.dijo,x.decision,x.respuesta,x.segundos,det(x,'maniobra').join(' | '),det(x,'intent').join(' | '),det(x,'regla').join(' | ')]));
+    bajar(`centinela-conversaciones-${f}.csv`,'﻿'+rows.map(r=>r.map(q).join(',')).join('\n')+'\n','text/csv')}});
+document.addEventListener('input',e=>{if(e.target.id==='cvq'){cq=e.target.value;$('cvl').innerHTML=cvLista()}});
+
+function render(){
+  $('view').innerHTML=V[tab]()+`<datalist id="lugares">${D.catalogos.lugares.map(l=>`<option value="${esc(l)}">`).join('')}</datalist>`;
+  $('np').textContent=D.permisos.filter(p=>p.estado==='activo').length+' activos';$('npe').textContent=Object.keys(D.personas).length;
+  [...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  tind();
+}
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.t;history.replaceState(null,'',location.pathname);render();scrollTo(0,0);const v=$('view');v.classList.remove('in');void v.offsetWidth;v.classList.add('in')};
+
+$('view').addEventListener('input',e=>{const el=e.target,p=el.dataset.p;if(!p)return;const k=el.dataset.k;
+  let v=k==='bool'?el.checked:k==='num'?(el.value===''?null:Number(el.value)):k==='list'?el.value.split(',').map(s=>s.trim()).filter(Boolean):el.value;
+  if(p==='supervisor_whatsapp')v=v.replace(/\D/g,'');
+  // si cambia el código de una maniobra o capacitación, se actualiza donde se usa
+  if(/^catalogos\.maniobras\.\d+\.codigo$/.test(p)){const viejo=get(p);v=v.toUpperCase().replace(/[^A-Z_]/g,'_');
+    D.permisos.forEach(x=>x.maniobras=x.maniobras.map(c=>c===viejo?v:c));D.catalogos.capacitaciones.forEach(x=>x.habilita=x.habilita.map(c=>c===viejo?v:c))}
+  if(/^catalogos\.capacitaciones\.\d+\.codigo$/.test(p)){const viejo=get(p);Object.values(D.personas).forEach(x=>(x.capacitaciones||[]).forEach(y=>{if(y.codigo===viejo)y.codigo=v}))}
+  set(p,v);dirty()});
+$('view').addEventListener('change',e=>{if(e.target.dataset.p&&e.target.type!=='text')render()});
+$('view').addEventListener('click',e=>{const t=e.target.closest('[data-tog],[data-del],[data-add],[data-addcap],[data-addturno]');if(!t)return;
+  if(t.dataset.tog){const l=get(t.dataset.tog)||[];const v=t.dataset.v,i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);set(t.dataset.tog,l);
+    // un ejecutante no puede ser vigía
+    const pm=t.dataset.tog.match(/^permisos\.(\d+)\.ejecutantes$/);if(pm){const x=D.permisos[+pm[1]];if(x.ejecutantes.includes(x.vigia))x.vigia=''}}
+  if(t.dataset.del){const ks=t.dataset.del.split('.'),last=ks.pop(),o=ks.reduce((o,k)=>o[k],D);
+    if(Array.isArray(o))o.splice(+last,1);else{delete o[last];
+      if(ks.join('.')==='personas'){delete D.turno.personas[last];D.permisos.forEach(x=>{x.ejecutantes=x.ejecutantes.filter(y=>y!==last);if(x.vigia===last)x.vigia='';if(x.emisor===last)x.emisor=''})}}}
+  if(t.dataset.addcap)(D.personas[t.dataset.addcap].capacitaciones??=[]).push({codigo:D.catalogos.capacitaciones[0]?.codigo||'',fecha:isoD(new Date())});
+  if(t.dataset.addturno){const h=new Date();h.setHours(7,0,0,0);const f=new Date(h-12*36e5);D.turno.personas[t.dataset.addturno]={inicio:isoDT(h),fin_turno_anterior:isoDT(f),dia_diagrama:1,solo:false}}
+  const a=t.dataset.add;
+  if(a==='permiso'){const n=Math.max(0,...D.permisos.map(p=>+((p.numero||'').match(/\d+/)||[0])[0]))+1,d=new Date(),h=new Date(+d+12*36e5);
+    D.permisos.unshift({numero:'PT-'+n,tipo:'',maniobras:[],lugar:'',tarea:'',emisor:'',ejecutantes:[],vigia:'',desde:isoDT(d),hasta:isoDT(h),estado:'borrador'})}
+  if(a==='persona'){let k='nuevo',i=1;while(D.personas[k])k='nuevo_'+(++i);const ids=Object.values(D.personas).map(p=>+p.id||0);
+    D.personas[k]={id:String(Math.max(1000,...ids)+1),nombre:'',dni:'',puesto:D.catalogos.puestos[0]||'',empresa:'',apto_medico_vence:'',capacitaciones:[]}}
+  if(a==='maniobra')D.catalogos.maniobras.push({codigo:'',nombre:'',regla_iogp:'',critica:true,requiere_permiso:true,requiere_vigia:false,claves:[],norma:'',frase:'',no_hacer:'',recaudos:''});
+  if(a==='capacitacion')D.catalogos.capacitaciones.push({codigo:'',nombre:'',habilita:[],vigencia_meses:12});
+  render();dirty()});
+
+$('save').onclick=async()=>{
+  // las personas nuevas toman su clave del nombre
+  const ren={},P={};for(const[k,p]of Object.entries(D.personas)){let nk=k.startsWith('nuevo')&&p.nombre?slug(p.nombre):k,b=nk,i=1;while(P[nk])nk=b+'_'+(++i);P[nk]=p;if(nk!==k)ren[k]=nk}
+  D.personas=P;for(const[o,n]of Object.entries(ren)){if(D.turno.personas[o]){D.turno.personas[n]=D.turno.personas[o];delete D.turno.personas[o]}
+    D.permisos.forEach(x=>{x.ejecutantes=x.ejecutantes.map(y=>y===o?n:y);if(x.vigia===o)x.vigia=n;if(x.emisor===o)x.emisor=n})}
+  const r=await fetch('/api/datos',{method:'PUT',headers:{'content-type':'application/json','x-pin':PIN},body:JSON.stringify(D)});
+  if(r.status===401){localStorage.removeItem('pin');location.reload();return}
+  const j=await r.json();
+  if(j.ok){$('errs').classList.remove('on');$('st').textContent='Guardado · la base ya usa estos datos';$('st').className='ok';$('save').disabled=true;render()}
+  else{$('errl').innerHTML=j.errores.map(x=>'<li>'+esc(x)+'</li>').join('');$('errs').classList.add('on');$('st').textContent=j.errores.length+' ERRORES';$('st').className='err';scrollTo({top:0,behavior:'smooth'})}
+};
+addEventListener('beforeunload',e=>{if(!$('save').disabled)e.preventDefault()});
+if(location.port==='8091'||location.hostname.endsWith('trycloudflare.com'))$('back').hidden=true;
+async function cargar(){const r=await fetch('/api/datos',{headers:{'x-pin':PIN}});const j=await r.json();
+  if(!r.ok){$('lock').hidden=false;$('lockerr').textContent=PIN?(j.errores||[''])[0]:'';$('pin').focus();return}
+  localStorage.setItem('pin',PIN);$('lock').hidden=true;D=j;await cargarReg();render();$('st').textContent='Al día';$('st').className='ok'}
+$('pinok').onclick=()=>{PIN=$('pin').value.trim();cargar()};$('pin').onkeydown=e=>{if(e.key==='Enter')$('pinok').click()};
+cargar();
+/* ── Tema, transiciones y asistente ── */
+const vt=f=>document.startViewTransition?document.startViewTransition(f):f();
+$('thm').onclick=()=>vt(()=>{const l=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=l;localStorage.setItem('tema',l)});
+function tind(){const b=$('tabs').querySelector('.tab[aria-selected=true]'),i=$('tind');if(!b)return;i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}
+const hh=()=>{document.documentElement.style.setProperty('--hh',document.querySelector('body>header').offsetHeight+'px');tind()};addEventListener('resize',hh);hh();
+const iaSet=on=>{document.body.classList.toggle('ia-off',!on);$('iab').setAttribute('aria-pressed',on)};
+iaSet(innerWidth>1100);$('iab').onclick=()=>{iaSet(document.body.classList.contains('ia-off'));if(!document.body.classList.contains('ia-off'))$('iaq').focus()};$('iax').onclick=$('iab').onclick;
+const IA=[];let iaBusy=false;
+const IAS=['Resumime el turno de hoy','¿Qué maniobra se frenó más?','¿Quién llamó más veces?','¿Hubo llamadas que la base no entendió?'];
+function iaRender(){const m=$('iam');
+  m.innerHTML=IA.length?IA.map(x=>`<p class="${x.t}">${esc(x.s)}</p>`).join('')+(iaBusy?'<p class="b w" aria-label="Pensando"></p>':'')
+   :`<div class="ia-e"><b>Preguntale a los datos</b>Responde con las conversaciones, los permisos y el turno cargados. No autoriza maniobras.<div class="ia-s">${IAS.map(s=>`<button data-ias="${esc(s)}">${esc(s)}</button>`).join('')}</div></div>`;
+  m.scrollTop=m.scrollHeight}
+async function iaAsk(q){q=q.trim();if(!q||iaBusy)return;IA.push({t:'u',s:q});iaBusy=true;iaRender();$('iaq').value='';
+  try{const r=await fetch('/api/preguntar',{method:'POST',headers:{'content-type':'application/json','x-pin':PIN},body:JSON.stringify({pregunta:q})});const j=await r.json();
+    if(!r.ok)throw new Error((j.errores||['No se pudo responder.'])[0]);IA.push({t:'b',s:j.respuesta});$('iamot').textContent=j.motor}
+  catch(e){IA.push({t:'b e',s:(e.message||'No se pudo responder.')+' Probá de nuevo.'})}
+  iaBusy=false;iaRender()}
+$('iaf').onsubmit=e=>{e.preventDefault();iaAsk($('iaq').value)};
+$('iam').onclick=e=>{const b=e.target.closest('[data-ias]');if(b)iaAsk(b.dataset.ias)};
+iaRender();
+
+</script>
+</body>
+</html>

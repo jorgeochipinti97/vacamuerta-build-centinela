@@ -1,0 +1,2561 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-06T22:18:03Z",
+    "source_csv": "datos.energia.gob.ar / datos_de_fractura_de_pozos_adjunto_iv (2026-12-04)",
+    "total_wells": 12,
+    "total_documents": 190,
+    "currency_default": "USD",
+    "bna_fx_rate_ars": 1050
+  },
+  "pozos": [
+    {
+      "id": "PLU.Nq.LCa-3056(h)",
+      "id_pozo": 167192,
+      "alias": "LCav-12",
+      "yacimiento": "LA CALERA",
+      "concesion": "LA CALERA",
+      "operadora": "PLUSPETROL S.A.",
+      "etapas_programadas": 41,
+      "arena_total_tn": 9587.98,
+      "agua_m3": 76150.7,
+      "fecha_inicio": "2026-05-22",
+      "fecha_fin": "2026-07-24"
+    },
+    {
+      "id": "YPF.Nq.LACh-856(h)",
+      "id_pozo": 167576,
+      "alias": "LACh-856",
+      "yacimiento": "LA AMARGA CHICA",
+      "concesion": "LA AMARGA CHICA",
+      "operadora": "YPF S.A.",
+      "etapas_programadas": 40,
+      "arena_total_tn": 9386.16,
+      "agua_m3":   62970,
+      "fecha_inicio": "2026-08-11",
+      "fecha_fin": "2026-08-29"
+    },
+    {
+      "id": "YPF.Nq.LLL-1833(h)",
+      "id_pozo": 167582,
+      "alias": "LLL-1833",
+      "yacimiento": "LOMA CAMPANA-LLL",
+      "concesion": "LOMA CAMPANA",
+      "operadora": "YPF S.A.",
+      "etapas_programadas": 73,
+      "arena_total_tn": 16292.7,
+      "agua_m3":  102368,
+      "fecha_inicio": "2026-08-15",
+      "fecha_fin": "2026-09-10"
+    },
+    {
+      "id": "YPF.Nq.LajE-158(h)",
+      "id_pozo": 167589,
+      "alias": "LajE-158",
+      "yacimiento": "LA ANGOSTURA SUR II",
+      "concesion": "LA ANGOSTURA SUR II",
+      "operadora": "YPF S.A.",
+      "etapas_programadas": 50,
+      "arena_total_tn": 9689.77,
+      "agua_m3": 78527.5,
+      "fecha_inicio": "2026-09-01",
+      "fecha_fin": "2026-09-19"
+    },
+    {
+      "id": "PAM.Nq.RdA-2096(h)",
+      "id_pozo": 167433,
+      "alias": "PAM-01",
+      "yacimiento": "RINCON DE ARANDA",
+      "concesion": "RINCON DE ARANDA",
+      "operadora": "PAMPA ENERGIA S.A.",
+      "etapas_programadas": 40,
+      "arena_total_tn": 9143,
+      "agua_m3": 51144.8,
+      "fecha_inicio": "2026-06-17",
+      "fecha_fin": "2026-07-03"
+    },
+    {
+      "id": "VIS.Nq.BPO-21002(h)",
+      "id_pozo": 167196,
+      "alias": "VIS-01",
+      "yacimiento": "BAJADA DEL PALO OESTE",
+      "concesion": "BAJADA DEL PALO OESTE",
+      "operadora": "VISTA ENERGY ARGENTINA SAU",
+      "etapas_programadas": 54,
+      "arena_total_tn": 11031.8,
+      "agua_m3": 74681,
+      "fecha_inicio": "2026-04-20",
+      "fecha_fin": "2026-05-07"
+    },
+    {
+      "id": "PAE.Nq.CASE-112(h)",
+      "id_pozo": 167552,
+      "alias": "PAE-01",
+      "yacimiento": "COIRON AMARGO SUR ESTE",
+      "concesion": "COIRON AMARGO SUR ESTE",
+      "operadora": "PAN AMERICAN ENERGY SL",
+      "etapas_programadas": 46,
+      "arena_total_tn": 10930.1,
+      "agua_m3": 77352,
+      "fecha_inicio": "2026-07-11",
+      "fecha_fin": "2026-08-01"
+    },
+    {
+      "id": "PCN.Nq.BdC-1056(h)",
+      "id_pozo": 167633,
+      "alias": "BdC-1056",
+      "yacimiento": "BAJO DEL CHOIQUE",
+      "concesion": "BAJO DEL CHOIQUE - LA INVERNADA",
+      "operadora": "PLUSPETROL CUENCA NEUQUINA S.R.L.",
+      "etapas_programadas": 52,
+      "arena_total_tn": 10320.3,
+      "agua_m3": 74406.7,
+      "fecha_inicio": "2026-08-09",
+      "fecha_fin": "2026-08-29"
+    },
+    {
+      "id": "SHE.Nq.CdL-60(h)",
+      "id_pozo": 167350,
+      "alias": "SHE-01",
+      "yacimiento": "CRUZ DE LORENA",
+      "concesion": "CRUZ DE LORENA",
+      "operadora": "SHELL ARGENTINA S.A.",
+      "etapas_programadas": 44,
+      "arena_total_tn": 9752,
+      "agua_m3": 48566,
+      "fecha_inicio": "2026-05-09",
+      "fecha_fin": "2026-05-24"
+    },
+    {
+      "id": "TPT.Nq.PPar-121(h)",
+      "id_pozo": 166667,
+      "alias": "TEC-01",
+      "yacimiento": "PUESTO PARADA NC",
+      "concesion": "PUESTO PARADA",
+      "operadora": "TECPETROL S.A.",
+      "etapas_programadas": 43,
+      "arena_total_tn": 9753,
+      "agua_m3": 68404,
+      "fecha_inicio": "2025-05-14",
+      "fecha_fin": "2025-06-09"
+    },
+    {
+      "id": "YPF.Nq.LCav-797(h)",
+      "id_pozo": 167444,
+      "alias": "BS-01",
+      "yacimiento": "BANDURRIA SUR",
+      "concesion": "BANDURRIA SUR",
+      "operadora": "YPF S.A.",
+      "etapas_programadas": 52,
+      "arena_total_tn": 12140.9,
+      "agua_m3":   74130,
+      "fecha_inicio": "2026-06-09",
+      "fecha_fin": "2026-06-27"
+    },
+    {
+      "id": "PAM.Nq.RdA-2069(h)",
+      "id_pozo": 167426,
+      "alias": "PAM-02",
+      "yacimiento": "RINCON DE ARANDA",
+      "concesion": "RINCON DE ARANDA",
+      "operadora": "PAMPA ENERGIA S.A.",
+      "etapas_programadas": 40,
+      "arena_total_tn": 9140,
+      "agua_m3": 53545.6,
+      "fecha_inicio": "2026-06-17",
+      "fecha_fin": "2026-07-05"
+    }
+  ],
+  "ocs": [
+    {
+      "id": "OC-9041",
+      "numero": "OC-9041",
+      "operadora": "PLUSPETROL S.A.",
+      "proveedor": "Transportes del Sur S.R.L.",
+      "pozo_id": "PLU.Nq.LCa-3056(h)",
+      "vigencia_desde": "2026-05-01",
+      "vigencia_hasta": "2026-08-31",
+      "tope_monetario_cents": 18000000,
+      "tarifa_arena_tn_cents": 14000,
+      "tarifa_hora_op_cents": 45000,
+      "tarifa_standby_h_cents": 32000
+    },
+    {
+      "id": "OC-9042",
+      "numero": "OC-9042",
+      "operadora": "YPF S.A.",
+      "proveedor": "Servicios Petroleros Neuquén S.A.",
+      "pozo_id": "YPF.Nq.LACh-856(h)",
+      "vigencia_desde": "2026-01-01",
+      "vigencia_hasta": "2026-12-31",
+      "tope_monetario_cents": 16000000,
+      "tarifa_arena_tn_cents": 14000,
+      "tarifa_hora_op_cents": 45000,
+      "tarifa_standby_h_cents": 32000
+    },
+    {
+      "id": "OC-9043",
+      "numero": "OC-9043",
+      "operadora": "YPF S.A.",
+      "proveedor": "Logística Añelo S.A.",
+      "pozo_id": "YPF.Nq.LLL-1833(h)",
+      "vigencia_desde": "2026-01-01",
+      "vigencia_hasta": "2026-12-31",
+      "tope_monetario_cents": 16000000,
+      "tarifa_arena_tn_cents": 14000,
+      "tarifa_hora_op_cents": 45000,
+      "tarifa_standby_h_cents": 32000
+    },
+    {
+      "id": "OC-9044",
+      "numero": "OC-9044",
+      "operadora": "YPF S.A.",
+      "proveedor": "Vial & Arenas Patagónicas S.R.L.",
+      "pozo_id": "YPF.Nq.LajE-158(h)",
+      "vigencia_desde": "2026-01-01",
+      "vigencia_hasta": "2026-12-31",
+      "tope_monetario_cents": 6000000,
+      "tarifa_arena_tn_cents": 14000,
+      "tarifa_hora_op_cents": 45000,
+      "tarifa_standby_h_cents": 32000
+    },
+    {
+      "id": "OC-9045",
+      "numero": "OC-9045",
+      "operadora": "PAMPA ENERGIA S.A.",
+      "proveedor": "Ingeniería de Pozo Austral S.A.",
+      "pozo_id": "PAM.Nq.RdA-2096(h)",
+      "vigencia_desde": "2026-01-01",
+      "vigencia_hasta": "2026-12-31",
+      "tope_monetario_cents": 16000000,
+      "tarifa_arena_tn_cents": 14000,
+      "tarifa_hora_op_cents": 45000,
+      "tarifa_standby_h_cents": 32000
+    },
+    {
+      "id": "OC-9046",
+      "numero": "OC-9046",
+      "operadora": "VISTA ENERGY ARGENTINA SAU",
+      "proveedor": "Grupo Bombeo Cuenca S.A.",
+      "pozo_id": "VIS.Nq.BPO-21002(h)",
+      "vigencia_desde": "2026-01-01",
+      "vigencia_hasta": "2026-12-31",
+      "tope_monetario_cents": 16000000,
+      "tarifa_arena_tn_cents": 14000,
+      "tarifa_hora_op_cents": 45000,
+      "tarifa_standby_h_cents": 32000
+    },
+    {
+      "id": "OC-9047",
+      "numero": "OC-9047",
+      "operadora": "PAN AMERICAN ENERGY SL",
+      "proveedor": "Transportes del Sur S.R.L.",
+      "pozo_id": "PAE.Nq.CASE-112(h)",
+      "vigencia_desde": "2026-01-01",
+      "vigencia_hasta": "2026-12-31",
+      "tope_monetario_cents": 16000000,
+      "tarifa_arena_tn_cents": 14000,
+      "tarifa_hora_op_cents": 45000,
+      "tarifa_standby_h_cents": 32000
+    },
+    {
+      "id": "OC-9048",
+      "numero": "OC-9048",
+      "operadora": "PLUSPETROL CUENCA NEUQUINA S.R.L.",
+      "proveedor": "Servicios Petroleros Neuquén S.A.",
+      "pozo_id": "PCN.Nq.BdC-1056(h)",
+      "vigencia_desde": "2026-01-01",
+      "vigencia_hasta": "2026-12-31",
+      "tope_monetario_cents": 16000000,
+      "tarifa_arena_tn_cents": 14000,
+      "tarifa_hora_op_cents": 45000,
+      "tarifa_standby_h_cents": 32000
+    },
+    {
+      "id": "OC-9049",
+      "numero": "OC-9049",
+      "operadora": "SHELL ARGENTINA S.A.",
+      "proveedor": "Logística Añelo S.A.",
+      "pozo_id": "SHE.Nq.CdL-60(h)",
+      "vigencia_desde": "2026-01-01",
+      "vigencia_hasta": "2026-12-31",
+      "tope_monetario_cents": 16000000,
+      "tarifa_arena_tn_cents": 14000,
+      "tarifa_hora_op_cents": 45000,
+      "tarifa_standby_h_cents": 32000
+    },
+    {
+      "id": "OC-9050",
+      "numero": "OC-9050",
+      "operadora": "TECPETROL S.A.",
+      "proveedor": "Vial & Arenas Patagónicas S.R.L.",
+      "pozo_id": "TPT.Nq.PPar-121(h)",
+      "vigencia_desde": "2026-01-01",
+      "vigencia_hasta": "2026-12-31",
+      "tope_monetario_cents": 16000000,
+      "tarifa_arena_tn_cents": 14000,
+      "tarifa_hora_op_cents": 45000,
+      "tarifa_standby_h_cents": 32000
+    },
+    {
+      "id": "OC-9051",
+      "numero": "OC-9051",
+      "operadora": "YPF S.A.",
+      "proveedor": "Ingeniería de Pozo Austral S.A.",
+      "pozo_id": "YPF.Nq.LCav-797(h)",
+      "vigencia_desde": "2026-01-01",
+      "vigencia_hasta": "2026-12-31",
+      "tope_monetario_cents": 16000000,
+      "tarifa_arena_tn_cents": 14000,
+      "tarifa_hora_op_cents": 45000,
+      "tarifa_standby_h_cents": 32000
+    },
+    {
+      "id": "OC-9052",
+      "numero": "OC-9052",
+      "operadora": "PAMPA ENERGIA S.A.",
+      "proveedor": "Grupo Bombeo Cuenca S.A.",
+      "pozo_id": "PAM.Nq.RdA-2069(h)",
+      "vigencia_desde": "2026-01-01",
+      "vigencia_hasta": "2026-12-31",
+      "tope_monetario_cents": 16000000,
+      "tarifa_arena_tn_cents": 14000,
+      "tarifa_hora_op_cents": 45000,
+      "tarifa_standby_h_cents": 32000
+    }
+  ],
+  "partes": [
+    {
+      "id": "PD-401",
+      "oc_id": "OC-9041",
+      "pozo_id": "PLU.Nq.LCa-3056(h)",
+      "fecha": "2026-06-04",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "J. Morales",
+      "firma_comitente": "Ing. M. Pereyra",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-402",
+      "oc_id": "OC-9041",
+      "pozo_id": "PLU.Nq.LCa-3056(h)",
+      "fecha": "2026-06-06",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "J. Morales",
+      "firma_comitente": "Ing. M. Pereyra",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-403",
+      "oc_id": "OC-9041",
+      "pozo_id": "PLU.Nq.LCa-3056(h)",
+      "fecha": "2026-06-08",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "J. Morales",
+      "firma_comitente": "Ing. M. Pereyra",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-404",
+      "oc_id": "OC-9041",
+      "pozo_id": "PLU.Nq.LCa-3056(h)",
+      "fecha": "2026-06-10",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "J. Morales",
+      "firma_comitente": "Ing. M. Pereyra",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-405",
+      "oc_id": "OC-9041",
+      "pozo_id": "PLU.Nq.LCa-3056(h)",
+      "fecha": "2026-06-16",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "J. Morales",
+      "firma_comitente": "Ing. R. Gómez",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-501",
+      "oc_id": "OC-9042",
+      "pozo_id": "YPF.Nq.LACh-856(h)",
+      "fecha": "2026-07-02",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-502",
+      "oc_id": "OC-9042",
+      "pozo_id": "YPF.Nq.LACh-856(h)",
+      "fecha": "2026-07-04",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-503",
+      "oc_id": "OC-9042",
+      "pozo_id": "YPF.Nq.LACh-856(h)",
+      "fecha": "2026-07-06",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-504",
+      "oc_id": "OC-9042",
+      "pozo_id": "YPF.Nq.LACh-856(h)",
+      "fecha": "2026-07-08",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-505",
+      "oc_id": "OC-9042",
+      "pozo_id": "YPF.Nq.LACh-856(h)",
+      "fecha": "2026-07-10",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-506",
+      "oc_id": "OC-9042",
+      "pozo_id": "YPF.Nq.LACh-856(h)",
+      "fecha": "2026-07-12",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-507",
+      "oc_id": "OC-9043",
+      "pozo_id": "YPF.Nq.LLL-1833(h)",
+      "fecha": "2026-07-02",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-508",
+      "oc_id": "OC-9043",
+      "pozo_id": "YPF.Nq.LLL-1833(h)",
+      "fecha": "2026-07-04",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-509",
+      "oc_id": "OC-9043",
+      "pozo_id": "YPF.Nq.LLL-1833(h)",
+      "fecha": "2026-07-06",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-510",
+      "oc_id": "OC-9043",
+      "pozo_id": "YPF.Nq.LLL-1833(h)",
+      "fecha": "2026-07-08",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-511",
+      "oc_id": "OC-9043",
+      "pozo_id": "YPF.Nq.LLL-1833(h)",
+      "fecha": "2026-07-10",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-512",
+      "oc_id": "OC-9043",
+      "pozo_id": "YPF.Nq.LLL-1833(h)",
+      "fecha": "2026-07-12",
+      "horas_operativas": 10,
+      "horas_standby":     4.5,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": null,
+      "asistencia_validada": true,
+      "monto_calculado_cents": 594000
+    },
+    {
+      "id": "PD-513",
+      "oc_id": "OC-9044",
+      "pozo_id": "YPF.Nq.LajE-158(h)",
+      "fecha": "2026-07-02",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-514",
+      "oc_id": "OC-9044",
+      "pozo_id": "YPF.Nq.LajE-158(h)",
+      "fecha": "2026-07-04",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-515",
+      "oc_id": "OC-9044",
+      "pozo_id": "YPF.Nq.LajE-158(h)",
+      "fecha": "2026-07-06",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-516",
+      "oc_id": "OC-9044",
+      "pozo_id": "YPF.Nq.LajE-158(h)",
+      "fecha": "2026-07-08",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-517",
+      "oc_id": "OC-9044",
+      "pozo_id": "YPF.Nq.LajE-158(h)",
+      "fecha": "2026-07-10",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-518",
+      "oc_id": "OC-9044",
+      "pozo_id": "YPF.Nq.LajE-158(h)",
+      "fecha": "2026-07-12",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-519",
+      "oc_id": "OC-9045",
+      "pozo_id": "PAM.Nq.RdA-2096(h)",
+      "fecha": "2026-07-02",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-520",
+      "oc_id": "OC-9045",
+      "pozo_id": "PAM.Nq.RdA-2096(h)",
+      "fecha": "2026-07-04",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-521",
+      "oc_id": "OC-9045",
+      "pozo_id": "PAM.Nq.RdA-2096(h)",
+      "fecha": "2026-07-06",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-522",
+      "oc_id": "OC-9045",
+      "pozo_id": "PAM.Nq.RdA-2096(h)",
+      "fecha": "2026-07-08",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-523",
+      "oc_id": "OC-9045",
+      "pozo_id": "PAM.Nq.RdA-2096(h)",
+      "fecha": "2026-07-10",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-524",
+      "oc_id": "OC-9045",
+      "pozo_id": "PAM.Nq.RdA-2096(h)",
+      "fecha": "2026-07-12",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-525",
+      "oc_id": "OC-9046",
+      "pozo_id": "VIS.Nq.BPO-21002(h)",
+      "fecha": "2026-07-02",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-526",
+      "oc_id": "OC-9046",
+      "pozo_id": "VIS.Nq.BPO-21002(h)",
+      "fecha": "2026-07-04",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-527",
+      "oc_id": "OC-9046",
+      "pozo_id": "VIS.Nq.BPO-21002(h)",
+      "fecha": "2026-07-06",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-528",
+      "oc_id": "OC-9046",
+      "pozo_id": "VIS.Nq.BPO-21002(h)",
+      "fecha": "2026-07-08",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-529",
+      "oc_id": "OC-9046",
+      "pozo_id": "VIS.Nq.BPO-21002(h)",
+      "fecha": "2026-07-10",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-530",
+      "oc_id": "OC-9046",
+      "pozo_id": "VIS.Nq.BPO-21002(h)",
+      "fecha": "2026-07-12",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-531",
+      "oc_id": "OC-9047",
+      "pozo_id": "PAE.Nq.CASE-112(h)",
+      "fecha": "2026-07-02",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-532",
+      "oc_id": "OC-9047",
+      "pozo_id": "PAE.Nq.CASE-112(h)",
+      "fecha": "2026-07-04",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-533",
+      "oc_id": "OC-9047",
+      "pozo_id": "PAE.Nq.CASE-112(h)",
+      "fecha": "2026-07-06",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-534",
+      "oc_id": "OC-9047",
+      "pozo_id": "PAE.Nq.CASE-112(h)",
+      "fecha": "2026-07-08",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-535",
+      "oc_id": "OC-9047",
+      "pozo_id": "PAE.Nq.CASE-112(h)",
+      "fecha": "2026-07-10",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-536",
+      "oc_id": "OC-9047",
+      "pozo_id": "PAE.Nq.CASE-112(h)",
+      "fecha": "2026-07-12",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-537",
+      "oc_id": "OC-9048",
+      "pozo_id": "PCN.Nq.BdC-1056(h)",
+      "fecha": "2026-07-02",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-538",
+      "oc_id": "OC-9048",
+      "pozo_id": "PCN.Nq.BdC-1056(h)",
+      "fecha": "2026-07-04",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-539",
+      "oc_id": "OC-9048",
+      "pozo_id": "PCN.Nq.BdC-1056(h)",
+      "fecha": "2026-07-06",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-540",
+      "oc_id": "OC-9048",
+      "pozo_id": "PCN.Nq.BdC-1056(h)",
+      "fecha": "2026-07-08",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-541",
+      "oc_id": "OC-9048",
+      "pozo_id": "PCN.Nq.BdC-1056(h)",
+      "fecha": "2026-07-10",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-542",
+      "oc_id": "OC-9048",
+      "pozo_id": "PCN.Nq.BdC-1056(h)",
+      "fecha": "2026-07-12",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-543",
+      "oc_id": "OC-9049",
+      "pozo_id": "SHE.Nq.CdL-60(h)",
+      "fecha": "2026-07-02",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-544",
+      "oc_id": "OC-9049",
+      "pozo_id": "SHE.Nq.CdL-60(h)",
+      "fecha": "2026-07-04",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-545",
+      "oc_id": "OC-9049",
+      "pozo_id": "SHE.Nq.CdL-60(h)",
+      "fecha": "2026-07-06",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-546",
+      "oc_id": "OC-9049",
+      "pozo_id": "SHE.Nq.CdL-60(h)",
+      "fecha": "2026-07-08",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-547",
+      "oc_id": "OC-9049",
+      "pozo_id": "SHE.Nq.CdL-60(h)",
+      "fecha": "2026-07-10",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-548",
+      "oc_id": "OC-9049",
+      "pozo_id": "SHE.Nq.CdL-60(h)",
+      "fecha": "2026-07-12",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-549",
+      "oc_id": "OC-9050",
+      "pozo_id": "TPT.Nq.PPar-121(h)",
+      "fecha": "2026-07-02",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-550",
+      "oc_id": "OC-9050",
+      "pozo_id": "TPT.Nq.PPar-121(h)",
+      "fecha": "2026-07-04",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-551",
+      "oc_id": "OC-9050",
+      "pozo_id": "TPT.Nq.PPar-121(h)",
+      "fecha": "2026-07-06",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-552",
+      "oc_id": "OC-9050",
+      "pozo_id": "TPT.Nq.PPar-121(h)",
+      "fecha": "2026-07-08",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-553",
+      "oc_id": "OC-9050",
+      "pozo_id": "TPT.Nq.PPar-121(h)",
+      "fecha": "2026-07-10",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-554",
+      "oc_id": "OC-9050",
+      "pozo_id": "TPT.Nq.PPar-121(h)",
+      "fecha": "2026-07-12",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-555",
+      "oc_id": "OC-9051",
+      "pozo_id": "YPF.Nq.LCav-797(h)",
+      "fecha": "2026-07-02",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-556",
+      "oc_id": "OC-9051",
+      "pozo_id": "YPF.Nq.LCav-797(h)",
+      "fecha": "2026-07-04",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-557",
+      "oc_id": "OC-9051",
+      "pozo_id": "YPF.Nq.LCav-797(h)",
+      "fecha": "2026-07-06",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-558",
+      "oc_id": "OC-9051",
+      "pozo_id": "YPF.Nq.LCav-797(h)",
+      "fecha": "2026-07-08",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-559",
+      "oc_id": "OC-9051",
+      "pozo_id": "YPF.Nq.LCav-797(h)",
+      "fecha": "2026-07-10",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-560",
+      "oc_id": "OC-9051",
+      "pozo_id": "YPF.Nq.LCav-797(h)",
+      "fecha": "2026-07-12",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-561",
+      "oc_id": "OC-9052",
+      "pozo_id": "PAM.Nq.RdA-2069(h)",
+      "fecha": "2026-07-02",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-562",
+      "oc_id": "OC-9052",
+      "pozo_id": "PAM.Nq.RdA-2069(h)",
+      "fecha": "2026-07-04",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-563",
+      "oc_id": "OC-9052",
+      "pozo_id": "PAM.Nq.RdA-2069(h)",
+      "fecha": "2026-07-06",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-564",
+      "oc_id": "OC-9052",
+      "pozo_id": "PAM.Nq.RdA-2069(h)",
+      "fecha": "2026-07-08",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-565",
+      "oc_id": "OC-9052",
+      "pozo_id": "PAM.Nq.RdA-2069(h)",
+      "fecha": "2026-07-10",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    },
+    {
+      "id": "PD-566",
+      "oc_id": "OC-9052",
+      "pozo_id": "PAM.Nq.RdA-2069(h)",
+      "fecha": "2026-07-12",
+      "horas_operativas": 10,
+      "horas_standby": 0,
+      "firma_contratista": "Capataz Contratista",
+      "firma_comitente": "Sup. Operadora",
+      "asistencia_validada": true,
+      "monto_calculado_cents": 450000
+    }
+  ],
+  "remitos": [
+    {
+      "id": "REM-888",
+      "oc_id": "OC-9041",
+      "pozo_id": "PLU.Nq.LCa-3056(h)",
+      "fecha": "2026-06-02",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 100,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Ing. M. Pereyra"
+    },
+    {
+      "id": "REM-891",
+      "oc_id": "OC-9041",
+      "pozo_id": "PLU.Nq.LCa-3056(h)",
+      "fecha": "2026-06-05",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 60,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Ing. M. Pereyra"
+    },
+    {
+      "id": "REM-889",
+      "oc_id": "OC-9041",
+      "pozo_id": "PLU.Nq.LCa-3056(h)",
+      "fecha": "2026-06-11",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 60,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Ing. R. Gómez"
+    },
+    {
+      "id": "REM-890",
+      "oc_id": "OC-9041",
+      "pozo_id": "PLU.Nq.LCa-3056(h)",
+      "fecha": "2026-06-13",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 60,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Ing. R. Gómez"
+    },
+    {
+      "id": "REM-901",
+      "oc_id": "OC-9042",
+      "pozo_id": "YPF.Nq.LACh-856(h)",
+      "fecha": "2026-07-03",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-902",
+      "oc_id": "OC-9042",
+      "pozo_id": "YPF.Nq.LACh-856(h)",
+      "fecha": "2026-07-06",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-903",
+      "oc_id": "OC-9042",
+      "pozo_id": "YPF.Nq.LACh-856(h)",
+      "fecha": "2026-07-09",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-904",
+      "oc_id": "OC-9042",
+      "pozo_id": "YPF.Nq.LACh-856(h)",
+      "fecha": "2026-07-12",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-905",
+      "oc_id": "OC-9042",
+      "pozo_id": "YPF.Nq.LACh-856(h)",
+      "fecha": "2026-07-15",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-906",
+      "oc_id": "OC-9043",
+      "pozo_id": "YPF.Nq.LLL-1833(h)",
+      "fecha": "2026-07-03",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-907",
+      "oc_id": "OC-9043",
+      "pozo_id": "YPF.Nq.LLL-1833(h)",
+      "fecha": "2026-07-06",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-908",
+      "oc_id": "OC-9043",
+      "pozo_id": "YPF.Nq.LLL-1833(h)",
+      "fecha": "2026-07-09",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-909",
+      "oc_id": "OC-9043",
+      "pozo_id": "YPF.Nq.LLL-1833(h)",
+      "fecha": "2026-07-12",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-910",
+      "oc_id": "OC-9043",
+      "pozo_id": "YPF.Nq.LLL-1833(h)",
+      "fecha": "2026-07-15",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-911",
+      "oc_id": "OC-9044",
+      "pozo_id": "YPF.Nq.LajE-158(h)",
+      "fecha": "2026-07-03",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-912",
+      "oc_id": "OC-9044",
+      "pozo_id": "YPF.Nq.LajE-158(h)",
+      "fecha": "2026-07-06",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-913",
+      "oc_id": "OC-9044",
+      "pozo_id": "YPF.Nq.LajE-158(h)",
+      "fecha": "2026-07-09",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-914",
+      "oc_id": "OC-9044",
+      "pozo_id": "YPF.Nq.LajE-158(h)",
+      "fecha": "2026-07-12",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-915",
+      "oc_id": "OC-9044",
+      "pozo_id": "YPF.Nq.LajE-158(h)",
+      "fecha": "2026-07-15",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 16800,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-916",
+      "oc_id": "OC-9045",
+      "pozo_id": "PAM.Nq.RdA-2096(h)",
+      "fecha": "2026-07-03",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-917",
+      "oc_id": "OC-9045",
+      "pozo_id": "PAM.Nq.RdA-2096(h)",
+      "fecha": "2026-07-06",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-918",
+      "oc_id": "OC-9045",
+      "pozo_id": "PAM.Nq.RdA-2096(h)",
+      "fecha": "2026-07-09",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-919",
+      "oc_id": "OC-9045",
+      "pozo_id": "PAM.Nq.RdA-2096(h)",
+      "fecha": "2026-07-12",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-920",
+      "oc_id": "OC-9045",
+      "pozo_id": "PAM.Nq.RdA-2096(h)",
+      "fecha": "2026-07-15",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-921",
+      "oc_id": "OC-9046",
+      "pozo_id": "VIS.Nq.BPO-21002(h)",
+      "fecha": "2026-07-03",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-922",
+      "oc_id": "OC-9046",
+      "pozo_id": "VIS.Nq.BPO-21002(h)",
+      "fecha": "2026-07-06",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-923",
+      "oc_id": "OC-9046",
+      "pozo_id": "VIS.Nq.BPO-21002(h)",
+      "fecha": "2026-07-09",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-924",
+      "oc_id": "OC-9046",
+      "pozo_id": "VIS.Nq.BPO-21002(h)",
+      "fecha": "2026-07-12",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-925",
+      "oc_id": "OC-9046",
+      "pozo_id": "VIS.Nq.BPO-21002(h)",
+      "fecha": "2026-07-15",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-926",
+      "oc_id": "OC-9047",
+      "pozo_id": "PAE.Nq.CASE-112(h)",
+      "fecha": "2026-07-03",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-927",
+      "oc_id": "OC-9047",
+      "pozo_id": "PAE.Nq.CASE-112(h)",
+      "fecha": "2026-07-06",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-928",
+      "oc_id": "OC-9047",
+      "pozo_id": "PAE.Nq.CASE-112(h)",
+      "fecha": "2026-07-09",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-929",
+      "oc_id": "OC-9047",
+      "pozo_id": "PAE.Nq.CASE-112(h)",
+      "fecha": "2026-07-12",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-930",
+      "oc_id": "OC-9047",
+      "pozo_id": "PAE.Nq.CASE-112(h)",
+      "fecha": "2026-07-15",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-931",
+      "oc_id": "OC-9048",
+      "pozo_id": "PCN.Nq.BdC-1056(h)",
+      "fecha": "2026-07-03",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-932",
+      "oc_id": "OC-9048",
+      "pozo_id": "PCN.Nq.BdC-1056(h)",
+      "fecha": "2026-07-06",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-933",
+      "oc_id": "OC-9048",
+      "pozo_id": "PCN.Nq.BdC-1056(h)",
+      "fecha": "2026-07-09",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-934",
+      "oc_id": "OC-9048",
+      "pozo_id": "PCN.Nq.BdC-1056(h)",
+      "fecha": "2026-07-12",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-935",
+      "oc_id": "OC-9048",
+      "pozo_id": "PCN.Nq.BdC-1056(h)",
+      "fecha": "2026-07-15",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-936",
+      "oc_id": "OC-9049",
+      "pozo_id": "SHE.Nq.CdL-60(h)",
+      "fecha": "2026-07-03",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-937",
+      "oc_id": "OC-9049",
+      "pozo_id": "SHE.Nq.CdL-60(h)",
+      "fecha": "2026-07-06",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-938",
+      "oc_id": "OC-9049",
+      "pozo_id": "SHE.Nq.CdL-60(h)",
+      "fecha": "2026-07-09",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-939",
+      "oc_id": "OC-9049",
+      "pozo_id": "SHE.Nq.CdL-60(h)",
+      "fecha": "2026-07-12",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-940",
+      "oc_id": "OC-9049",
+      "pozo_id": "SHE.Nq.CdL-60(h)",
+      "fecha": "2026-07-15",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-941",
+      "oc_id": "OC-9050",
+      "pozo_id": "TPT.Nq.PPar-121(h)",
+      "fecha": "2026-07-03",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-942",
+      "oc_id": "OC-9050",
+      "pozo_id": "TPT.Nq.PPar-121(h)",
+      "fecha": "2026-07-06",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-943",
+      "oc_id": "OC-9050",
+      "pozo_id": "TPT.Nq.PPar-121(h)",
+      "fecha": "2026-07-09",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-944",
+      "oc_id": "OC-9050",
+      "pozo_id": "TPT.Nq.PPar-121(h)",
+      "fecha": "2026-07-12",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-945",
+      "oc_id": "OC-9050",
+      "pozo_id": "TPT.Nq.PPar-121(h)",
+      "fecha": "2026-07-15",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-946",
+      "oc_id": "OC-9051",
+      "pozo_id": "YPF.Nq.LCav-797(h)",
+      "fecha": "2026-07-03",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-947",
+      "oc_id": "OC-9051",
+      "pozo_id": "YPF.Nq.LCav-797(h)",
+      "fecha": "2026-07-06",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-948",
+      "oc_id": "OC-9051",
+      "pozo_id": "YPF.Nq.LCav-797(h)",
+      "fecha": "2026-07-09",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-949",
+      "oc_id": "OC-9051",
+      "pozo_id": "YPF.Nq.LCav-797(h)",
+      "fecha": "2026-07-12",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-950",
+      "oc_id": "OC-9051",
+      "pozo_id": "YPF.Nq.LCav-797(h)",
+      "fecha": "2026-07-15",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-951",
+      "oc_id": "OC-9052",
+      "pozo_id": "PAM.Nq.RdA-2069(h)",
+      "fecha": "2026-07-03",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-952",
+      "oc_id": "OC-9052",
+      "pozo_id": "PAM.Nq.RdA-2069(h)",
+      "fecha": "2026-07-06",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-953",
+      "oc_id": "OC-9052",
+      "pozo_id": "PAM.Nq.RdA-2069(h)",
+      "fecha": "2026-07-09",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-954",
+      "oc_id": "OC-9052",
+      "pozo_id": "PAM.Nq.RdA-2069(h)",
+      "fecha": "2026-07-12",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    },
+    {
+      "id": "REM-955",
+      "oc_id": "OC-9052",
+      "pozo_id": "PAM.Nq.RdA-2069(h)",
+      "fecha": "2026-07-15",
+      "tipo_insumo_servicio": "Arena silícea 40/70",
+      "cantidad": 80,
+      "unidad": "tn",
+      "tarifa_unitaria_cents": 14000,
+      "firma_recepcion": "Sup. Campo"
+    }
+  ],
+  "certificaciones": [
+    {
+      "id": "CERT-9041-01",
+      "oc_id": "OC-9041",
+      "periodo": "2026-06-S1",
+      "monto_declarado_cents": 4040000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-888",
+        "REM-891",
+        "PD-401",
+        "PD-402",
+        "PD-403",
+        "PD-404"
+      ]
+    },
+    {
+      "id": "CERT-9041-02",
+      "oc_id": "OC-9041",
+      "periodo": "2026-06-S2",
+      "monto_declarado_cents": 2940000,
+      "estado": "OBSERVADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-889",
+        "REM-890",
+        "REM-891"
+      ]
+    },
+    {
+      "id": "CERT-9042-01",
+      "oc_id": "OC-9042",
+      "periodo": "2026-07-Q1",
+      "monto_declarado_cents": 4710000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-901",
+        "REM-902",
+        "REM-903",
+        "PD-501",
+        "PD-502",
+        "PD-503"
+      ]
+    },
+    {
+      "id": "CERT-9042-02",
+      "oc_id": "OC-9042",
+      "periodo": "2026-07-Q2",
+      "monto_declarado_cents": 3590000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-904",
+        "REM-905",
+        "PD-504",
+        "PD-505",
+        "PD-506"
+      ]
+    },
+    {
+      "id": "CERT-9043-01",
+      "oc_id": "OC-9043",
+      "periodo": "2026-07-Q1",
+      "monto_declarado_cents": 4710000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-906",
+        "REM-907",
+        "REM-908",
+        "PD-507",
+        "PD-508",
+        "PD-509"
+      ]
+    },
+    {
+      "id": "CERT-9043-02",
+      "oc_id": "OC-9043",
+      "periodo": "2026-07-Q2",
+      "monto_declarado_cents": 3734000,
+      "estado": "OBSERVADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-909",
+        "REM-910",
+        "PD-510",
+        "PD-511",
+        "PD-512"
+      ]
+    },
+    {
+      "id": "CERT-9044-01",
+      "oc_id": "OC-9044",
+      "periodo": "2026-07-Q1",
+      "monto_declarado_cents": 4710000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-911",
+        "REM-912",
+        "REM-913",
+        "PD-513",
+        "PD-514",
+        "PD-515"
+      ]
+    },
+    {
+      "id": "CERT-9044-02",
+      "oc_id": "OC-9044",
+      "periodo": "2026-07-Q2",
+      "monto_declarado_cents": 3814000,
+      "estado": "OBSERVADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-914",
+        "REM-915",
+        "PD-516",
+        "PD-517",
+        "PD-518"
+      ]
+    },
+    {
+      "id": "CERT-9045-01",
+      "oc_id": "OC-9045",
+      "periodo": "2026-07-Q1",
+      "monto_declarado_cents": 4710000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-916",
+        "REM-917",
+        "REM-918",
+        "PD-519",
+        "PD-520",
+        "PD-521"
+      ]
+    },
+    {
+      "id": "CERT-9045-02",
+      "oc_id": "OC-9045",
+      "periodo": "2026-07-Q2",
+      "monto_declarado_cents": 2690000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-919",
+        "REM-920",
+        "PD-522"
+      ]
+    },
+    {
+      "id": "CERT-9046-01",
+      "oc_id": "OC-9046",
+      "periodo": "2026-07-Q1",
+      "monto_declarado_cents": 4710000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-921",
+        "REM-922",
+        "REM-923",
+        "PD-525",
+        "PD-526",
+        "PD-527"
+      ]
+    },
+    {
+      "id": "CERT-9046-02",
+      "oc_id": "OC-9046",
+      "periodo": "2026-07-Q2",
+      "monto_declarado_cents": 2690000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-924",
+        "REM-925",
+        "PD-528"
+      ]
+    },
+    {
+      "id": "CERT-9047-01",
+      "oc_id": "OC-9047",
+      "periodo": "2026-07-Q1",
+      "monto_declarado_cents": 4710000,
+      "estado": "OBSERVADA",
+      "es_parcial": true,
+      "respaldo_ids": [
+        "REM-926",
+        "REM-927",
+        "REM-928",
+        "PD-531",
+        "PD-532",
+        "PD-533"
+      ]
+    },
+    {
+      "id": "CERT-9047-02",
+      "oc_id": "OC-9047",
+      "periodo": "2026-07-Q2",
+      "monto_declarado_cents": 3590000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-929",
+        "REM-930",
+        "PD-534",
+        "PD-535",
+        "PD-536"
+      ]
+    },
+    {
+      "id": "CERT-9048-01",
+      "oc_id": "OC-9048",
+      "periodo": "2026-07-Q1",
+      "monto_declarado_cents": 4710000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-931",
+        "REM-932",
+        "REM-933",
+        "PD-537",
+        "PD-538",
+        "PD-539"
+      ]
+    },
+    {
+      "id": "CERT-9048-02",
+      "oc_id": "OC-9048",
+      "periodo": "2026-07-Q2",
+      "monto_declarado_cents": 3590000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-934",
+        "REM-935",
+        "PD-540",
+        "PD-541",
+        "PD-542"
+      ]
+    },
+    {
+      "id": "CERT-9049-01",
+      "oc_id": "OC-9049",
+      "periodo": "2026-07-Q1",
+      "monto_declarado_cents": 4710000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-936",
+        "REM-937",
+        "REM-938",
+        "PD-543",
+        "PD-544",
+        "PD-545"
+      ]
+    },
+    {
+      "id": "CERT-9049-02",
+      "oc_id": "OC-9049",
+      "periodo": "2026-07-Q2",
+      "monto_declarado_cents": 3590000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-939",
+        "REM-940",
+        "PD-546",
+        "PD-547",
+        "PD-548"
+      ]
+    },
+    {
+      "id": "CERT-9050-01",
+      "oc_id": "OC-9050",
+      "periodo": "2026-07-Q1",
+      "monto_declarado_cents": 4710000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-941",
+        "REM-942",
+        "REM-943",
+        "PD-549",
+        "PD-550",
+        "PD-551"
+      ]
+    },
+    {
+      "id": "CERT-9050-02",
+      "oc_id": "OC-9050",
+      "periodo": "2026-07-Q2",
+      "monto_declarado_cents": 3590000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-944",
+        "REM-945",
+        "PD-552",
+        "PD-553",
+        "PD-554"
+      ]
+    },
+    {
+      "id": "CERT-9051-01",
+      "oc_id": "OC-9051",
+      "periodo": "2026-07-Q1",
+      "monto_declarado_cents": 4710000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-946",
+        "REM-947",
+        "REM-948",
+        "PD-555",
+        "PD-556",
+        "PD-557"
+      ]
+    },
+    {
+      "id": "CERT-9051-02",
+      "oc_id": "OC-9051",
+      "periodo": "2026-07-Q2",
+      "monto_declarado_cents": 3590000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-949",
+        "REM-950",
+        "PD-558",
+        "PD-559",
+        "PD-560"
+      ]
+    },
+    {
+      "id": "CERT-9052-01",
+      "oc_id": "OC-9052",
+      "periodo": "2026-07-Q1",
+      "monto_declarado_cents": 4710000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-951",
+        "REM-952",
+        "REM-953",
+        "PD-561",
+        "PD-562",
+        "PD-563"
+      ]
+    },
+    {
+      "id": "CERT-9052-02",
+      "oc_id": "OC-9052",
+      "periodo": "2026-07-Q2",
+      "monto_declarado_cents": 3590000,
+      "estado": "APROBADA",
+      "es_parcial": false,
+      "respaldo_ids": [
+        "REM-954",
+        "REM-955",
+        "PD-564",
+        "PD-565",
+        "PD-566"
+      ]
+    }
+  ],
+  "facturas": [
+    {
+      "id": "FAC-0004-00018105",
+      "numero": "0004-00018105",
+      "oc_id": "OC-9041",
+      "proveedor": "Transportes del Sur S.R.L.",
+      "fecha": "2026-06-14",
+      "monto_neto_cents": 4040000,
+      "impuestos_cents": 848400,
+      "monto_total_cents": 4888400,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 160,
+      "certificacion_ids": [
+        "CERT-9041-01"
+      ]
+    },
+    {
+      "id": "FAC-0004-00018291",
+      "numero": "0004-00018291",
+      "oc_id": "OC-9041",
+      "proveedor": "Transportes del Sur S.R.L.",
+      "fecha": "2026-06-21",
+      "monto_neto_cents": 2940000,
+      "impuestos_cents": 617400,
+      "monto_total_cents": 3557400,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 210,
+      "certificacion_ids": [
+        "CERT-9041-02"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018301",
+      "numero": "0002-00018301",
+      "oc_id": "OC-9042",
+      "proveedor": "Servicios Petroleros Neuquén S.A.",
+      "fecha": "2026-07-18",
+      "monto_neto_cents": 4710000,
+      "impuestos_cents": 989100,
+      "monto_total_cents": 5699100,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 240,
+      "certificacion_ids": [
+        "CERT-9042-01"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018302",
+      "numero": "0002-00018302",
+      "oc_id": "OC-9042",
+      "proveedor": "Servicios Petroleros Neuquén S.A.",
+      "fecha": "2026-07-31",
+      "monto_neto_cents": 3590000,
+      "impuestos_cents": 753900,
+      "monto_total_cents": 4343900,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 160,
+      "certificacion_ids": [
+        "CERT-9042-02"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018303",
+      "numero": "0002-00018303",
+      "oc_id": "OC-9043",
+      "proveedor": "Logística Añelo S.A.",
+      "fecha": "2026-07-18",
+      "monto_neto_cents": 4710000,
+      "impuestos_cents": 989100,
+      "monto_total_cents": 5699100,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 240,
+      "certificacion_ids": [
+        "CERT-9043-01"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018304",
+      "numero": "0002-00018304",
+      "oc_id": "OC-9043",
+      "proveedor": "Logística Añelo S.A.",
+      "fecha": "2026-07-31",
+      "monto_neto_cents": 3734000,
+      "impuestos_cents": 784140,
+      "monto_total_cents": 4518140,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 160,
+      "certificacion_ids": [
+        "CERT-9043-02"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018305",
+      "numero": "0002-00018305",
+      "oc_id": "OC-9044",
+      "proveedor": "Vial & Arenas Patagónicas S.R.L.",
+      "fecha": "2026-07-18",
+      "monto_neto_cents": 4710000,
+      "impuestos_cents": 989100,
+      "monto_total_cents": 5699100,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 240,
+      "certificacion_ids": [
+        "CERT-9044-01"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018306",
+      "numero": "0002-00018306",
+      "oc_id": "OC-9044",
+      "proveedor": "Vial & Arenas Patagónicas S.R.L.",
+      "fecha": "2026-07-31",
+      "monto_neto_cents": 3814000,
+      "impuestos_cents": 800940,
+      "monto_total_cents": 4614940,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 160,
+      "certificacion_ids": [
+        "CERT-9044-02"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018307",
+      "numero": "0002-00018307",
+      "oc_id": "OC-9045",
+      "proveedor": "Ingeniería de Pozo Austral S.A.",
+      "fecha": "2026-07-18",
+      "monto_neto_cents": 4710000,
+      "impuestos_cents": 989100,
+      "monto_total_cents": 5699100,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 240,
+      "certificacion_ids": [
+        "CERT-9045-01"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018308",
+      "numero": "0002-00018308",
+      "oc_id": "OC-9045",
+      "proveedor": "Ingeniería de Pozo Austral S.A.",
+      "fecha": "2026-07-31",
+      "monto_neto_cents": 2690000,
+      "impuestos_cents": 564900,
+      "monto_total_cents": 3254900,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 160,
+      "certificacion_ids": [
+        "CERT-9045-02"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018309",
+      "numero": "0002-00018309",
+      "oc_id": "OC-9046",
+      "proveedor": "Grupo Bombeo Cuenca S.A.",
+      "fecha": "2026-07-18",
+      "monto_neto_cents": 4710000,
+      "impuestos_cents": 989100,
+      "monto_total_cents": 5699100,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 240,
+      "certificacion_ids": [
+        "CERT-9046-01"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018310",
+      "numero": "0002-00018310",
+      "oc_id": "OC-9046",
+      "proveedor": "Grupo Bombeo Cuenca S.A.",
+      "fecha": "2026-07-31",
+      "monto_neto_cents": 2690000,
+      "impuestos_cents": 564900,
+      "monto_total_cents": 3254900,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 160,
+      "certificacion_ids": [
+        "CERT-9046-02"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018311",
+      "numero": "0002-00018311",
+      "oc_id": "OC-9047",
+      "proveedor": "Transportes del Sur S.R.L.",
+      "fecha": "2026-07-18",
+      "monto_neto_cents": 4710000,
+      "impuestos_cents": 989100,
+      "monto_total_cents": 5849100,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 240,
+      "certificacion_ids": [
+        "CERT-9047-01"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018312",
+      "numero": "0002-00018312",
+      "oc_id": "OC-9047",
+      "proveedor": "Transportes del Sur S.R.L.",
+      "fecha": "2026-07-31",
+      "monto_neto_cents": 3590000,
+      "impuestos_cents": 753900,
+      "monto_total_cents": 4343900,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 160,
+      "certificacion_ids": [
+        "CERT-9047-02"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018313",
+      "numero": "0002-00018313",
+      "oc_id": "OC-9048",
+      "proveedor": "Servicios Petroleros Neuquén S.A.",
+      "fecha": "2026-07-18",
+      "monto_neto_cents": 4710000,
+      "impuestos_cents": 989100,
+      "monto_total_cents": 5699100,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 240,
+      "certificacion_ids": [
+        "CERT-9048-01"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018314",
+      "numero": "0002-00018314",
+      "oc_id": "OC-9048",
+      "proveedor": "Servicios Petroleros Neuquén S.A.",
+      "fecha": "2026-07-31",
+      "monto_neto_cents": 3590000,
+      "impuestos_cents": 753900,
+      "monto_total_cents": 4343900,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 160,
+      "certificacion_ids": [
+        "CERT-9048-02"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018315",
+      "numero": "0002-00018315",
+      "oc_id": "OC-9049",
+      "proveedor": "Logística Añelo S.A.",
+      "fecha": "2026-07-18",
+      "monto_neto_cents": 4710000,
+      "impuestos_cents": 989100,
+      "monto_total_cents": 5699100,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 240,
+      "certificacion_ids": [
+        "CERT-9049-01"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018316",
+      "numero": "0002-00018316",
+      "oc_id": "OC-9049",
+      "proveedor": "Logística Añelo S.A.",
+      "fecha": "2026-07-31",
+      "monto_neto_cents": 3590000,
+      "impuestos_cents": 753900,
+      "monto_total_cents": 4343900,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 160,
+      "certificacion_ids": [
+        "CERT-9049-02"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018317",
+      "numero": "0002-00018317",
+      "oc_id": "OC-9050",
+      "proveedor": "Vial & Arenas Patagónicas S.R.L.",
+      "fecha": "2026-07-18",
+      "monto_neto_cents": 4710000,
+      "impuestos_cents": 989100,
+      "monto_total_cents": 5699100,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 240,
+      "certificacion_ids": [
+        "CERT-9050-01"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018318",
+      "numero": "0002-00018318",
+      "oc_id": "OC-9050",
+      "proveedor": "Vial & Arenas Patagónicas S.R.L.",
+      "fecha": "2026-07-31",
+      "monto_neto_cents": 3590000,
+      "impuestos_cents": 753900,
+      "monto_total_cents": 4343900,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 160,
+      "certificacion_ids": [
+        "CERT-9050-02"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018319",
+      "numero": "0002-00018319",
+      "oc_id": "OC-9051",
+      "proveedor": "Ingeniería de Pozo Austral S.A.",
+      "fecha": "2026-07-18",
+      "monto_neto_cents": 4710000,
+      "impuestos_cents": 989100,
+      "monto_total_cents": 5699100,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 240,
+      "certificacion_ids": [
+        "CERT-9051-01"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018320",
+      "numero": "0002-00018320",
+      "oc_id": "OC-9051",
+      "proveedor": "Ingeniería de Pozo Austral S.A.",
+      "fecha": "2026-07-31",
+      "monto_neto_cents": 3590000,
+      "impuestos_cents": 753900,
+      "monto_total_cents": 4343900,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 160,
+      "certificacion_ids": [
+        "CERT-9051-02"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018321",
+      "numero": "0002-00018321",
+      "oc_id": "OC-9052",
+      "proveedor": "Grupo Bombeo Cuenca S.A.",
+      "fecha": "2026-07-18",
+      "monto_neto_cents": 4710000,
+      "impuestos_cents": 989100,
+      "monto_total_cents": 5699100,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 240,
+      "certificacion_ids": [
+        "CERT-9052-01"
+      ]
+    },
+    {
+      "id": "FAC-0002-00018322",
+      "numero": "0002-00018322",
+      "oc_id": "OC-9052",
+      "proveedor": "Grupo Bombeo Cuenca S.A.",
+      "fecha": "2026-07-31",
+      "monto_neto_cents": 3590000,
+      "impuestos_cents": 753900,
+      "monto_total_cents": 4343900,
+      "moneda": "USD",
+      "cantidad_facturada_arena_tn": 160,
+      "certificacion_ids": [
+        "CERT-9052-02"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datos de la locación · Centinela</title>
+<style>
+:root{--bg:#08090b;--p1:#121418;--p2:#171a1f;--edge:#262a31;--tx:#e8eaed;--mut:#7c8490;--dim:#3a4049;--lcdg:#86ffb8;--g:#3ddc84;--r:#ff4545;--a:#ffb020;--c:#4fc3ff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:500 14px/1.45 ui-sans-serif,system-ui,-apple-system,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--edge)}
+.top{display:flex;align-items:center;gap:12px;padding:12px 24px}
+.brand{font:800 15px ui-monospace,Menlo,monospace;letter-spacing:.12em}.brand span{color:var(--mut);font-weight:600}
+a.back{color:var(--mut);font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-decoration:none;border:1px solid var(--edge);border-radius:8px;padding:8px 11px}
+.sp{flex:1}
+#st{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--mut)}
+#st.ok{color:var(--g)}#st.err{color:var(--r)}#st.dirty{color:var(--a)}
+.tabs{display:flex;gap:4px;padding:0 24px;overflow-x:auto}
+.tab{all:unset;cursor:pointer;padding:10px 14px;font:700 11.5px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--mut);border-bottom:2px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--tx);border-color:var(--c)}
+.tab small{color:var(--dim);margin-left:5px}
+.btn{background:#1c2026;border:1px solid var(--edge);color:var(--tx);border-radius:8px;padding:9px 13px;font:700 11.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;cursor:pointer;text-transform:uppercase;white-space:nowrap}
+.btn:hover{border-color:var(--mut)}
+.btn.save{background:linear-gradient(180deg,#2fbf6f,#1f8f52);border-color:#0d4a29;color:#03140a}
+.btn.save:disabled{opacity:.45;cursor:default}
+.btn.x{padding:6px 9px;color:var(--mut)}.btn.x:hover{color:var(--r);border-color:var(--r)}
+.btn.sm{padding:6px 10px;font-size:10.5px}
+main{max-width:1240px;margin:0 auto;padding:18px 24px 60px;display:flex;flex-direction:column;gap:16px}
+.intro{color:var(--mut);max-width:90ch;font-size:13.5px}.intro b{color:var(--tx)}
+#errs{display:none;border:1px solid rgba(255,69,69,.5);background:rgba(255,69,69,.07);border-radius:10px;padding:12px 16px}
+#errs.on{display:block}#errs b{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--r)}#errs li{margin:4px 0 0 18px;font-size:13.5px}
+.card{background:linear-gradient(180deg,var(--p2),var(--p1));border:1px solid var(--edge);border-radius:12px;padding:16px 18px}
+.h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.h h2{font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.item{border:1px solid var(--edge);border-radius:10px;padding:12px 14px;background:#0d0f12;display:flex;flex-direction:column;gap:12px}
+.item+.item{margin-top:10px}
+.item.off{opacity:.55}
+.grid{display:grid;gap:10px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.grid.w{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+label.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f>span,.lbl{font:700 9.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.src{font:600 9.5px ui-monospace,Menlo,monospace;color:var(--dim);letter-spacing:.04em;text-transform:none;font-style:normal}
+input,select{background:#0b0d10;border:1px solid var(--edge);border-radius:7px;color:var(--tx);padding:8px 10px;font:inherit;font-size:13.5px;outline:none;width:100%;min-width:0}
+input:focus,select:focus{border-color:var(--c)}
+input.id{font:800 14px ui-monospace,Menlo,monospace;color:var(--lcdg)}
+input[type=datetime-local],input[type=date]{color-scheme:dark}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{cursor:pointer;user-select:none;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.03em;padding:6px 10px;border-radius:6px;border:1px solid var(--edge);color:var(--mut);background:#111418}
+.chip.on{border-color:var(--g);color:var(--lcdg);background:rgba(61,220,132,.09)}
+.chip.crit::after{content:" ▲";color:var(--a);font-size:9px}
+.sw{display:flex;align-items:center;gap:7px;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--mut);letter-spacing:.08em;cursor:pointer;white-space:nowrap;height:36px}
+.sw input{display:none}
+.sw span{width:30px;height:16px;border-radius:8px;background:#0b0d10;border:1px solid var(--edge);position:relative;flex-shrink:0}
+.sw span::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#555;transition:.15s}
+.sw input:checked+span::after{left:16px;background:var(--a);box-shadow:0 0 8px var(--a)}
+.tag{font:700 10.5px ui-monospace,Menlo,monospace;padding:3px 8px;border-radius:5px;letter-spacing:.04em;white-space:nowrap}
+.tag.ok{background:rgba(61,220,132,.12);color:var(--g)}.tag.no{background:rgba(255,69,69,.12);color:var(--r)}.tag.wa{background:rgba(255,176,32,.12);color:var(--a)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.caps{display:flex;flex-direction:column;gap:6px}
+.cap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.hint{color:var(--dim);font-size:12px}
+[hidden]{display:none!important}
+#lock{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
+#lock b{font:800 14px ui-monospace,Menlo,monospace;letter-spacing:.14em}#lock input{max-width:220px;text-align:center;font:800 26px ui-monospace,Menlo,monospace;letter-spacing:.3em}
+#lock p{color:var(--mut);font-size:13px;text-align:center;max-width:32ch}#lockerr{color:var(--r);font:700 11px ui-monospace,Menlo,monospace}
+@media (max-width:640px){
+ .top{flex-wrap:wrap;padding:10px 14px;gap:8px}.brand{font-size:13px;flex:1}.brand span{display:none}#st{order:3;width:100%}
+ .tabs{padding:0 8px}.tab{padding:10px 9px;font-size:10.5px}
+ main{padding:12px 12px 90px}.card{padding:12px}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid.w{grid-template-columns:minmax(0,1fr)}
+ .cap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}input,select{font-size:16px}
+ .btn.save{position:fixed;left:12px;right:12px;bottom:12px;padding:15px;font-size:13px;z-index:9;box-shadow:0 8px 30px #000}.btn.save:disabled{display:none}
+}
+</style>
+</head>
+<body>
+<div id="lock" hidden><b>DATOS DE LA LOCACIÓN</b><p>Ingresá el PIN que muestra la PC de la base al arrancar.</p><input id="pin" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn save" id="pinok" style="position:static">Entrar</button><span id="lockerr"></span></div>
+<header>
+  <div class="top">
+    <a class="back" href="/" id="back">← CONSOLA</a>
+    <div class="brand">DATOS DE LA LOCACIÓN <span>· LOCACIÓN 3</span></div>
+    <div class="sp"></div>
+    <span id="st">CARGANDO…</span>
+    <button class="btn save" id="save" disabled>Guardar</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-t="permisos" aria-selected="true">PERMISOS DE HOY<small id="np"></small></button>
+    <button class="tab" data-t="turno" aria-selected="false">TURNO</button>
+    <button class="tab" data-t="personas" aria-selected="false">PERSONAS<small id="npe"></small></button>
+    <button class="tab" data-t="catalogos" aria-selected="false">CATÁLOGOS</button>
+  </nav>
+</header>
+
+<main>
+  <div id="errs"><b>NO SE GUARDÓ · CORREGIR</b><ul id="errl"></ul></div>
+  <div id="view"></div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=x=>String(x).padStart(2,'0');
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'persona';
+const isoDT=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const isoD=d=>isoDT(d).slice(0,10);
+let D=null,tab='permisos',PIN=localStorage.getItem('pin')||'';
+
+// acceso a datos por ruta "a.b.0.c"
+const get=p=>p.split('.').reduce((o,k)=>o?.[k],D);
+function set(p,v){const ks=p.split('.'),last=ks.pop();const o=ks.reduce((o,k)=>o[k]??=({}),D);o[last]=v}
+function dirty(){$('st').textContent='CAMBIOS SIN GUARDAR';$('st').className='dirty';$('save').disabled=false}
+
+const inp=(p,label,o={})=>`<label class="f"><span>${label}${o.src?` <em class="src">· ${o.src}</em>`:''}</span><input data-p="${p}" ${o.t?`type="${o.t}"`:''} ${o.k?`data-k="${o.k}"`:''} ${o.cls?`class="${o.cls}"`:''} ${o.list?`list="${o.list}"`:''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.min!=null?`min="${o.min}" max="${o.max}"`:''} value="${esc(o.k==='list'?(get(p)||[]).join(', '):get(p))}"></label>`;
+const sel=(p,label,opts,o={})=>`<label class="f"><span>${label}${o.src?` <em class="src">· ${o.src}</em>`:''}</span><select data-p="${p}">${opts.map(([v,t])=>`<option value="${esc(v)}" ${String(get(p)??'')===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const sw=(p,label)=>`<label class="sw"><input type="checkbox" data-p="${p}" data-k="bool" ${get(p)?'checked':''}><span></span>${label}</label>`;
+const chips=(p,opts)=>`<div class="chips">${opts.map(([v,t,crit])=>`<span class="chip ${crit?'crit':''} ${(get(p)||[]).includes(v)?'on':''}" data-tog="${p}" data-v="${esc(v)}">${esc(t)}</span>`).join('')}</div>`;
+const del=p=>`<button class="btn x" data-del="${p}" title="Quitar">✕</button>`;
+
+const mans=()=>D.catalogos.maniobras;
+const manOpts=()=>mans().map(m=>[m.codigo,m.nombre,m.critica]);
+const pers=()=>Object.entries(D.personas);
+
+function capEstado(c){const def=D.catalogos.capacitaciones.find(x=>x.codigo===c.codigo);if(!def||!c.fecha)return['no','SIN DATO'];
+  const v=new Date(c.fecha+'T00:00');v.setMonth(v.getMonth()+(def.vigencia_meses||12));const dias=Math.floor((v-new Date())/864e5);
+  return dias<0?['no','VENCIDA']:dias<30?['wa','VENCE '+isoD(v)]:['ok','HASTA '+isoD(v)]}
+
+const V={
+permisos:()=>`<p class="intro"><b>El papel del permiso, pasado a datos.</b> La base solo responde "sí" si la persona figura como ejecutante de un permiso <b>activo</b>, vigente, que incluye esa maniobra y es para ese lugar. Campos según la Ficha Técnica SRT de la actividad petrolera, las Reglas de Oro (SRT · Neuquén · sindicato) y HSG250.</p>
+<section class="card"><div class="h"><h2>Permisos de trabajo</h2><button class="btn" data-add="permiso">+ Nuevo permiso</button></div>
+${D.permisos.map((pm,i)=>{const P='permisos.'+i,vig=mans().filter(m=>pm.maniobras.includes(m.codigo)).some(m=>m.requiere_vigia);return`
+<div class="item ${pm.estado==='activo'?'':'off'}">
+ <div class="grid">
+  ${inp(P+'.numero','Número',{cls:'id',ph:'PT-0000'})}
+  ${sel(P+'.estado','Estado',[['borrador','Borrador'],['activo','Activo'],['suspendido','Suspendido'],['cerrado','Cerrado']],{src:'HSG250'})}
+  ${inp(P+'.tipo','Tipo',{ph:'frío, caliente, confinado…'})}
+  ${inp(P+'.lugar','Lugar',{list:'lugares',ph:'ej. tanque 4'})}
+  ${inp(P+'.desde','Desde',{t:'datetime-local'})}
+  ${inp(P+'.hasta','Hasta',{t:'datetime-local'})}
+ </div>
+ <div class="grid w">${inp(P+'.tarea','Tarea',{ph:'qué se hace'})}${inp(P+'.emisor','Emitió y firmó',{ph:'nombre · cargo'})}</div>
+ <div><div class="lbl" style="margin-bottom:6px">Maniobras que incluye</div>${chips(P+'.maniobras',manOpts())}</div>
+ <div class="grid w">
+  <div><div class="lbl" style="margin-bottom:6px">Ejecutantes</div>${chips(P+'.ejecutantes',pers().map(([k,p])=>[k,p.id+' · '+p.nombre]))}</div>
+  <div>${sel(P+'.vigia','Vigía'+(vig?' · obligatorio':''),[['','— sin vigía —'],...pers().filter(([k])=>!pm.ejecutantes.includes(k)).map(([k,p])=>[k,p.id+' · '+p.nombre])],{src:vig?'Ficha SRT · OSHA':''})}</div>
+ </div>
+ <div class="row" style="justify-content:flex-end">${del(P)}</div>
+</div>`}).join('')||'<p class="hint">No hay permisos cargados.</p>'}
+</section>`,
+
+turno:()=>`<p class="intro"><b>Quién trabaja hoy y cuánto descansó.</b> La ley pide <b>12 h de descanso entre jornadas</b> (LCT art. 197): si no se cumplen, la base frena. Día de diagrama y trabajo solo se marcan como alerta; maniobra crítica estando solo se frena (criterio del producto: no hay norma general).</p>
+<section class="card"><div class="h"><h2>Turno</h2><div style="width:170px">${inp('turno.fecha','',{t:'date'})}</div></div>
+${pers().map(([k,p])=>{const T='turno.personas.'+k,t=D.turno.personas[k];
+ if(!t)return`<div class="item off"><div class="row" style="justify-content:space-between"><b>${esc(p.id)} · ${esc(p.nombre)}</b><button class="btn sm" data-addturno="${k}">+ Está en el turno</button></div></div>`;
+ const h=t.inicio&&t.fin_turno_anterior?(new Date(t.inicio)-new Date(t.fin_turno_anterior))/36e5:null;
+ return`<div class="item"><div class="row" style="justify-content:space-between"><b>${esc(p.id)} · ${esc(p.nombre)}</b>
+ ${h==null?'':`<span class="tag ${h>=12?'ok':'no'}">DESCANSO ${h.toFixed(0)} H</span>`}</div>
+ <div class="grid">${inp(T+'.inicio','Empieza',{t:'datetime-local'})}${inp(T+'.fin_turno_anterior','Terminó el anterior',{t:'datetime-local',src:'LCT 197'})}
+ ${inp(T+'.dia_diagrama','Día de diagrama',{t:'number',k:'num',min:1,max:28})}${sw(T+'.solo','TRABAJA SOLO')}</div>
+ <div class="row" style="justify-content:flex-end"><button class="btn sm" data-del="${T}">Sacar del turno</button></div></div>`}).join('')}
+</section>`,
+
+personas:()=>`<p class="intro"><b>Legajo mínimo.</b> Capacitaciones con fecha: vencen según el catálogo (CCT 644/12 art. 13: al menos anual). Apto médico vigente (Ley 19.587 art. 9 · CCT art. 15). Registro de capacitación con DNI y puesto (Res. SRT 905/15).</p>
+<section class="card"><div class="h"><h2>Personas y handys</h2><button class="btn" data-add="persona">+ Agregar persona</button></div>
+${pers().map(([k,p])=>{const P='personas.'+k,apto=p.apto_medico_vence&&new Date(p.apto_medico_vence+'T23:59')>=new Date();return`
+<div class="item">
+ <div class="grid">${inp(P+'.id','ID radio',{cls:'id'})}${inp(P+'.nombre','Nombre')}${inp(P+'.dni','DNI',{ph:'sin puntos'})}
+ ${sel(P+'.rol','Rol',(D.catalogos.roles.includes(p.rol)?D.catalogos.roles:[p.rol,...D.catalogos.roles]).map(r=>[r,r]))}${inp(P+'.empresa','Empresa')}
+ ${inp(P+'.apto_medico_vence','Apto médico vence',{t:'date'})}</div>
+ <div><div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="lbl">Capacitaciones ${apto?'':'<span class="tag no">APTO MÉDICO VENCIDO</span>'}</span><button class="btn sm" data-addcap="${k}">+ Capacitación</button></div>
+ <div class="caps">${(p.capacitaciones||[]).map((c,j)=>{const[cl,tx]=capEstado(c);return`<div class="cap">
+  ${sel(P+'.capacitaciones.'+j+'.codigo','',D.catalogos.capacitaciones.map(x=>[x.codigo,x.nombre]))}${inp(P+'.capacitaciones.'+j+'.fecha','',{t:'date'})}
+  <span class="tag ${cl}">${tx}</span>${del(P+'.capacitaciones.'+j)}</div>`}).join('')||'<p class="hint">Sin capacitaciones: no puede hacer ninguna maniobra.</p>'}</div></div>
+ <div class="row" style="justify-content:flex-end">${del(P)}</div>
+</div>`}).join('')}
+</section>`,
+
+catalogos:()=>`<p class="intro"><b>Lo define HSE una vez.</b> Maniobras alineadas a las 9 Life-Saving Rules de IOGP (Report 459) y a la normativa argentina de cada una. ▲ crítica: nunca estando solo.</p>
+<section class="card"><div class="h"><h2>Maniobras críticas</h2><button class="btn" data-add="maniobra">+ Maniobra</button></div>
+${mans().map((m,i)=>{const P='catalogos.maniobras.'+i;return`<div class="item">
+ <div class="grid">${inp(P+'.codigo','Código',{ph:'MAYUSCULAS_Y_GUION'})}${inp(P+'.nombre','Nombre')}${inp(P+'.regla_iogp','Regla IOGP')}
+ ${sw(P+'.critica','CRÍTICA')}${sw(P+'.requiere_permiso','PIDE PERMISO')}${sw(P+'.requiere_vigia','PIDE VIGÍA')}</div>
+ <div class="grid w">${inp(P+'.claves','Cómo se dice por radio (coma)',{k:'list'})}${inp(P+'.norma','Norma')}</div>
+ <div class="grid w">${inp(P+'.frase','Cómo la nombra la base al aire',{ph:'ej. abrir líneas de alta presión'})}${inp(P+'.no_hacer','Al frenar dice',{ph:'ej. No toques la válvula.'})}${inp(P+'.recaudos','Recaudos mientras espera · los define HSE',{ph:'sin distancias ni valores inventados'})}</div>
+ <div class="row" style="justify-content:flex-end">${del(P)}</div></div>`}).join('')}
+</section>
+<section class="card"><div class="h"><h2>Capacitaciones</h2><button class="btn" data-add="capacitacion">+ Capacitación</button></div>
+${D.catalogos.capacitaciones.map((c,i)=>{const P='catalogos.capacitaciones.'+i;return`<div class="item">
+ <div class="grid">${inp(P+'.codigo','Código')}${inp(P+'.nombre','Nombre')}${inp(P+'.vigencia_meses','Vigencia (meses)',{t:'number',k:'num',min:1,max:60})}</div>
+ <div><div class="lbl" style="margin-bottom:6px">Habilita para</div>${chips(P+'.habilita',manOpts())}</div>
+ <div class="row" style="justify-content:flex-end">${del(P)}</div></div>`}).join('')}
+</section>
+${(D.catalogos.pozos||[]).length?`<section class="card"><div class="h"><h2>Pozos reales de la locación</h2><span class="src">Capítulo IV · Secretaría de Energía</span></div>
+<div class="caps">${D.catalogos.pozos.map(p=>`<div class="item" style="flex-direction:row;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 12px"><b style="font:800 13px ui-monospace,Menlo,monospace;color:var(--lcdg);min-width:90px">${esc(p.alias)}</b><span style="font:600 12px ui-monospace,Menlo,monospace">${esc(p.sigla)}</span><span class="hint">${esc(p.yacimiento)} · ${esc(p.operadora)} · ${esc(p.extraccion)}</span><a class="hint" style="margin-left:auto;color:var(--c)" target="_blank" href="https://www.google.com/maps?q=${p.lat},${p.lon}">${(+p.lat).toFixed(4)}, ${(+p.lon).toFixed(4)} ↗</a></div>`).join('')}</div></section>`:''}
+<section class="card"><div class="grid w">
+ ${inp('catalogos.roles','Roles (coma)',{k:'list'})}${inp('catalogos.lugares','Lugares de la locación (coma)',{k:'list'})}
+ ${inp('supervisor_whatsapp','WhatsApp del supervisor',{ph:'5492991234567'})}${inp('repaso.pregunta','Pregunta de repaso · H04')}
+</div></section>`};
+
+function render(){
+  $('view').innerHTML=V[tab]()+`<datalist id="lugares">${D.catalogos.lugares.map(l=>`<option value="${esc(l)}">`).join('')}</datalist>`;
+  $('np').textContent=D.permisos.filter(p=>p.estado==='activo').length+' activos';$('npe').textContent=Object.keys(D.personas).length;
+  [...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+}
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.t;render();scrollTo(0,0)};
+
+$('view').addEventListener('input',e=>{const el=e.target,p=el.dataset.p;if(!p)return;const k=el.dataset.k;
+  let v=k==='bool'?el.checked:k==='num'?(el.value===''?null:Number(el.value)):k==='list'?el.value.split(',').map(s=>s.trim()).filter(Boolean):el.value;
+  if(p==='supervisor_whatsapp')v=v.replace(/\D/g,'');
+  // si cambia el código de una maniobra o capacitación, se actualiza donde se usa
+  if(/^catalogos\.maniobras\.\d+\.codigo$/.test(p)){const viejo=get(p);v=v.toUpperCase().replace(/[^A-Z_]/g,'_');
+    D.permisos.forEach(x=>x.maniobras=x.maniobras.map(c=>c===viejo?v:c));D.catalogos.capacitaciones.forEach(x=>x.habilita=x.habilita.map(c=>c===viejo?v:c))}
+  if(/^catalogos\.capacitaciones\.\d+\.codigo$/.test(p)){const viejo=get(p);Object.values(D.personas).forEach(x=>(x.capacitaciones||[]).forEach(y=>{if(y.codigo===viejo)y.codigo=v}))}
+  set(p,v);dirty()});
+$('view').addEventListener('change',e=>{if(e.target.dataset.p&&e.target.type!=='text')render()});
+$('view').addEventListener('click',e=>{const t=e.target.closest('[data-tog],[data-del],[data-add],[data-addcap],[data-addturno]');if(!t)return;
+  if(t.dataset.tog){const l=get(t.dataset.tog)||[];const v=t.dataset.v,i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);set(t.dataset.tog,l);
+    // un ejecutante no puede ser vigía
+    const pm=t.dataset.tog.match(/^permisos\.(\d+)\.ejecutantes$/);if(pm){const x=D.permisos[+pm[1]];if(x.ejecutantes.includes(x.vigia))x.vigia=''}}
+  if(t.dataset.del){const ks=t.dataset.del.split('.'),last=ks.pop(),o=ks.reduce((o,k)=>o[k],D);
+    if(Array.isArray(o))o.splice(+last,1);else{delete o[last];
+      if(ks.join('.')==='personas'){delete D.turno.personas[last];D.permisos.forEach(x=>{x.ejecutantes=x.ejecutantes.filter(y=>y!==last);if(x.vigia===last)x.vigia=''})}}}
+  if(t.dataset.addcap)(D.personas[t.dataset.addcap].capacitaciones??=[]).push({codigo:D.catalogos.capacitaciones[0]?.codigo||'',fecha:isoD(new Date())});
+  if(t.dataset.addturno){const h=new Date();h.setHours(7,0,0,0);const f=new Date(h-12*36e5);D.turno.personas[t.dataset.addturno]={inicio:isoDT(h),fin_turno_anterior:isoDT(f),dia_diagrama:1,solo:false}}
+  const a=t.dataset.add;
+  if(a==='permiso'){const n=Math.max(0,...D.permisos.map(p=>+((p.numero||'').match(/\d+/)||[0])[0]))+1,d=new Date(),h=new Date(+d+12*36e5);
+    D.permisos.unshift({numero:'PT-'+n,tipo:'',maniobras:[],lugar:'',tarea:'',emisor:'',ejecutantes:[],vigia:'',desde:isoDT(d),hasta:isoDT(h),estado:'borrador'})}
+  if(a==='persona'){let k='nuevo',i=1;while(D.personas[k])k='nuevo_'+(++i);const ids=Object.values(D.personas).map(p=>+p.id||0);
+    D.personas[k]={id:String(Math.max(1000,...ids)+1),nombre:'',dni:'',rol:D.catalogos.roles[0]||'',empresa:'',apto_medico_vence:'',capacitaciones:[]}}
+  if(a==='maniobra')D.catalogos.maniobras.push({codigo:'',nombre:'',regla_iogp:'',critica:true,requiere_permiso:true,requiere_vigia:false,claves:[],norma:'',frase:'',no_hacer:'',recaudos:''});
+  if(a==='capacitacion')D.catalogos.capacitaciones.push({codigo:'',nombre:'',habilita:[],vigencia_meses:12});
+  render();dirty()});
+
+$('save').onclick=async()=>{
+  // las personas nuevas toman su clave del nombre
+  const ren={},P={};for(const[k,p]of Object.entries(D.personas)){let nk=k.startsWith('nuevo')&&p.nombre?slug(p.nombre):k,b=nk,i=1;while(P[nk])nk=b+'_'+(++i);P[nk]=p;if(nk!==k)ren[k]=nk}
+  D.personas=P;for(const[o,n]of Object.entries(ren)){if(D.turno.personas[o]){D.turno.personas[n]=D.turno.personas[o];delete D.turno.personas[o]}
+    D.permisos.forEach(x=>{x.ejecutantes=x.ejecutantes.map(y=>y===o?n:y);if(x.vigia===o)x.vigia=n})}
+  const r=await fetch('/api/datos',{method:'PUT',headers:{'content-type':'application/json','x-pin':PIN},body:JSON.stringify(D)});
+  if(r.status===401){localStorage.removeItem('pin');location.reload();return}
+  const j=await r.json();
+  if(j.ok){$('errs').classList.remove('on');$('st').textContent='GUARDADO · LA BASE YA USA ESTOS DATOS';$('st').className='ok';$('save').disabled=true;render()}
+  else{$('errl').innerHTML=j.errores.map(x=>'<li>'+esc(x)+'</li>').join('');$('errs').classList.add('on');$('st').textContent=j.errores.length+' ERRORES';$('st').className='err';scrollTo({top:0,behavior:'smooth'})}
+};
+addEventListener('beforeunload',e=>{if(!$('save').disabled)e.preventDefault()});
+if(location.port==='8091'||location.hostname.endsWith('trycloudflare.com'))$('back').hidden=true;
+async function cargar(){const r=await fetch('/api/datos',{headers:{'x-pin':PIN}});const j=await r.json();
+  if(!r.ok){$('lock').hidden=false;$('lockerr').textContent=PIN?(j.errores||[''])[0]:'';$('pin').focus();return}
+  localStorage.setItem('pin',PIN);$('lock').hidden=true;D=j;render();$('st').textContent='AL DÍA';$('st').className='ok'}
+$('pinok').onclick=()=>{PIN=$('pin').value.trim();cargar()};$('pin').onkeydown=e=>{if(e.key==='Enter')$('pinok').click()};
+cargar();
+</script>
+</body>
+</html>

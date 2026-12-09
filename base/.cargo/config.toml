@@ -1,0 +1,7 @@
+# usa el clang de Xcode (el cc del PATH es un gcc de nix que no encuentra las libs de macOS)
+[target.aarch64-apple-darwin]
+linker = "/usr/bin/clang"
+
+[env]
+CC = "/usr/bin/clang"
+CXX = "/usr/bin/clang++"

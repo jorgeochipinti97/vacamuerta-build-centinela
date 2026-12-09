@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consola de base · Centinela</title>
+<style>
+:root{--bg:#08090b;--p1:#121418;--p2:#171a1f;--edge:#262a31;--tx:#e8eaed;--mut:#7c8490;--dim:#3a4049;
+ --lcd:#0b130e;--lcdg:#86ffb8;--g:#3ddc84;--r:#ff4545;--a:#ffb020;--c:#4fc3ff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--tx);font:500 14px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) clamp(92px,15vh,170px);height:100vh;padding:clamp(8px,1.1vw,16px);gap:clamp(8px,1vw,14px)}
+header{display:flex;align-items:center;gap:10px;min-width:0}
+.brand{font:800 clamp(13px,1.05vw,16px) ui-monospace,Menlo,monospace;letter-spacing:.12em;white-space:nowrap}
+.brand span{color:var(--mut);font-weight:600}
+.tag{font:700 clamp(9.5px,.72vw,11px) ui-monospace,Menlo,monospace;letter-spacing:.1em;padding:5px 9px;border:1px solid var(--edge);border-radius:999px;color:var(--mut);display:flex;gap:7px;align-items:center;white-space:nowrap}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g)}
+.tag.demo i{background:var(--a);box-shadow:0 0 8px var(--a)}
+.sp{flex:1}
+.clock{font:700 clamp(15px,1.3vw,22px) ui-monospace,Menlo,monospace;color:var(--lcdg);text-shadow:0 0 8px rgba(134,255,184,.45);letter-spacing:.05em}
+main{display:grid;grid-template-columns:clamp(250px,21vw,330px) minmax(0,1fr) clamp(260px,23vw,360px);gap:clamp(8px,1vw,14px);min-height:0}
+.col{display:flex;flex-direction:column;gap:clamp(8px,1vw,14px);min-height:0}
+.card{background:linear-gradient(180deg,var(--p2),var(--p1));border:1px solid var(--edge);border-radius:12px;padding:clamp(10px,1vw,16px);min-height:0;display:flex;flex-direction:column}
+.h{font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:var(--mut);text-transform:uppercase;display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;flex-shrink:0}
+.h b{color:var(--c)}
+.grow{flex:1;min-height:0}
+.radio{flex-shrink:0}
+.lcd{background:var(--lcd);border:2px solid #040705;border-radius:8px;box-shadow:inset 0 0 24px rgba(0,0,0,.9),inset 0 0 0 1px #1c2a21;color:var(--lcdg);text-shadow:0 0 7px rgba(134,255,184,.45);
+ font-family:ui-monospace,"SF Mono",Menlo,monospace;padding:10px 12px;position:relative;overflow:hidden;flex-shrink:0}
+.lcd::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px);pointer-events:none}
+.lcd .r1{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.06em;opacity:.8;white-space:nowrap}
+.lcd .big{font-size:clamp(18px,1.7vw,27px);font-weight:800;letter-spacing:.03em;margin:6px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lcd .r3{font-size:11px;letter-spacing:.04em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;justify-content:space-between;gap:8px}
+.lcd.tx{color:#ff9a9a;text-shadow:0 0 7px rgba(255,90,90,.5)}
+.lamps{display:flex;justify-content:space-between;margin:12px 4px 2px}
+.lamp{display:flex;align-items:center;gap:6px;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--mut)}
+.lamp i{width:12px;height:12px;border-radius:50%;background:#20242a;box-shadow:inset 0 0 0 1px #0007}
+.lamp.on{color:var(--tx)}
+.lamp.on.g i{background:var(--g);box-shadow:0 0 10px var(--g)}
+.lamp.on.r i{background:var(--r);box-shadow:0 0 12px var(--r)}
+.lamp.on.a i{background:var(--a);box-shadow:0 0 10px var(--a)}
+.units{display:flex;flex-direction:column;gap:6px;overflow:auto}
+.unit{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:6px 10px;border-radius:8px;background:#0d0f12;border:1px solid var(--edge);transition:.2s}
+.unit .id{font:800 14px ui-monospace,Menlo,monospace;color:var(--lcdg)}
+.unit .nm{font-weight:700;font-size:13.5px;min-width:0}
+.unit .nm small{display:block;font:600 10px ui-monospace,Menlo,monospace;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit .ls{font:700 10px ui-monospace,Menlo,monospace;color:var(--mut)}
+.unit.act{border-color:var(--g);box-shadow:0 0 14px rgba(61,220,132,.18)}
+.unit.act .ls{color:var(--g)}
+.ctl{display:flex;flex-direction:column;gap:7px;flex-shrink:0}
+input{background:#0b0d10;border:1px solid var(--edge);border-radius:8px;color:var(--tx);padding:9px 11px;font:inherit;font-size:13.5px;outline:none;width:100%}
+input:focus{border-color:var(--a)}
+.btn{background:#1c2026;border:1px solid var(--edge);color:var(--tx);border-radius:8px;padding:9px 12px;font:700 11.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;cursor:pointer;text-transform:uppercase;white-space:nowrap}
+.btn:hover{border-color:var(--mut)}.btn:disabled{opacity:.4;cursor:default}
+.btn.ptt{background:linear-gradient(180deg,#d63b3b,#a52222);border-color:#5a1010;padding:11px}
+.row{display:flex;gap:7px;align-items:center}
+.sw{display:flex;align-items:center;gap:7px;font:700 10.5px ui-monospace,Menlo,monospace;color:var(--mut);letter-spacing:.08em;cursor:pointer;white-space:nowrap}
+.sw input{display:none}
+.sw span{width:30px;height:16px;border-radius:8px;background:#0b0d10;border:1px solid var(--edge);position:relative}
+.sw span::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#555;transition:.15s}
+.sw input:checked+span::after{left:16px;background:var(--g);box-shadow:0 0 8px var(--g)}
+.chain{display:grid;grid-template-columns:1fr 64px 1.35fr 64px .9fr 52px 1fr;align-items:stretch}
+.cn{border:1px solid var(--edge);border-radius:10px;padding:10px 12px;background:#0d0f12;min-width:0;transition:.25s}
+.cn small{display:block;font:700 9.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--mut)}
+.cn b{display:block;font-size:clamp(13px,1.05vw,16px);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn span{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn.rx{border-color:var(--g);box-shadow:0 0 18px rgba(61,220,132,.15)}
+.cn.tx{border-color:var(--r);box-shadow:0 0 18px rgba(255,69,69,.15)}
+.cn.pc{border-color:color-mix(in srgb,var(--c) 50%,var(--edge))}
+.rear{display:flex;gap:4px;margin-top:7px}
+.rear i{flex:1;font:800 10.5px/20px ui-monospace,Menlo,monospace;font-style:normal;text-align:center;border-radius:4px;background:#1d2127;color:var(--mut)}
+.rear i.on{background:var(--g);color:#04130a}.rear i.tx{background:var(--r);color:#fff}
+.lk{position:relative;display:flex;align-items:center;justify-content:center}
+.lk::before{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;background:var(--dim);border-radius:2px}
+.lk span{position:relative;top:-13px;font:600 9.5px ui-monospace,Menlo,monospace;color:var(--mut);text-align:center;line-height:1.15}
+.lk.in::before{background:repeating-linear-gradient(90deg,var(--g) 0 8px,transparent 8px 14px);animation:fr .5s linear infinite}
+.lk.out::before{background:repeating-linear-gradient(90deg,var(--r) 0 8px,transparent 8px 14px);animation:fl .5s linear infinite}
+@keyframes fr{to{background-position:14px 0}}@keyframes fl{to{background-position:-14px 0}}
+.pins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.pin{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;align-items:center;padding:7px 10px;border-radius:8px;background:#0d0f12;border:1px solid var(--edge);transition:.2s;min-width:0}
+.pin b{grid-row:span 2;font:800 12px/26px ui-monospace,Menlo,monospace;width:28px;text-align:center;border-radius:5px;background:#1d2127;color:var(--mut)}
+.pin span{font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin em{font:600 10.5px ui-monospace,Menlo,monospace;font-style:normal;color:var(--mut);white-space:nowrap}
+.pin.on{border-color:var(--g)}.pin.on b{background:var(--g);color:#04130a}.pin.on em{color:var(--lcdg)}
+.pin.tx{border-color:var(--r)}.pin.tx b{background:var(--r);color:#fff}.pin.tx em{color:#ff9a9a}
+.idle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;color:var(--mut)}
+.idle .ring{width:60px;height:60px;border-radius:50%;border:2px solid var(--dim);position:relative}
+.idle .ring::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--g);opacity:0;animation:pu 2.4s ease-out infinite}
+@keyframes pu{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+.idle b{font-size:clamp(18px,1.5vw,24px);color:var(--tx)}
+.idle p{max-width:46ch;font-size:13.5px;line-height:1.5}
+.live{display:none;flex:1;min-height:0;flex-direction:column}
+.call.on .idle{display:none}.call.on .live{display:flex}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:12px;flex-shrink:0}
+.pipe div{height:5px;border-radius:3px;background:#22262c;position:relative}
+.pipe div.on{background:var(--g)}
+.pipe div span{position:absolute;top:9px;left:0;font:700 9.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--dim);white-space:nowrap}
+.pipe div.on span{color:var(--mut)}.pipe div.now span{color:var(--tx)}
+.heard{margin-top:14px;flex-shrink:0}
+.heard small{display:block;font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--mut);margin-bottom:4px}
+.heard q{display:block;font-size:clamp(16px,1.45vw,22px);font-weight:600;line-height:1.35}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px;flex-shrink:0}
+.chip{font:700 10.5px ui-monospace,Menlo,monospace;padding:3px 8px;border-radius:5px;background:rgba(79,195,255,.12);color:var(--c);letter-spacing:.05em}
+.chip.k{background:#22262c;color:var(--tx)}
+.rules{flex:1 1 0;overflow:auto;min-height:0;margin-bottom:8px}
+.rule{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;font-size:13.5px;padding:clamp(4px,.7vh,7px) 0;border-bottom:1px dashed #262a30;animation:in .3s ease}
+.rule em{font:700 10.5px ui-monospace,Menlo,monospace;color:var(--c);font-style:normal}
+.rule .ok{color:var(--g);font-weight:800}.rule .no{color:var(--r);font-weight:800}.rule .wa{color:var(--a);font-weight:800}
+.verd{margin-top:auto;border-radius:10px;padding:clamp(10px,1vw,16px) clamp(12px,1.2vw,18px);display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;background:#0d0f12;border:1px solid var(--edge);flex-shrink:0}
+.verd .v{font:900 clamp(34px,3.6vw,58px)/1 ui-sans-serif,system-ui;letter-spacing:-.02em;color:var(--dim);grid-row:span 2}
+.verd .say{font-size:clamp(14px,1.1vw,17px);font-weight:600}
+.verd .tm{font:700 10.5px ui-monospace,Menlo,monospace;color:var(--mut);letter-spacing:.06em}
+.verd.R{border-color:rgba(255,69,69,.55);box-shadow:0 0 26px rgba(255,69,69,.12)}.verd.R .v{color:var(--r)}
+.verd.G{border-color:rgba(61,220,132,.55);box-shadow:0 0 26px rgba(61,220,132,.1)}.verd.G .v{color:var(--g)}
+.verd.A{border-color:rgba(255,176,32,.55)}.verd.A .v{color:var(--a)}
+.log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:4px;min-height:0}
+.ent{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:8px 10px;border-radius:8px;background:#0d0f12;border-left:3px solid var(--dim);animation:in .3s ease}
+.ent.rx{border-left-color:var(--g)}.ent.tx{border-left-color:var(--r)}.ent.wa{border-left-color:#25d366}
+.ent .t{font:600 10.5px ui-monospace,Menlo,monospace;color:var(--mut)}
+.ent .who{font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.ent .st{color:var(--a);margin-left:6px}
+.ent .m{grid-column:1/-1;font-size:13px;color:#c9ced5;white-space:pre-line}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0}
+.k{background:var(--lcd);border-radius:7px;padding:6px 8px;box-shadow:inset 0 0 10px #000}
+.k b{display:block;font:800 clamp(16px,1.4vw,22px) ui-monospace,Menlo,monospace;color:var(--lcdg)}
+.k b.r{color:#ff9a9a}
+.k span{font:700 9px ui-monospace,Menlo,monospace;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.empty{color:var(--dim);font:600 11px ui-monospace,Menlo,monospace;text-align:center;margin:auto;letter-spacing:.08em}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+footer{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1vw,14px);min-height:0}
+.list{overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:13px;min-height:0;flex:1}
+.it{padding:7px 10px;border-radius:7px;background:#0d0f12;border-left:3px solid var(--dim);animation:in .3s ease}
+.it b{font:700 10px ui-monospace,Menlo,monospace;color:var(--mut);display:block;letter-spacing:.05em}
+.it.red{border-left-color:var(--r)}.it.amb{border-left-color:var(--a)}
+.it .falta{color:var(--a);font-size:12px;margin-top:3px}
+@media (max-height:820px){.verd{padding:8px 14px}.verd .v{font-size:clamp(28px,5.2vh,44px)}.verd .tm{display:none}.heard{margin-top:10px}.heard q{font-size:16px}.chips{margin:6px 0 2px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">CONSOLA DE BASE <span>· LOCACIÓN 3</span></div>
+  <div class="tag"><i></i>IA Y REGLAS EN ESTA PC</div>
+  <div class="tag"><i></i>INTERNET SOLO PARA WHATSAPP</div>
+  <div class="tag demo"><i></i>DEMO · HANDY = CELULAR · RADIO = WIFI</div>
+  <div class="sp"></div>
+  <a class="tag" href="/admin" style="text-decoration:none;color:var(--tx)">DATOS DE LA CUADRILLA →</a>
+  <div class="sp"></div>
+  <div class="clock" id="clock">--:--:--</div>
+</header>
+
+<main>
+  <div class="col">
+    <section class="card radio">
+      <div class="h"><span>Radio de base</span><span>Motorola DM4600e</span></div>
+      <div class="lcd" id="lcd">
+        <div class="r1"><span>CH 3 · CUADRILLA A</span><span>DMR</span></div>
+        <div class="big" id="lbig">CANAL LIBRE</div>
+        <div class="r3"><span id="lr3">ESCUCHANDO · AUTOMÁTICO</span><span id="ltm"></span></div>
+      </div>
+      <div class="lamps">
+        <div class="lamp g" id="Lrx"><i></i>RX</div>
+        <div class="lamp r" id="Ltx"><i></i>TX</div>
+        <div class="lamp a" id="Lbusy"><i></i>OCUPADO</div>
+      </div>
+    </section>
+    <section class="card grow">
+      <div class="h"><span>Equipos en el canal</span><span id="ucount"></span></div>
+      <div class="units" id="units"></div>
+    </section>
+    <section class="card ctl">
+      <div class="h" style="margin-bottom:2px"><span>Aviso general</span><b>H14</b></div>
+      <input id="aviso" value="Viento fuerte en la locación, suspendan izajes">
+      <div class="row"><button class="btn ptt" id="bav" style="flex:1">Transmitir</button><button class="btn" id="brep" style="flex:1">Repaso 1042</button></div>
+      <div class="row"><button class="btn" id="bsup" disabled style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis">Supervisor en camino</button><button class="btn" id="brst">Nuevo turno</button></div>
+      <div class="row" style="justify-content:space-between"><label class="sw"><input type="checkbox" id="act" checked><span></span>CENTINELA</label><label class="sw"><input type="checkbox" id="spk"><span></span>PARLANTE</label></div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card" style="flex-shrink:0">
+      <div class="h"><span>Cadena de señal</span><span id="cstate">canal libre</span></div>
+      <div class="chain">
+        <div class="cn" id="nh"><small>HANDY</small><b id="nhb">Sin tráfico</b><span id="nhs">canal 3</span></div>
+        <div class="lk" id="k1"><span>radio<br>CH 3</span></div>
+        <div class="cn" id="nr"><small>RADIO DE BASE</small><b>DM4600e</b><div class="rear"><i id="q14">14</i><i id="q21">21</i><i id="q17">17</i><i id="q11">11</i></div></div>
+        <div class="lk" id="k2"><span>cable<br>trasero</span></div>
+        <div class="cn" id="ni"><small>INTERFAZ</small><b>USB</b><span>audio + PTT</span></div>
+        <div class="lk" id="k3"><span>USB</span></div>
+        <div class="cn pc" id="np"><small>PC DE LA BASE</small><b>Centinela</b><span id="nps">escuchando</span></div>
+      </div>
+      <div class="pins">
+        <div class="pin" id="p14"><b>14</b><span>RX AUDIO</span><em id="e14">silencio</em></div>
+        <div class="pin" id="p21"><b>21</b><span>CANAL OCUPADO</span><em id="e21">0 V · libre</em></div>
+        <div class="pin" id="p17"><b>17</b><span>PTT</span><em id="e17">5 V · suelto</em></div>
+        <div class="pin" id="p11"><b>11</b><span>TX AUDIO</span><em id="e11">silencio</em></div>
+      </div>
+    </section>
+
+    <section class="card call grow" id="call">
+      <div class="h"><span id="ctitle">Llamada</span><span id="hseg"></span></div>
+      <div class="idle">
+        <div class="ring"></div>
+        <b>Canal libre</b>
+        <p>Hablá desde un handy. La base escucha, chequea permiso, habilitación y diagrama, y responde por la misma radio.</p>
+      </div>
+      <div class="live">
+        <div class="pipe" id="pipe"><div><span>ESCUCHÓ</span></div><div><span>VOZ A TEXTO</span></div><div><span>ENTENDIÓ</span></div><div><span>REGLAS</span></div><div><span>RESPONDIÓ</span></div></div>
+        <div class="heard"><small id="hwho">—</small><q id="htxt">…</q></div>
+        <div class="chips" id="chips"></div>
+        <div class="rules" id="rules"></div>
+        <div class="verd" id="verd"><div class="v" id="vv">…</div><div class="say" id="vsay"></div><div class="tm" id="vtm">LA IA NUNCA DA LA ORDEN · FRASE FIJA DE LA REGLA</div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card grow">
+      <div class="h"><span>Registro del canal</span><span>RX · TX · WA</span></div>
+      <div class="log" id="log"><div class="empty">SIN TRÁFICO EN EL TURNO</div></div>
+    </section>
+    <section class="card" style="flex-shrink:0">
+      <div class="h"><span>Turno</span><b>H12 · H19</b></div>
+      <div class="kpis">
+        <div class="k"><b id="kc">0</b><span>consultas</span></div>
+        <div class="k"><b id="kf" class="r">0</b><span>frenadas</span></div>
+        <div class="k"><b id="ko">0</b><span>observ.</span></div>
+        <div class="k"><b id="kt">-.-</b><span>seg.</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <section class="card"><div class="h"><span>Observaciones de campo</span><b>H02</b></div><div class="list" id="obs"><div class="empty">SE DICTAN POR RADIO</div></div></section>
+  <section class="card"><div class="h"><span>Cambios en la tarea</span><b>H26</b></div><div class="list" id="alr"><div class="empty">NADA PARA REEVALUAR</div></div></section>
+  <section class="card"><div class="h"><span>Primer parte · repaso</span><b>H27 · H04</b></div><div class="list" id="par"><div class="empty">SIN INCIDENTES</div></div></section>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hhmmss=()=>new Date().toLocaleTimeString('es-AR',{hour12:false});
+setInterval(()=>$('clock').textContent=hhmmss(),1000);$('clock').textContent=hhmmss();
+let P={},ctx,rxStart,rxTick,last='',proc=false,fren='',on=true;
+fetch('/api/estado').then(r=>r.json()).then(e=>{P=e.personas||{};units();on=e.activo!==false;$('act').checked=on;idle()}).catch(()=>{});
+function units(){const ks=Object.keys(P);$('ucount').textContent=ks.length+' handys';
+  $('units').innerHTML=ks.map(k=>{const p=P[k];return '<div class="unit" id="u_'+k+'"><span class="id">'+esc(p.id)+'</span><span class="nm">'+esc(p.nombre)+
+  '<small>'+esc(p.puesto.toUpperCase())+' · '+esc(p.permiso.id)+' · DÍA '+p.dia_diagrama+(p.solo?' · SOLO':'')+'</small></span><span class="ls" id="ls_'+k+'">—</span></div>'}).join('')}
+const idOf=k=>(P[k]&&P[k].id)||'----';
+const nom=k=>P[k]?P[k].nombre:String(k||'');
+function lamp(id,on){$(id).classList.toggle('on',on)}
+function lcd(mode,big,r3){$('lcd').className='lcd '+mode;$('lbig').textContent=big;$('lr3').textContent=r3}
+function pin(n,cls,txt){$('p'+n).className='pin '+(cls||'');$('e'+n).textContent=txt;$('q'+n).className=cls||''}
+function link(dir){['k1','k2','k3'].forEach(k=>$(k).className='lk '+(dir||''))}
+function idle(){clearInterval(rxTick);$('ltm').textContent='';lcd(on?'':'tx','CANAL LIBRE',on?'ESCUCHANDO · AUTOMÁTICO':'CENTINELA APAGADO · NADIE ATIENDE');link('');
+  ['nh','nr','ni'].forEach(n=>$(n).className='cn');$('nhb').textContent='Sin tráfico';$('nhs').textContent='canal 3';$('nps').textContent=on?'escuchando':'apagado';$('cstate').textContent='canal libre'}
+function pipe(n){[...$('pipe').children].forEach((d,i)=>{d.classList.toggle('on',i<n);d.classList.toggle('now',i===n-1)})}
+function log(dir,who,msg,extra){const l=$('log');l.querySelector('.empty')?.remove();
+  l.insertAdjacentHTML('afterbegin','<div class="ent '+dir+'"><span class="t">'+hhmmss()+'</span><span class="who">'+esc(who)+(extra?'<span class="st">'+esc(extra)+'</span>':'')+'</span><div class="m">'+esc(msg)+'</div></div>')}
+function add(id,html,cls){const l=$(id);l.querySelector('.empty')?.remove();l.insertAdjacentHTML('afterbegin','<div class="it '+(cls||'')+'">'+html+'</div>')}
+function verd(v,say,tm){const c={FRENAR:'R',EMERGENCIA:'R',DETENER:'R',REFORZAR:'R',AUTORIZAR:'G',REGISTRAR:'G','REPASO OK':'G',CONFIRMADO:'G',SUPERVISOR:'G',FUERA:'G','SIN RESPUESTA':'R'}[v]||'A';
+  $('verd').className='verd '+c;$('vv').textContent=v;if(say!=null)$('vsay').textContent=say;if(tm!=null)$('vtm').textContent=tm}
+async function play(id){if(!$('spk').checked)return;ctx=ctx||new AudioContext();const b=await ctx.decodeAudioData(await (await fetch('/api/audio/'+id)).arrayBuffer());
+  const s=ctx.createBufferSource();s.buffer=b;const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;f.Q.value=.6;s.connect(f);f.connect(ctx.destination);s.start()}
+
+const es=new EventSource('/api/events');
+es.onmessage=async m=>{const v=JSON.parse(m.data);
+  switch(v.tipo){
+  case 'rx': last=v.handy;rxStart=Date.now();$('call').classList.add('on');
+    document.querySelectorAll('.unit').forEach(u=>u.classList.toggle('act',u.id==='u_'+v.handy));if($('ls_'+v.handy))$('ls_'+v.handy).textContent='RX '+hhmmss().slice(0,5);
+    const pp=P[v.handy]||{};
+    lcd('','RX ◂ '+idOf(v.handy),nom(v.handy).toUpperCase()+' · '+((pp.permiso||{}).id||'-')+' · DÍA '+(pp.dia_diagrama??'-'));
+    clearInterval(rxTick);rxTick=setInterval(()=>$('ltm').textContent=((Date.now()-rxStart)/1000).toFixed(1)+' s',100);
+    $('nh').className='cn rx';$('nhb').textContent=idOf(v.handy)+' · '+nom(v.handy);$('nhs').textContent='transmitiendo';$('nr').className='cn rx';link('in');$('cstate').textContent='recibiendo';
+    $('ctitle').textContent='Llamada de '+idOf(v.handy)+' · '+nom(v.handy);
+    pipe(1);$('hwho').textContent='LO QUE DIJO';$('htxt').textContent='…';
+    $('chips').innerHTML='';$('rules').innerHTML='';$('hseg').textContent='';verd('…','',' ');$('verd').className='verd';break;
+  case 'stt': proc=true;pipe(2);clearInterval(rxTick);lcd('','PROCESANDO','VOZ A TEXTO '+v.seg+' S · SIN NUBE');
+    $('nps').textContent='decidiendo…';$('cstate').textContent='procesando';
+    $('htxt').textContent=v.texto||'(no se entendió el audio)';
+    log('rx','RX · '+idOf(last)+' '+nom(last),v.texto||'(audio no entendido)');break;
+  case 'intent': pipe(3);$('chips').innerHTML='<span class="chip k">'+esc(v.valor.toUpperCase())+'</span>'+(v.desafios||'').split(' · ').filter(Boolean).map(x=>'<span class="chip">'+x+'</span>').join('');break;
+  case 'maniobra': $('chips').insertAdjacentHTML('beforeend','<span class="chip k">'+esc((v.valor+(v.lugar?' · '+v.lugar:'')).toUpperCase())+'</span>');break;
+  case 'regla': pipe(4);const c=v.ok===true?'ok':v.ok==='warn'?'wa':'no',ic=v.ok===true?'✓':v.ok==='warn'?'!':'✕';
+    $('rules').insertAdjacentHTML('beforeend','<div class="rule"><em>'+v.desafio+'</em><span>'+esc(v.pregunta)+'</span><span class="'+c+'">'+ic+' '+esc(v.resultado)+'</span></div>');break;
+  case 'tx': pipe(5);proc=false;$('call').classList.add('on');const dest=v.para==='todos'?'TODAS':idOf(v.para)+' '+nom(v.para).toUpperCase();
+    verd(v.decision,'“'+v.texto+'”',v.seg?'DE LA PREGUNTA A LA RESPUESTA: '+v.seg+' S · LA IA NUNCA DA LA ORDEN':'TRANSMITIDO DESDE LA BASE');
+    if(v.seg)$('hseg').textContent=v.seg+' s';
+    if(v.decision==='FRENAR'){fren=v.para;$('bsup').disabled=false;$('bsup').textContent='Supervisor en camino → '+nom(v.para)}
+    if(v.decision==='SUPERVISOR'){$('ctitle').textContent='Transmisión de la base';$('hwho').textContent='DESDE LA CONSOLA';$('htxt').textContent='El supervisor se hace cargo';$('chips').innerHTML='<span class="chip">H07</span>';$('rules').innerHTML=''}
+    if(v.para==='todos'||v.decision==='REPASO'){$('ctitle').textContent='Transmisión de la base';$('hwho').textContent='DESDE LA CONSOLA';$('htxt').textContent=v.para==='todos'?'Aviso a todas las cuadrillas':'Repaso antes de la tarea';$('chips').innerHTML='<span class="chip">'+(v.para==='todos'?'H14':'H04')+'</span>';$('rules').innerHTML=''}
+    log('tx','TX · BASE → '+dest,v.texto,v.decision);
+    lcd('tx','TX ▸ '+(v.para==='todos'?'TODAS':idOf(v.para)),'PIN 17 A MASA · '+(v.para==='todos'?'AVISO GENERAL':nom(v.para).toUpperCase()));$('nps').textContent='respondiendo';
+    try{await play(v.audio)}catch(e){}break;
+  case 'activo': on=v.on;$('act').checked=on;idle();break;
+  case 'silencio': pipe(v.decision==='SIN RESPUESTA'?1:5);proc=false;if(v.decision==='SIN RESPUESTA')$('htxt').textContent='(nadie escuchó)';verd(v.decision,v.texto,v.decision==='SIN RESPUESTA'?'ASÍ ES HOY: EL SUPERVISOR NO ESTÁ':'REGISTRADO · SIN RESPUESTA AL AIRE');log('rx','REGISTRO · '+idOf(v.para)+' '+nom(v.para),v.texto,v.decision);idle();break;
+  case 'wa': log('wa','WHATSAPP → SUPERVISOR',v.texto.replace(/^Centinela · /,''),v.estado==='enviado'?'ENVIADO':'EN COLA');break;
+  case 'obs': add('obs','<b>#'+v.obs.n+' · '+v.obs.hora+' · '+esc(v.obs.quien).toUpperCase()+' · '+esc(v.obs.lugar).toUpperCase()+'</b>'+esc(v.obs.texto),'amb');break;
+  case 'alerta': add('alr','<b>'+v.alerta.hora+' · '+esc(v.alerta.quien).toUpperCase()+' · TAREA DETENIDA</b>'+esc(v.alerta.texto),'red');break;
+  case 'parte': const p=v.parte;add('par','<b>'+p.hora+' · '+esc(p.que).toUpperCase()+' · BORRADOR</b>Reporta '+esc(p.reporta)+[p.donde,p.magnitud].filter(x=>x&&x!=='-').map(x=>' · '+esc(x)).join('')+
+    '<div class="falta">Falta: '+p.falta.map(esc).join(', ')+'</div>','red');break;
+  case 'repaso': add('par','<b>REPASO · '+esc(v.quien).toUpperCase()+'</b>'+(v.cubiertos.length?'✓ '+v.cubiertos.map(esc).join(' · '):'')+
+    (v.faltan.length?'<div class="falta">Reforzar: '+v.faltan.map(esc).join(' · ')+'</div>':''),v.faltan.length?'amb':'');break;
+  case 'metricas': $('kc').textContent=v.consultas;$('kf').textContent=v.frenadas;$('ko').textContent=v.observaciones;$('kt').textContent=v.tiempo_prom?v.tiempo_prom.toFixed(1):'-.-';break;
+  case 'pines':
+    pin(21,v.actividad?'on':'',v.actividad?'5 V · ocupado':'0 V · libre');
+    pin(14,v.actividad?'on':'',v.actividad?'voz entrante':'silencio');
+    pin(17,v.ptt?'tx':'',v.ptt?'0 V · transmite':'5 V · suelto');
+    pin(11,v.ptt?'tx':'',v.ptt?'voz de la base':'silencio');
+    lamp('Lrx',v.actividad);lamp('Ltx',v.ptt);lamp('Lbusy',v.actividad||v.ptt);
+    if(v.ptt){link('out');['nr','ni'].forEach(n=>$(n).className='cn tx');$('cstate').textContent='base transmitiendo'}
+    if(!v.actividad&&!v.ptt&&!proc)idle();break;
+  case 'datos': fetch('/api/estado').then(r=>r.json()).then(e=>{P=e.personas||{};units()});break;
+  case 'reset': location.reload();break;
+  }};
+es.onerror=()=>lcd('tx','SIN ENLACE','REVISAR SERVIDOR');
+es.onopen=()=>idle();
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{})});
+$('bav').onclick=()=>post('/api/aviso',{texto:$('aviso').value});
+$('brep').onclick=()=>post('/api/repaso',{quien:'martin'});
+$('act').onchange=e=>post('/api/activo',{on:e.target.checked});
+$('bsup').onclick=()=>{post('/api/supervisor',{quien:fren});$('bsup').disabled=true;$('bsup').textContent='Supervisor en camino'};
+$('brst').onclick=()=>post('/api/reset');
+</script>
+</body>
+</html>

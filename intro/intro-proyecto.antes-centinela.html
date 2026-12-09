@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Intro del proyecto · Vaca Muerta Build · HSE</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:10.5pt/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#1a1a1a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;padding:20mm 18mm 16mm;position:relative;page-break-after:always;overflow:hidden}
+.pg:last-child{page-break-after:auto}
+.ft{position:absolute;left:18mm;right:18mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8pt;color:#8a8a8a;border-top:1px solid #e6e6e6;padding-top:5px}
+.ey{font:600 8pt ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#d9480f}
+h1{font-size:30pt;line-height:1.05;letter-spacing:-.02em;margin-top:6px}
+h2{font-size:17pt;line-height:1.15;letter-spacing:-.01em;margin:4px 0 10px}
+h3{font-size:11pt;margin:14px 0 4px}
+p{margin:6px 0}
+.lead{font-size:12pt;color:#333}
+.muted{color:#6b6b6b}
+.small{font-size:8.5pt}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.card{border:1px solid #e3e3e3;border-radius:8px;padding:10px 12px;background:#fafafa}
+.card b{display:block}
+.k{font-size:22pt;font-weight:700;letter-spacing:-.02em;line-height:1}
+.k.red{color:#d63031}
+.card .lab{font-size:8.5pt;color:#555;margin-top:4px;display:block}
+table{width:100%;border-collapse:collapse;font-size:9.5pt;margin-top:6px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e6e6e6;vertical-align:top}
+th{font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:#6b6b6b;font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.flow div{border:1px solid #e3e3e3;border-radius:8px;padding:8px 9px;font-size:8.8pt;background:#fff;position:relative}
+.flow div i{font-style:normal;font:600 7.5pt ui-monospace,Menlo,monospace;color:#d9480f;display:block}
+.flow div b{display:block;font-size:9.5pt;margin:2px 0}
+.flow .rule{border-color:#d63031;background:#fff5f5}
+.radio{border-left:3px solid #1a1a1a;padding:6px 10px;margin:6px 0;font-size:10pt;background:#f6f6f6}
+.radio.base{border-color:#d63031}
+.tl{display:flex;gap:4px;margin-top:6px}
+.tl div{border-top:3px solid #f59f00;padding:6px 8px;background:#fafafa;font-size:9pt}
+.tl div:nth-child(2){border-color:#2f9e44}.tl div:nth-child(3){border-color:#1c7ed6}
+.tl i{font-style:normal;font:600 7.5pt ui-monospace,Menlo,monospace;color:#6b6b6b;display:block}
+.name{border:1px solid #e3e3e3;border-radius:10px;padding:10px 12px}
+.name .nm{font-size:19pt;font-weight:700;letter-spacing:-.02em}
+.name .tag{font-size:9.5pt;color:#333;font-style:italic}
+.name ul{margin:5px 0 0 14px;font-size:9pt}
+.name.rec{border:2px solid #d9480f;background:#fff8f3}
+.pill{display:inline-block;font:600 7.5pt ui-monospace,Menlo,monospace;background:#d9480f;color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.cover{background:#0b0b0b;color:#f2f2f2}
+.cover .ft{border-color:#2a2a2a;color:#777}
+.cover h1{font-size:44pt;color:#fff;margin-top:14px}
+.cover .lead{color:#c9c9c9;font-size:14pt;max-width:150mm}
+.cover .card{background:#141414;border-color:#2a2a2a;color:#eee}
+.cover .card .lab{color:#9a9a9a}
+ol.src{margin:6px 0 0 16px;font-size:9pt}
+ol.src li{margin:3px 0}
+</style>
+</head>
+<body>
+
+<!-- 1. PORTADA -->
+<section class="pg cover">
+ <p class="ey">Vaca Muerta Build · Vertical HSE · Desafío H07 · 9/12/2026</p>
+ <h1>Un supervisor del otro lado del handy.</h1>
+ <p class="lead" style="margin-top:14px">Una PC en la base escucha la radio que la cuadrilla ya usa, entiende la consulta y frena por la misma radio la maniobra crítica que un operario no está habilitado a hacer. Funciona sin señal de celular y sin internet.</p>
+ <p class="muted" style="margin-top:8px;color:#9a9a9a">Nombre provisorio: <b style="color:#fff">Copiloto</b>. En la página 5 hay seis nombres para elegir.</p>
+ <div class="grid3" style="margin-top:22mm">
+  <div class="card"><span class="k red">1.681</span><span class="lab">accidentes notificados en 2025 en minas y canteras, Neuquén (SRT)</span></div>
+  <div class="card"><span class="k">+104 %</span><span class="lab">de accidentes en ese sector entre 2021 y 2025 (SRT)</span></div>
+  <div class="card"><span class="k">0</span><span class="lab">equipos nuevos en zona con gas: usa los handys que ya existen</span></div>
+ </div>
+ <h3 style="color:#fff;margin-top:16mm">Contenido</h3>
+ <table style="color:#ddd;font-size:10pt">
+  <tr><td style="border-color:#2a2a2a">1</td><td style="border-color:#2a2a2a">El problema</td><td style="border-color:#2a2a2a">2</td><td style="border-color:#2a2a2a">Cómo funciona y qué probamos</td></tr>
+  <tr><td style="border-color:#2a2a2a">3</td><td style="border-color:#2a2a2a">Negocio, costos y piloto</td><td style="border-color:#2a2a2a">4</td><td style="border-color:#2a2a2a">Nombres para decidir</td></tr>
+ </table>
+ <div class="ft"><span>Documento de trabajo del equipo · no distribuir</span><span>1</span></div>
+</section>
+
+<!-- 2. PROBLEMA -->
+<section class="pg">
+ <p class="ey">1 · El problema</p>
+ <h2>En campo, el que no está habilitado no tiene a quién preguntarle.</h2>
+ <p class="lead">El 25/8/2026 murieron 2 trabajadores en Rincón del Mangrullo durante una maniobra que no les correspondía. Nadie los frenó a tiempo.</p>
+ <p>En locación muchas veces no hay señal de celular y el supervisor no está. Lo que sí hay siempre es una radio. Hoy esa radio conecta personas, pero nadie del otro lado puede verificar al instante si el permiso, la habilitación y el diagrama de turno autorizan la maniobra.</p>
+
+ <h3>Los accidentes en el sector se duplicaron</h3>
+ <p class="small muted">Casos notificados, explotación de minas y canteras, Neuquén. Fuente: SRT, Boletín estadístico anual por jurisdicción.</p>
+ <svg viewBox="0 0 520 170" width="100%" style="max-height:62mm;margin-top:4px" role="img" aria-label="824 en 2021, 1.061 en 2022, 1.334 en 2023, 1.365 en 2024, 1.681 en 2025">
+  <g font-family="ui-monospace,Menlo,monospace" font-size="11" text-anchor="middle">
+   <rect x="20" y="85.0" width="70" height="57.0" rx="3" fill="#bdbdbd"/><text x="55" y="79" fill="#333">824</text><text x="55" y="158" fill="#777">2021</text>
+   <rect x="120" y="68.6" width="70" height="73.4" rx="3" fill="#bdbdbd"/><text x="155" y="62" fill="#333">1.061</text><text x="155" y="158" fill="#777">2022</text>
+   <rect x="220" y="49.7" width="70" height="92.3" rx="3" fill="#bdbdbd"/><text x="255" y="43" fill="#333">1.334</text><text x="255" y="158" fill="#777">2023</text>
+   <rect x="320" y="47.6" width="70" height="94.4" rx="3" fill="#bdbdbd"/><text x="355" y="41" fill="#333">1.365</text><text x="355" y="158" fill="#777">2024</text>
+   <rect x="420" y="25.7" width="70" height="116.3" rx="3" fill="#d63031"/><text x="455" y="19" fill="#d63031" font-weight="700">1.681</text><text x="455" y="158" fill="#777">2025</text>
+   <line x1="0" y1="142" x2="520" y2="142" stroke="#ccc"/>
+  </g>
+ </svg>
+
+ <div class="grid4" style="margin-top:10px">
+  <div class="card"><span class="k">4,6</span><span class="lab">accidentes por día en el sector en 2025 (SRT)</span></div>
+  <div class="card"><span class="k">+62 %</span><span class="lab">accidentes 2021–2023, contra ~+25 % de puestos (SRT y SIPA; cruce propio)</span></div>
+  <div class="card"><span class="k">30–43 mil</span><span class="lab">trabajadores nuevos hacia 2030 (IAPG)</span></div>
+  <div class="card"><span class="k">Día 13–14</span><span class="lab">del diagrama, el de más riesgo según el gremio</span></div>
+ </div>
+ <h3>Lo que no encontramos</h3>
+ <p class="small">La SRT no publica, a nivel provincial, las muertes ni la forma de ocurrencia solo para petróleo. Por eso no estimamos cuántos accidentes evitaría el sistema: es lo que mide el piloto.</p>
+ <div class="ft"><span>Intro del proyecto · Vaca Muerta Build</span><span>2</span></div>
+</section>
+
+<!-- 3. SOLUCIÓN -->
+<section class="pg">
+ <p class="ey">2 · Cómo funciona y qué probamos</p>
+ <h2>Lo crítico lo decide una regla. La IA entiende y resume.</h2>
+ <div class="radio"><b>Martín, por el handy:</b> "Base, acá Martín en línea 3, la válvula está trabada, ¿la abro yo o espero al supervisor? Cambio."</div>
+ <div class="radio base"><b>La base, por la misma radio, 3 a 5 s después:</b> "Martín, frená. Tu habilitación no cubre apertura de línea. Esperá al supervisor, cambio."</div>
+ <div class="flow">
+  <div><i>01 · handy</i><b>Pregunta</b>El operario aprieta el botón, como siempre.</div>
+  <div><i>02 · voz a texto</i><b>whisper</b>En la PC de la base, sin internet.</div>
+  <div class="rule"><i>03 · reglas fijas</i><b>Decide</b>Permiso, habilitación y diagrama: frenar, autorizar o pedir que repita.</div>
+  <div><i>04 · radio</i><b>Responde</b>Frase fija de la regla, por la misma radio.</div>
+  <div><i>05 · supervisor</i><b>WhatsApp</b>La IA resume; se envía cuando hay señal.</div>
+ </div>
+
+ <h3>Cómo la PC controla la radio</h3>
+ <p>Una radio de base se conecta con dos líneas: <b>audio</b> (placa de sonido USB: el parlante de la radio entra a la PC y la PC sale al micrófono de la radio) y <b>control</b> (cable serie o USB: la PC aprieta el botón de hablar y la radio avisa cuando alguien habla). Es el esquema de los controladores de repetidoras y los puentes radio-IP.</p>
+
+ <h3>Qué probamos (8/12/2026, notebook Apple M2 8 GB, sin internet)</h3>
+ <table>
+  <tr><th>Prueba</th><th>Resultado</th></tr>
+  <tr><td>Simulación de punta a punta: radio virtual por puerto serie</td><td>Escucha, decide, aprieta el botón, responde y suelta. No transmite si el canal está ocupado.</td></tr>
+  <tr><td>Voz a texto (whisper small, cargado en memoria)</td><td>0,5–0,6 s por consulta</td></tr>
+  <tr><td>Desde que el operario suelta el botón hasta que la base habla</td><td>2,8–5 s</td></tr>
+  <tr><td>Audio con filtro de radio y ruido simulado</td><td>Ruido bajo: 4/4 · medio: 3/4 · alto: sobreviven "línea 3", "tanque 4", "despresurizar"</td></tr>
+  <tr><td>Martín sin habilitación pide abrir línea · Juan habilitado pide entrar a tanque</td><td>FRENAR · AUTORIZAR</td></tr>
+ </table>
+
+ <h3>Decisiones que salieron de las pruebas</h3>
+ <p class="small">· <b>La IA no habla de decisiones.</b> En una prueba le dijo a Martín "frená y abrí la válvula". Desde entonces lo que sale al aire es la frase de la regla.<br>
+ · <b>Si no entiende, pide repetir</b> y nunca autoriza.<br>
+ · <b>No identificar por la voz:</b> los nombres son lo que peor se reconoce con ruido. En el piloto, ID del handy.<br>
+ · <b>Falta probar</b> con radio real, cable y ruido de locación: es el primer paso del piloto.</p>
+ <div class="ft"><span>Intro del proyecto · Vaca Muerta Build</span><span>3</span></div>
+</section>
+
+<!-- 4. NEGOCIO -->
+<section class="pg">
+ <p class="ey">3 · Negocio, costos y piloto</p>
+ <h2>Se cobra por base cubierta. El hardware es una PC.</h2>
+ <div class="grid3">
+  <div class="card"><b>Quién paga</b><span class="lab">Primero contratistas de servicio: tienen la gente en campo y la operadora les exige HSE. Después operadoras, que lo piden en el pliego. La ART como canal: cada accidente evitado no lo paga.</span></div>
+  <div class="card"><b>Qué se cobra</b><span class="lab">Instalación por base más suscripción mensual por base o cuadrilla. No por usuario: una PC atiende a todo el canal. Extra: informe de maniobras frenadas para auditoría.</span></div>
+  <div class="card"><b>Costo</b><span class="lab">Una PC por base y software abierto (whisper, Ollama, Qwen): sin nube ni costo por consulta. Lo caro es cargar procedimientos con HSE.</span></div>
+ </div>
+
+ <h3>Números</h3>
+ <div class="grid4">
+  <div class="card"><span class="k">US$ 799</span><span class="lab">Mac mini M4 16 GB por base (Apple EE.UU., 5/2026). En Argentina, ARS 2,6–3,3 M (Frávega)</span></div>
+  <div class="card"><span class="k">$ 0</span><span class="lab">por consulta: sin nube ni licencias</span></div>
+  <div class="card"><span class="k">1</span><span class="lab">consulta a la vez por canal: la radio deja hablar a uno por vez. Probamos 4 simultáneas en 2,1 s</span></div>
+  <div class="card"><span class="k">2 sem</span><span class="lab">puesta en marcha por base (plan, a confirmar en el piloto)</span></div>
+ </div>
+ <p class="small muted">Falta cotizar: la interfaz radio-PC y la mano de obra del técnico de radio. No lo inventamos.</p>
+
+ <h3>Piloto de 90 días con una cuadrilla (plan)</h3>
+ <div class="tl">
+  <div style="flex:1"><i>Días 1–15</i><b>Instalación</b><br>PC y cable a la radio. Carga de permisos, habilitaciones y procedimientos con HSE. Prueba con 2 handys y ruido real.</div>
+  <div style="flex:1.6"><i>Días 16–75</i><b>Operación</b><br>Consultas reales por radio. Cada maniobra frenada queda registrada. Ajuste semanal de reglas con HSE.</div>
+  <div style="flex:1"><i>Días 76–90</i><b>Medición</b><br>Informe de consultas, frenadas y tiempos. Decisión de escalar.</div>
+ </div>
+ <p><b>Meta:</b> 0 maniobras críticas hechas por personal no habilitado en la cuadrilla piloto.</p>
+
+ <h3>Cómo crece</h3>
+ <p class="small">1. Piloto con una cuadrilla → 2. todas las bases de una contratista → 3. la operadora lo pide en el pliego de sus contratistas → 4. otras cuencas con radio y sin señal (golfo San Jorge, minería).</p>
+
+ <h3>Qué validar mañana con mentores</h3>
+ <p class="small">· Cuánto pagan hoy por herramientas HSE (precio). · Cuánto cuesta un accidente con baja: días caídos, ART, pozo parado. · Qué 10 maniobras críticas cargar primero.</p>
+ <div class="ft"><span>Intro del proyecto · Vaca Muerta Build</span><span>4</span></div>
+</section>
+
+<!-- 5. NOMBRES -->
+<section class="pg">
+ <p class="ey">4 · Nombres para decidir</p>
+ <h2>Seis opciones, todas salen de cómo se habla en campo.</h2>
+ <p class="small muted">"Copiloto" se confunde con Microsoft Copilot. Antes de elegir, buscar la marca en INPI y el dominio: no lo verificamos.</p>
+ <div class="grid2" style="margin-top:8px">
+  <div class="name rec"><span class="nm">Vigía</span><span class="pill">recomendado</span>
+   <div class="tag">"El que cuida desde afuera."</div>
+   <ul><li>En espacio confinado el vigía es el que se queda afuera y frena si algo sale mal. Es exactamente el rol.</li><li>Palabra que la cuadrilla ya usa y respeta.</li><li>Contra: palabra común, puede haber marcas parecidas.</li></ul></div>
+  <div class="name"><span class="nm">Cambio</span>
+   <div class="tag">"La palabra con la que termina cada mensaje."</div>
+   <ul><li>Nace de la radio: todos la dicen todos los días.</li><li>Doble sentido para el pitch: un cambio de cultura de seguridad.</li><li>Contra: difícil de buscar en internet.</li></ul></div>
+  <div class="name"><span class="nm">Base Viva</span>
+   <div class="tag">"La base siempre contesta."</div>
+   <ul><li>Cada llamado empieza con "Base, acá…". El producto es la base que nunca está vacía.</li><li>Fácil de registrar como marca compuesta.</li><li>Contra: no dice nada de seguridad.</li></ul></div>
+  <div class="name"><span class="nm">Doble Llave</span>
+   <div class="tag">"Ninguna maniobra crítica con una sola llave."</div>
+   <ul><li>Concepto de seguridad conocido: dos controles para lo peligroso (la regla y la persona).</li><li>Le habla directo al jefe de HSE.</li><li>Contra: más largo para decir por radio.</li></ul></div>
+  <div class="name"><span class="nm">Segunda Voz</span>
+   <div class="tag">"La otra voz del handy."</div>
+   <ul><li>Explica el producto en dos palabras: alguien más chequea antes de actuar.</li><li>Humano, no suena a software.</li><li>Contra: puede sonar a música o doblaje.</li></ul></div>
+  <div class="name"><span class="nm">Copiloto</span>
+   <div class="tag">Nombre actual.</div>
+   <ul><li>Se entiende al instante: acompaña, no reemplaza.</li><li>Ya está en el deck.</li><li>Contra: muy cerca de Microsoft Copilot y de muchas apps de IA.</li></ul></div>
+ </div>
+
+ <h3>Cómo decidir en 5 minutos</h3>
+ <table>
+  <tr><th>Criterio</th><th>Pregunta</th></tr>
+  <tr><td>Se dice por radio</td><td>¿Se entiende si lo grita alguien con ruido de compresor?</td></tr>
+  <tr><td>Lo entiende HSE</td><td>¿Un jefe de HSE sabe qué hace sin explicarle?</td></tr>
+  <tr><td>Es nuestro</td><td>¿Está libre en INPI y en el dominio?</td></tr>
+ </table>
+
+ <h3>Fuentes</h3>
+ <ol class="src">
+  <li>SRT, Boletín estadístico anual sobre accidentabilidad laboral por jurisdicción, Neuquén 2021–2025.</li>
+  <li>SIPA (datos.gob.ar): puestos de trabajo en servicios de apoyo petrolero, Neuquén.</li>
+  <li>iProfesional y ANBariloche (8/2026): accidente de Rincón del Mangrullo · NoticiasNQN (8/2026): días 13–14 del diagrama.</li>
+  <li>IAPG vía iProfesional: 30–43 mil trabajadores nuevos hacia 2030.</li>
+  <li>MacRumors (5/2026): Mac mini M4 16 GB a US$ 799 · Frávega: precios en Argentina.</li>
+  <li>Pruebas propias 8/12/2026: demo de radio simulada, whisper.cpp y Ollama sin internet.</li>
+ </ol>
+ <div class="ft"><span>Intro del proyecto · Vaca Muerta Build</span><span>5</span></div>
+</section>
+</body>
+</html>

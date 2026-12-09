@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Centinela · Vaca Muerta Build · HSE</title>
+<style>
+@page{size:A4;margin:0}
+:root{--bg:#0a0a0a;--ink:#f4f4f4;--txt:#c9c9c9;--mute:#8a8a8a;--line:#242424;--amb:#f5a524;--red:#ff4d4f;--grn:#3ecf8e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:10.5pt/1.55 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--txt);background:var(--bg)}
+.pg{width:210mm;height:297mm;padding:24mm 22mm 22mm;position:relative;page-break-after:always;overflow:hidden;background:var(--bg)}
+.pg:last-child{page-break-after:auto}
+
+/* cabecera y pie */
+.hd{position:absolute;top:11mm;left:22mm;right:22mm;display:flex;justify-content:space-between;align-items:center;font:500 7.5pt ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#6a6a6a}
+.brand{display:flex;align-items:center;gap:7px;color:var(--ink);letter-spacing:.14em}
+.dot{width:9px;height:9px;border-radius:50%;background:conic-gradient(from 200deg,var(--amb),var(--red),var(--amb))}
+.ft{position:absolute;left:22mm;right:22mm;bottom:11mm;display:flex;justify-content:space-between;font:500 7.5pt ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#5a5a5a}
+
+/* tipografía */
+.ey{font:600 8pt ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+h1,h2,h3{font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+h1{font-size:62pt;line-height:.96;letter-spacing:-.045em;font-weight:700}
+h2{font-size:29pt;line-height:1.06;letter-spacing:-.035em;font-weight:700;margin-top:5mm;max-width:158mm}
+h2 em{font-style:normal;color:#8f8f8f}
+h3{font:600 8pt ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8f8f8f;margin:11mm 0 3.5mm;padding-top:3.5mm;border-top:1px solid var(--line)}
+.lead{font-size:13.5pt;line-height:1.42;color:#dcdcdc;margin-top:6mm;max-width:150mm;letter-spacing:-.005em}
+p{max-width:158mm}
+b{color:var(--ink);font-weight:600}
+.small{font-size:8.6pt;line-height:1.5;color:var(--mute)}
+.amb{color:var(--amb)}.red{color:var(--red)}.grn{color:var(--grn)}
+
+/* cifras */
+.stats{display:grid;gap:0;margin-top:2mm}
+.stats.c3{grid-template-columns:repeat(3,1fr)}.stats.c4{grid-template-columns:repeat(4,1fr)}
+.stats>div{padding:0 5mm 0 0;border-left:1px solid var(--line);padding-left:5mm}
+.stats>div:first-child{border-left:0;padding-left:0}
+.n{font:700 30pt/1 -apple-system,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.04em;color:var(--ink);display:block}
+.n{white-space:nowrap}.n.s{font-size:19.5pt}
+.l{display:block;font-size:8.6pt;line-height:1.45;color:var(--mute);margin-top:2.5mm}
+
+/* columnas de texto */
+.cols{display:grid;gap:8mm}
+.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr);gap:6mm}
+.cols h4{font:600 11pt -apple-system,"SF Pro Display",sans-serif;color:var(--ink);letter-spacing:-.01em;margin-bottom:1.5mm}
+.cols p{font-size:9.4pt;line-height:1.5;color:#a9a9a9}
+.num{font:600 8pt ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.12em;color:var(--amb);display:block;margin-bottom:2mm}
+
+/* tablas */
+table{width:100%;border-collapse:collapse;font-size:9.6pt}
+th{font:600 7.4pt ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6f6f6f;text-align:left;padding:0 4mm 2.5mm 0}
+td{padding:3.2mm 4mm 3.2mm 0;border-top:1px solid var(--line);vertical-align:top;color:#b8b8b8}
+td:first-child{color:var(--ink);font-weight:600}
+td:last-child,th:last-child{padding-right:0}
+
+/* radio */
+.talk{margin-top:9mm;display:grid;gap:3mm}
+.msg{max-width:128mm;padding:4.2mm 5mm;border-radius:4mm;font-size:11.5pt;line-height:1.42;color:var(--ink)}
+.msg i{display:block;font:600 7.4pt ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:#8f8f8f;margin-bottom:1.5mm}
+.msg.op{background:#161616;border:1px solid var(--line)}
+.msg.base{justify-self:end;background:#1a1206;border:1px solid #4a3410}
+.msg.base i{color:var(--amb)}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm}
+.steps>div{border-top:2px solid #333;padding-top:3mm}
+.steps>div.key{border-color:var(--amb)}
+.steps b{display:block;font-size:10.5pt;letter-spacing:-.01em;margin-bottom:1mm}
+.steps span{font-size:8.6pt;line-height:1.45;color:#9a9a9a;display:block}
+.steps .num{margin-bottom:1.5mm}
+
+/* destacado */
+.hero{margin-top:10mm;padding:7mm 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:8mm;align-items:center}
+.hero .n{font-size:54pt;color:var(--amb)}
+.hero p{font-size:12pt;line-height:1.4;color:#dcdcdc}
+
+/* portada */
+.cover{padding:0;background:radial-gradient(120mm 90mm at 92% 8%,rgba(245,165,36,.22),transparent 70%),radial-gradient(90mm 70mm at 100% 30%,rgba(255,77,79,.12),transparent 70%),var(--bg)}
+.cover .in{position:absolute;left:22mm;right:22mm;top:92mm}
+.cover .lead{font-size:15pt;max-width:138mm;margin-top:9mm}
+.cover .stats{position:absolute;left:22mm;right:22mm;bottom:30mm;padding-top:6mm;border-top:1px solid var(--line)}
+.cover .mark{display:flex;align-items:center;gap:9px;font:600 10pt ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-bottom:11mm}
+.cover .mark .dot{width:14px;height:14px}
+
+ol.src{margin:0 0 0 5mm;font-size:9.2pt;line-height:1.5;color:#a9a9a9}
+ol.src li{margin:2mm 0;padding-left:1mm}
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="pg cover">
+ <div class="hd"><span>Vaca Muerta Build · Vertical HSE</span><span>Desafío H07 · 9/12/2026</span></div>
+ <div class="in">
+  <div class="mark"><span class="dot"></span>Centinela</div>
+  <h1>La base que siempre contesta.</h1>
+  <p class="lead">Una PC en la base escucha la radio que la cuadrilla ya usa, entiende la consulta y frena por la misma radio la maniobra crítica que un operario no está habilitado a hacer. Sin señal de celular y sin internet.</p>
+ </div>
+ <div class="stats c3">
+  <div><span class="n red">1.681</span><span class="l">accidentes notificados en 2025 en minas y canteras, Neuquén (SRT)</span></div>
+  <div><span class="n">+104 %</span><span class="l">de accidentes en ese sector entre 2021 y 2025 (SRT)</span></div>
+  <div><span class="n">0</span><span class="l">equipos nuevos en zona con gas: usa los handys que ya existen</span></div>
+ </div>
+ <div class="ft"><span>Un supervisor del otro lado del handy</span><span>01</span></div>
+</section>
+
+<!-- 2 · PROBLEMA -->
+<section class="pg">
+ <div class="hd"><span class="brand"><span class="dot"></span>Centinela</span><span>El problema</span></div>
+ <p class="ey">01 · El problema</p>
+ <h2>En campo, el que no está habilitado <em>no tiene a quién preguntarle.</em></h2>
+ <p class="lead">El 25/8/2026 murieron 2 trabajadores en Rincón del Mangrullo durante una maniobra que no les correspondía. Nadie los frenó a tiempo.</p>
+ <p style="margin-top:5mm">En locación muchas veces no hay señal de celular y el supervisor no está. Lo que sí hay siempre es una radio. Hoy esa radio conecta personas, pero nadie del otro lado puede verificar al instante si el permiso, la habilitación y el diagrama de turno autorizan la maniobra.</p>
+
+ <h3>Los accidentes en el sector se duplicaron</h3>
+ <svg viewBox="0 0 520 150" width="100%" role="img" aria-label="824 en 2021, 1.061 en 2022, 1.334 en 2023, 1.365 en 2024, 1.681 en 2025">
+  <g font-family="-apple-system,Helvetica Neue,Arial,sans-serif" text-anchor="middle">
+   <rect x="0" y="72.0" width="92" height="57.0" rx="2" fill="#262626"/><text x="46" y="65" fill="#bdbdbd" font-size="12" font-weight="600">824</text><text x="46" y="145" fill="#6f6f6f" font-size="9">2021</text>
+   <rect x="107" y="55.6" width="92" height="73.4" rx="2" fill="#262626"/><text x="153" y="49" fill="#bdbdbd" font-size="12" font-weight="600">1.061</text><text x="153" y="145" fill="#6f6f6f" font-size="9">2022</text>
+   <rect x="214" y="36.7" width="92" height="92.3" rx="2" fill="#262626"/><text x="260" y="30" fill="#bdbdbd" font-size="12" font-weight="600">1.334</text><text x="260" y="145" fill="#6f6f6f" font-size="9">2023</text>
+   <rect x="321" y="34.6" width="92" height="94.4" rx="2" fill="#262626"/><text x="367" y="28" fill="#bdbdbd" font-size="12" font-weight="600">1.365</text><text x="367" y="145" fill="#6f6f6f" font-size="9">2024</text>
+   <rect x="428" y="12.7" width="92" height="116.3" rx="2" fill="#ff4d4f"/><text x="474" y="8" fill="#ff4d4f" font-size="13" font-weight="700">1.681</text><text x="474" y="145" fill="#bdbdbd" font-size="9">2025</text>
+  </g>
+ </svg>
+ <p class="small" style="margin-top:2mm">Casos notificados, explotación de minas y canteras, Neuquén. Fuente: SRT, Boletín estadístico anual por jurisdicción.</p>
+
+ <h3>El contexto</h3>
+ <div class="stats c4">
+  <div><span class="n s">4,6</span><span class="l">accidentes por día en el sector en 2025 (SRT)</span></div>
+  <div><span class="n s">+62 %</span><span class="l">accidentes 2021–2023, contra ~+25 % de puestos (SRT y SIPA; cruce propio)</span></div>
+  <div><span class="n s">30–43 mil</span><span class="l">trabajadores nuevos hacia 2030 (IAPG)</span></div>
+  <div><span class="n s">Día 13–14</span><span class="l">del diagrama, el de más riesgo según el gremio</span></div>
+ </div>
+ <p class="small" style="margin-top:7mm"><b>Lo que no encontramos.</b> La SRT no publica, a nivel provincial, las muertes ni la forma de ocurrencia solo para petróleo. Por eso no estimamos cuántos accidentes evitaría el sistema: es lo que mide el piloto.</p>
+ <div class="ft"><span>Vaca Muerta Build · HSE · H07</span><span>02</span></div>
+</section>
+
+<!-- 3 · CÓMO FUNCIONA -->
+<section class="pg">
+ <div class="hd"><span class="brand"><span class="dot"></span>Centinela</span><span>Cómo funciona</span></div>
+ <p class="ey">02 · Cómo funciona</p>
+ <h2>La regla decide. <em>La IA nunca da la orden.</em></h2>
+
+ <div class="talk">
+  <div class="msg op"><i>Martín · por el handy</i>Base, acá Martín. Tengo una línea de gas con presión y el supervisor no está. ¿La abro yo? Cambio.</div>
+  <div class="msg base"><i>Centinela · por la misma radio, 3 a 5 segundos después</i>Martín, frená. Tu habilitación no cubre abrir líneas de alta presión. No toques la válvula. Ya le aviso al supervisor. Cambio.</div>
+ </div>
+
+ <h3>El recorrido, todo en la PC de la base</h3>
+ <div class="steps">
+  <div><span class="num">01</span><b>Pregunta</b><span>El operario aprieta el botón del handy, como siempre.</span></div>
+  <div><span class="num">02</span><b>Entiende</b><span>Voz a texto con whisper, en la base y sin internet.</span></div>
+  <div class="key"><span class="num">03</span><b>Decide la regla</b><span>Permiso, capacitación, apto médico y descanso.</span></div>
+  <div><span class="num">04</span><b>Responde</b><span>La frase fija de la regla, por la misma radio.</span></div>
+  <div><span class="num">05</span><b>Avisa</b><span>La IA resume para el supervisor; sale por WhatsApp.</span></div>
+ </div>
+
+ <h3>Tres decisiones posibles</h3>
+ <div class="cols c3">
+  <div><h4 class="grn">Autorizar</h4><p>Solo si la persona es ejecutante de un permiso activo, vigente, que incluye esa maniobra y es para ese lugar.</p></div>
+  <div><h4 class="red">Frenar</h4><p>Dice el motivo, qué no hacer y qué recaudos tomar mientras espera. Avisa al supervisor.</p></div>
+  <div><h4 class="amb">Repetir</h4><p>Si no entendió la maniobra o el audio, lo pide de nuevo. Nunca autoriza sobre una duda.</p></div>
+ </div>
+
+ <h3>Cómo la PC controla la radio</h3>
+ <p>Una radio de base se conecta con dos líneas: <b>audio</b>, por una placa de sonido USB, y <b>control</b>, por un cable serie o USB con el que la PC aprieta el botón de hablar y la radio avisa cuando alguien habla. Es el esquema de los controladores de repetidoras y los puentes radio-IP.</p>
+ <p class="small" style="margin-top:4mm">Con la misma radio también registra observaciones de campo (H02), detiene la tarea ante un cambio y pide reevaluar (H26) y arma el borrador del primer parte de un incidente (H27). El servidor de la base es propio, escrito en Rust.</p>
+ <div class="ft"><span>Vaca Muerta Build · HSE · H07</span><span>03</span></div>
+</section>
+
+<!-- 4 · QUÉ PROBAMOS -->
+<section class="pg">
+ <div class="hd"><span class="brand"><span class="dot"></span>Centinela</span><span>Qué probamos</span></div>
+ <p class="ey">03 · Qué probamos</p>
+ <h2>Responde en segundos, <em>en una notebook común y sin internet.</em></h2>
+
+ <div class="hero">
+  <span class="n">3–5 s</span>
+  <p>desde que el operario suelta el botón hasta que la base le habla, de punta a punta con una radio simulada. Medido el 8/12/2026 en una Apple M2 de 8 GB.</p>
+ </div>
+
+ <h3>Las pruebas</h3>
+ <table>
+  <tr><th style="width:44%">Prueba</th><th>Resultado</th></tr>
+  <tr><td>De punta a punta, con radio virtual por puerto serie</td><td>Escucha, decide, aprieta el botón, responde y suelta. No transmite si el canal está ocupado.</td></tr>
+  <tr><td>Voz a texto, whisper local cargado en memoria</td><td>0,4–0,6 s por consulta</td></tr>
+  <tr><td>Respuesta lista desde que llega el audio</td><td>1,3–3,1 s</td></tr>
+  <tr><td>Audio con filtro de radio y ruido simulado</td><td>Ruido bajo: 4 de 4 · medio: 3 de 4 · alto: sobreviven "línea 3", "tanque 4", "despresurizar"</td></tr>
+  <tr><td>Martín, sin habilitación, pide abrir línea</td><td><b class="red">Frenar</b></td></tr>
+  <tr><td>Juan, habilitado, pide entrar a tanque</td><td><b class="grn">Autorizar</b></td></tr>
+ </table>
+
+ <h3>Decisiones que salieron de las pruebas</h3>
+ <div class="cols c2" style="row-gap:6mm">
+  <div><h4>La IA no habla de decisiones</h4><p>En una prueba le dijo a Martín "frená y abrí la válvula". Desde entonces, lo que sale al aire es la frase de la regla.</p></div>
+  <div><h4>Si no entiende, pide repetir</h4><p>Nunca autoriza sobre un audio dudoso.</p></div>
+  <div><h4>No identifica por la voz</h4><p>Los nombres son lo que peor se reconoce con ruido. En el piloto, identifica por el ID del handy.</p></div>
+  <div><h4>Falta probar con radio real</h4><p>Cable, radio y ruido de locación: es el primer paso del piloto.</p></div>
+ </div>
+ <div class="ft"><span>Vaca Muerta Build · HSE · H07</span><span>04</span></div>
+</section>
+
+<!-- 5 · NEGOCIO -->
+<section class="pg">
+ <div class="hd"><span class="brand"><span class="dot"></span>Centinela</span><span>Negocio</span></div>
+ <p class="ey">04 · Negocio y costos</p>
+ <h2>Se cobra por base cubierta. <em>El hardware es una PC.</em></h2>
+
+ <h3>El modelo</h3>
+ <div class="cols c3">
+  <div><h4>Quién paga</h4><p>Primero contratistas de servicio: tienen la gente en campo y la operadora les exige HSE. Después operadoras, que lo piden en el pliego. La ART como canal: cada accidente evitado no lo paga.</p></div>
+  <div><h4>Qué se cobra</h4><p>Instalación por base más suscripción mensual por base o cuadrilla. No por usuario: una PC atiende a todo el canal. Extra: informe de maniobras frenadas para auditoría.</p></div>
+  <div><h4>Qué cuesta</h4><p>Una PC por base y software abierto (whisper, Ollama, Qwen): sin nube ni costo por consulta. Lo caro es cargar procedimientos con HSE.</p></div>
+ </div>
+
+ <h3>Los números</h3>
+ <div class="stats c4">
+  <div><span class="n s">US$ 799</span><span class="l">Mac mini M4 16 GB por base (Apple EE.UU., 5/2026). En Argentina, ARS 2,6–3,3 M (Frávega)</span></div>
+  <div><span class="n s">$ 0</span><span class="l">por consulta: sin nube ni licencias</span></div>
+  <div><span class="n s">1</span><span class="l">consulta a la vez por canal: la radio deja hablar a uno por vez. Probamos 4 simultáneas en 2,1 s</span></div>
+  <div><span class="n s">2 sem</span><span class="l">de puesta en marcha por base (plan, a confirmar en el piloto)</span></div>
+ </div>
+ <p class="small" style="margin-top:6mm">Falta cotizar la interfaz radio-PC y la mano de obra del técnico de radio. No lo inventamos.</p>
+
+ <h3>Cómo crece</h3>
+ <div class="cols c4">
+  <div><span class="num">01</span><p>Piloto con una cuadrilla.</p></div>
+  <div><span class="num">02</span><p>Todas las bases de una contratista.</p></div>
+  <div><span class="num">03</span><p>La operadora lo pide en el pliego de sus contratistas.</p></div>
+  <div><span class="num">04</span><p>Otras cuencas con radio y sin señal: golfo San Jorge, minería.</p></div>
+ </div>
+ <div class="ft"><span>Vaca Muerta Build · HSE · H07</span><span>05</span></div>
+</section>
+
+<!-- 6 · PILOTO -->
+<section class="pg">
+ <div class="hd"><span class="brand"><span class="dot"></span>Centinela</span><span>Piloto</span></div>
+ <p class="ey">05 · El piloto</p>
+ <h2>Noventa días, <em>una cuadrilla.</em></h2>
+
+ <div class="hero">
+  <span class="n">0</span>
+  <p><b>La meta:</b> cero maniobras críticas hechas por personal no habilitado en la cuadrilla piloto.</p>
+ </div>
+
+ <h3>El plan</h3>
+ <div class="cols c3">
+  <div><span class="num">Días 1–15</span><h4>Instalación</h4><p>PC y cable a la radio. Carga de permisos, habilitaciones y procedimientos con HSE. Prueba con 2 handys y ruido real.</p></div>
+  <div><span class="num">Días 16–75</span><h4>Operación</h4><p>Consultas reales por radio. Cada maniobra frenada queda registrada. Ajuste semanal de reglas con HSE.</p></div>
+  <div><span class="num">Días 76–90</span><h4>Medición</h4><p>Informe de consultas, frenadas y tiempos. Decisión de escalar.</p></div>
+ </div>
+
+ <h3>Qué valida</h3>
+ <table>
+  <tr><td style="width:34%">Precio</td><td>Cuánto pagan hoy por herramientas HSE.</td></tr>
+  <tr><td>Costo de un accidente</td><td>Días caídos, ART y pozo parado por un accidente con baja.</td></tr>
+  <tr><td>Alcance</td><td>Qué 10 maniobras críticas cargar primero.</td></tr>
+  <tr><td>Impacto</td><td>Cuántas maniobras se frenan y por qué. Hoy no hay dato público para estimarlo.</td></tr>
+ </table>
+ <div class="ft"><span>Vaca Muerta Build · HSE · H07</span><span>06</span></div>
+</section>
+
+<!-- 7 · ROLES Y DATOS -->
+<section class="pg">
+ <div class="hd"><span class="brand"><span class="dot"></span>Centinela</span><span>Roles y datos</span></div>
+ <p class="ey">06 · Quién lo usa y quién carga los datos</p>
+ <h2>La consola no la atiende nadie. <em>Cada dato lo carga su dueño.</em></h2>
+
+ <h3>Los cuatro actores</h3>
+ <div class="cols c4">
+  <div><h4>Operario</h4><p>Pregunta por el handy antes de la maniobra y escucha seguir o frenar. No usa ninguna pantalla.</p></div>
+  <div><h4>Emisor del permiso</h4><p>Supervisor o company man. Firma el permiso del día y recibe el aviso cuando la base frena.</p></div>
+  <div><h4>Higiene y Seguridad</h4><p>Define una sola vez las tareas críticas, sus reglas y qué capacitación habilita cada una.</p></div>
+  <div><h4>Contratista</h4><p>Como empleador, mantiene al día la capacitación y el apto médico de su gente.</p></div>
+ </div>
+
+ <h3>Quién carga qué, y en qué se apoya</h3>
+ <table>
+  <tr><th style="width:25%">Dato</th><th style="width:33%">Dueño</th><th>Base</th></tr>
+  <tr><td>Tareas críticas y reglas</td><td>Servicio de Higiene y Seguridad</td><td>Dto. 1338/96 art. 10 · Res. SRT 905/15</td></tr>
+  <tr><td>Capacitaciones</td><td>El empleador</td><td>Ley 19.587 art. 9 k · CCT 644/12 art. 13</td></tr>
+  <tr><td>Apto médico</td><td>El empleador, vía Medicina del Trabajo</td><td>Ley 19.587 art. 9 a · CCT 644/12 art. 15</td></tr>
+  <tr><td>Permisos del día</td><td>Quien emite el permiso</td><td>Reglas de Oro SRT · HSG250</td></tr>
+  <tr><td>Turno y descanso</td><td>Jefe de equipo</td><td>Criterio nuestro · descanso de 12 h: LCT art. 197</td></tr>
+ </table>
+
+ <h3>Tres principios</h3>
+ <div class="cols c3">
+  <div><h4>Nadie se emite un permiso a sí mismo</h4><p>Si quien emite figura como ejecutante, la base no acepta el dato (HSG250 §26).</p></div>
+  <div><h4>Frenar es un derecho</h4><p>"Ante una situación insegura, suspendé la tarea. Es tu derecho y responsabilidad." Reglas de Oro SRT.</p></div>
+  <div><h4>La operadora responde igual</h4><p>Es solidariamente responsable por lo que hace la contratista (Ley 19.587 art. 3).</p></div>
+ </div>
+ <div class="ft"><span>Vaca Muerta Build · HSE · H07</span><span>07</span></div>
+</section>
+
+<!-- 8 · FUENTES -->
+<section class="pg">
+ <div class="hd"><span class="brand"><span class="dot"></span>Centinela</span><span>Fuentes</span></div>
+ <p class="ey">07 · Fuentes</p>
+ <h2>De dónde sale <em>cada número.</em></h2>
+
+ <h3>Datos</h3>
+ <ol class="src">
+  <li>SRT, Boletín estadístico anual sobre accidentabilidad laboral por jurisdicción, Neuquén 2021–2025.</li>
+  <li>SIPA (datos.gob.ar): puestos de trabajo en servicios de apoyo petrolero, Neuquén.</li>
+  <li>iProfesional y ANBariloche (8/2026): accidente de Rincón del Mangrullo · NoticiasNQN (8/2026): días 13–14 del diagrama.</li>
+  <li>IAPG vía iProfesional: 30–43 mil trabajadores nuevos hacia 2030.</li>
+  <li>MacRumors (5/2026): Mac mini M4 16 GB a US$ 799 · Frávega: precios en Argentina.</li>
+  <li>Pruebas propias del 8/12/2026: demo de radio simulada, whisper.cpp y Ollama, sin internet.</li>
+ </ol>
+
+ <h3>Normas</h3>
+ <ol class="src" start="7">
+  <li>Ley 19.587 de Higiene y Seguridad en el Trabajo · Decreto 1338/96 · Resolución SRT 905/15.</li>
+  <li>Ley de Contrato de Trabajo 20.744, art. 197 · Convenio Colectivo 644/12, petroleros privados.</li>
+  <li>SRT: Reglas de Oro de la industria petrolera y Manual de buenas prácticas de la industria petrolera.</li>
+  <li>HSE (Reino Unido): HSG250, guía de sistemas de permiso de trabajo.</li>
+ </ol>
+
+ <p class="small" style="margin-top:10mm">Las Reglas de Oro de la SRT son orientativas y el HSG250 es la guía de permisos del regulador británico: son buena práctica de la industria, no obligación legal. En la demo, las personas, el turno y los permisos son de ejemplo; los pozos son reales, del Capítulo IV de la Secretaría de Energía.</p>
+ <div class="ft"><span>Vaca Muerta Build · HSE · H07</span><span>08</span></div>
+</section>
+
+</body>
+</html>

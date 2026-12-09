@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centinela · Board del proyecto</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+html{scroll-behavior:smooth}
+body{margin:0}
+.doc{border:0!important}
+/* CENTINELA-CSS:INICIO */
+.doc{--d-bg:light-dark(#ffffff,#111214);--d-side:light-dark(#f7f7f5,#17181b);--d-ink:light-dark(#16181d,#eceef1);--d-mute:light-dark(#5f6672,#9aa1ab);--d-line:light-dark(#e6e7eb,#2a2c31);--d-card:light-dark(#fafafa,#191a1e);--d-acc:#e8a300;--d-ok:light-dark(#11804a,#40c47f);--d-no:light-dark(#c62828,#ff6b6b);--d-am:light-dark(#a86400,#f0a830);--d-bl:light-dark(#1c64c4,#5aa7ff);
+ display:grid;grid-template-columns:264px minmax(0,1fr);background:var(--d-bg);color:var(--d-ink);border-top:1px solid var(--d-line);border-bottom:1px solid var(--d-line);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}
+.doc *{box-sizing:border-box}
+.doc-nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;background:var(--d-side);border-right:1px solid var(--d-line);padding:28px 18px}
+.doc-brand{font:700 22px/1.1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em;padding:0 10px 18px;border-bottom:1px solid var(--d-line);margin-bottom:14px}
+.doc-brand span{display:block;font:500 12.5px -apple-system,system-ui,sans-serif;color:var(--d-mute);margin-top:4px;letter-spacing:0}
+.doc-nav nav{display:flex;flex-direction:column;gap:2px}
+.doc-nav a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:6px;text-decoration:none;color:var(--d-mute);font-size:14px;font-weight:500;border-left:2px solid transparent}
+.doc-nav a b{font:600 11px ui-monospace,Menlo,monospace;color:var(--d-mute);opacity:.7;min-width:18px}
+.doc-nav a:hover{background:color-mix(in srgb,var(--d-ink) 5%,transparent);color:var(--d-ink)}
+.doc-nav a.on{color:var(--d-ink);background:color-mix(in srgb,var(--d-acc) 14%,transparent);border-left-color:var(--d-acc)}
+.doc-nav a.on b{color:var(--d-am);opacity:1}
+.doc-meta{margin-top:22px;padding:14px 10px 0;border-top:1px solid var(--d-line);font-size:12.5px;color:var(--d-mute);line-height:1.6}
+.doc-main{padding:56px clamp(24px,5vw,72px) 80px;max-width:980px}
+.doc-hero{padding-bottom:40px;border-bottom:1px solid var(--d-line);margin-bottom:12px}
+.doc-hero .kick{font:600 12.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--d-am)}
+.doc-hero h1{font:700 clamp(34px,4.4vw,52px)/1.04 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.005em;margin:10px 0 14px}
+.doc-hero .sub{font-size:19px;line-height:1.55;color:var(--d-mute);max-width:62ch;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--d-line);border:1px solid var(--d-line);border-radius:10px;overflow:hidden;margin-top:28px}
+.kpis div{background:var(--d-bg);padding:16px 18px}
+.kpis b{display:block;font:700 30px/1 "Barlow Condensed",Barlow,sans-serif}
+.kpis span{display:block;font-size:13px;color:var(--d-mute);margin-top:6px;line-height:1.35}
+.dsec{padding:56px 0 8px;border-bottom:1px solid var(--d-line);scroll-margin-top:12px}
+.dsec:last-child{border-bottom:0}
+.dsec .num{font:600 12.5px ui-monospace,Menlo,monospace;color:var(--d-am);letter-spacing:.08em}
+.dsec h2{font:700 clamp(26px,3vw,34px)/1.1 "Barlow Condensed",Barlow,sans-serif;margin:6px 0 14px}
+.dsec h3{font:600 18px/1.3 -apple-system,system-ui,sans-serif;margin:34px 0 12px}
+.dsec h4{font:600 15px/1.3 -apple-system,system-ui,sans-serif;margin:0 0 8px}
+.dsec p{margin:0 0 14px;max-width:70ch}
+.dsec .lead{font-size:18.5px;line-height:1.6}
+.dsec .muted{color:var(--d-mute)}
+.dsec ul,.dsec ol{margin:0 0 14px;padding-left:20px}
+.dsec li{margin:6px 0}
+.dsec li::marker{color:var(--d-mute)}
+.dsec b{font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.card{border:1px solid var(--d-line);border-radius:10px;padding:18px 20px;background:var(--d-card)}
+.card p{margin:0;font-size:15px;color:var(--d-mute)}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card.warn{border-color:color-mix(in srgb,var(--d-no) 40%,var(--d-line))}
+.card.opt{position:relative}
+.card.rec{border-color:var(--d-acc);box-shadow:0 0 0 1px var(--d-acc) inset}
+.badge{position:absolute;top:-11px;left:16px;background:var(--d-acc);color:#141414;font:600 11.5px -apple-system,system-ui,sans-serif;padding:3px 9px;border-radius:999px}
+.mini{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid var(--d-line);border-radius:7px;margin:0 0 6px;font-size:14px;background:var(--d-bg)}
+.mini em{font-style:normal;font-size:12.5px;color:var(--d-mute)}
+.mini.hi{border-color:var(--d-acc)}
+.card .mini+ul,.card .mini.hi+ul{margin-top:12px}
+.quote{margin:26px 0 10px;padding:18px 22px;border-left:3px solid var(--d-acc);background:color-mix(in srgb,var(--d-acc) 8%,transparent);border-radius:0 10px 10px 0;font-size:17px;line-height:1.6}
+.quote span{display:block;font:600 11.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--d-am);margin-bottom:6px}
+.call{border:1px solid var(--d-line);border-left:3px solid var(--d-bl);border-radius:0 10px 10px 0;padding:14px 18px;margin:22px 0 10px;font-size:15.5px;background:var(--d-card)}
+.call b{display:block;font-size:14px;margin-bottom:3px}
+.call.ok{border-left-color:var(--d-ok)}.call.amb{border-left-color:var(--d-am)}
+/* diagrama */
+.dia{display:flex;align-items:stretch;gap:0;margin:26px 0;overflow-x:auto;padding-bottom:4px}
+.dia .node{flex:1 1 0;min-width:130px;border:1px solid var(--d-line);border-radius:10px;padding:14px 14px;background:var(--d-card)}
+.dia .node small{display:block;font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--d-mute)}
+.dia .node b{display:block;font-size:15.5px;margin:3px 0 2px}
+.dia .node span{display:block;font-size:12.5px;color:var(--d-mute);line-height:1.4}
+.dia .node.hi{border-color:var(--d-acc);background:color-mix(in srgb,var(--d-acc) 10%,var(--d-card))}
+.dia .arr{flex:0 0 74px;display:flex;align-items:center;justify-content:center;position:relative}
+.dia .arr::before{content:"";position:absolute;left:6px;right:10px;top:50%;height:1.5px;background:var(--d-mute)}
+.dia .arr::after{content:"";position:absolute;right:6px;top:calc(50% - 4px);border:4.5px solid transparent;border-left:7px solid var(--d-mute);border-right:0}
+.dia .arr span{position:relative;top:-14px;font:500 10.5px ui-monospace,Menlo,monospace;color:var(--d-mute);background:var(--d-bg);padding:0 4px;text-align:center;line-height:1.2}
+.dia.sm{margin:10px 0 0}.dia.sm .node{min-width:96px;padding:10px 12px}.dia.sm .arr{flex-basis:60px}
+.cmp{display:grid;grid-template-columns:1fr;gap:12px;margin:20px 0}
+.cmp>div{border:1px solid var(--d-line);border-radius:10px;padding:14px 16px}
+.cmp small{font:600 11.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--d-am)}
+/* tablas */
+.tbl{border:1px solid var(--d-line);border-radius:10px;overflow:hidden;margin:16px 0}
+.doc .tbl table{width:100%;border-collapse:collapse;font-size:15px}
+.doc .tbl th{background:var(--d-card);font:600 12px -apple-system,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--d-mute);text-align:left;padding:11px 16px;border-bottom:1px solid var(--d-line);cursor:default}
+.doc .tbl td{padding:12px 16px;border-bottom:1px solid var(--d-line);vertical-align:top}
+.doc .tbl tr:last-child td{border-bottom:0}
+.doc .tbl th::after{content:none}
+.st{display:inline-block;font:600 12px -apple-system,system-ui,sans-serif;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.st.ok{background:color-mix(in srgb,var(--d-ok) 15%,transparent);color:var(--d-ok)}
+.st.pend{background:color-mix(in srgb,var(--d-am) 16%,transparent);color:var(--d-am)}
+.st.sim{background:color-mix(in srgb,var(--d-bl) 14%,transparent);color:var(--d-bl)}
+.st.pil{background:color-mix(in srgb,var(--d-mute) 16%,transparent);color:var(--d-mute)}
+.tagp{font:600 11.5px -apple-system,system-ui,sans-serif;background:color-mix(in srgb,var(--d-mute) 16%,transparent);color:var(--d-mute);padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}
+/* definiciones */
+.defs{display:grid;grid-template-columns:170px 1fr;margin:8px 0 0;border-top:1px solid var(--d-line)}
+.defs dt{font-weight:600;padding:12px 0;border-bottom:1px solid var(--d-line)}
+.defs dd{margin:0;padding:12px 0;border-bottom:1px solid var(--d-line);color:var(--d-mute);font-size:15.5px}
+/* pasos */
+.steps{counter-reset:s;list-style:none;padding-left:0!important}
+.steps li{counter-increment:s;position:relative;padding:2px 0 2px 42px;margin:12px 0!important}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;border:1px solid var(--d-line);background:var(--d-card);font:600 13px/26px ui-monospace,Menlo,monospace;text-align:center;color:var(--d-ink)}
+/* señales */
+.sig{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.sig .s{border:1px solid var(--d-line);border-radius:10px;padding:14px 16px;background:var(--d-card)}
+.sig i{font:600 11px ui-monospace,Menlo,monospace;font-style:normal;padding:2px 7px;border-radius:999px}
+.sig i.in{background:color-mix(in srgb,var(--d-ok) 15%,transparent);color:var(--d-ok)}
+.sig i.out{background:color-mix(in srgb,var(--d-no) 13%,transparent);color:var(--d-no)}
+.sig b{display:block;margin:10px 0 3px;font-size:15.5px}
+.sig span{font-size:13.5px;color:var(--d-mute);line-height:1.4;display:block}
+/* línea de tiempo */
+.tline{border:1px solid var(--d-line);border-radius:10px;padding:16px 18px;margin:22px 0;background:var(--d-card)}
+.tline .trow{display:grid;grid-template-columns:160px 1fr;gap:14px;align-items:center;margin:8px 0}
+.tline .lb{font:500 12.5px ui-monospace,Menlo,monospace;color:var(--d-mute)}
+.tline .tbar{position:relative;height:30px;background:var(--d-bg);border:1px solid var(--d-line);border-radius:6px}
+.tline .tbar i{position:absolute;top:3px;bottom:3px;border-radius:4px;font:500 12px/22px -apple-system,system-ui,sans-serif;font-style:normal;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.tline i.g{background:#2f9e44}.tline i.a{background:#e8a300;color:#141414}.tline i.c{background:#1c7ed6}.tline i.r{background:#d63031}
+/* árbol */
+.tree{margin:20px 0;display:flex;flex-direction:column;gap:8px}
+.tree .lv{display:grid;grid-template-columns:170px 1fr auto;gap:14px;align-items:center;border:1px solid var(--d-line);border-radius:10px;padding:12px 16px;background:var(--d-card)}
+.tree .l2{margin-left:28px}.tree .l3{margin-left:56px}.tree .l4{margin-left:84px;border-color:var(--d-acc)}
+.tree span{font-size:14px;color:var(--d-mute)}
+.tree em{font:500 12.5px ui-monospace,Menlo,monospace;font-style:normal;color:var(--d-ink)}
+/* mensajes */
+.msgs{display:flex;flex-direction:column;border:1px solid var(--d-line);border-radius:10px;overflow:hidden;margin:16px 0}
+.msgs .m{display:grid;grid-template-columns:1.05fr 1.2fr 150px;gap:18px;padding:14px 18px;border-bottom:1px solid var(--d-line);align-items:start}
+.msgs .m:last-child{border-bottom:0}
+.msgs .q{font-weight:600;font-size:15px}
+.msgs .a{font-size:14.5px;color:var(--d-mute)}
+.msgs .h{font:600 12px ui-monospace,Menlo,monospace;color:var(--d-bl);text-align:right}
+.dec{border-radius:10px;padding:16px 18px;border:1px solid var(--d-line)}
+.dec b{display:block;font:700 22px "Barlow Condensed",Barlow,sans-serif;margin-bottom:4px}
+.dec span{font-size:14px;color:var(--d-mute)}
+.dec.g{border-top:3px solid var(--d-ok)}.dec.g b{color:var(--d-ok)}
+.dec.a{border-top:3px solid var(--d-am)}.dec.a b{color:var(--d-am)}
+.dec.r{border-top:3px solid var(--d-no)}.dec.r b{color:var(--d-no)}
+/* fases */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--d-line);border-radius:10px;overflow:hidden;margin:14px 0}
+.phases div{padding:16px 18px;border-right:1px solid var(--d-line);display:flex;flex-direction:column;gap:4px}
+.phases div:last-child{border-right:0}
+.phases i{font:600 11.5px ui-monospace,Menlo,monospace;font-style:normal;color:var(--d-am)}
+.phases b{font-size:16px}.phases span{font-size:14px;color:var(--d-mute)}.phases em{font-style:normal;font-size:13px;margin-top:6px}
+/* faq */
+.faq{border:1px solid var(--d-line);border-radius:10px;overflow:hidden;margin:16px 0}
+.faq details{border-bottom:1px solid var(--d-line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--d-mute);font-weight:400;font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 18px 16px;margin:0;color:var(--d-mute);font-size:15.5px;max-width:none}
+.src{font-size:14px;color:var(--d-mute)}
+@media (max-width:900px){.doc{grid-template-columns:1fr}.doc-nav{position:static;height:auto}.grid2,.grid3,.sig,.kpis,.phases,.cmp{grid-template-columns:1fr}.msgs .m{grid-template-columns:1fr}.msgs .h{text-align:left}.defs{grid-template-columns:1fr}.tree .lv{grid-template-columns:1fr;margin-left:0!important}}
+/* CENTINELA-CSS:FIN */
+</style>
+</head>
+<body>
+<!-- CENTINELA:INICIO -->
+<div class="doc" id="copiloto">
+<aside class="doc-nav" aria-label="Índice">
+  <div class="doc-brand">Centinela<span>Documentación del proyecto</span></div>
+  <nav>
+    <a href="#cp1"><b>01</b>Resumen</a>
+    <a href="#cp2"><b>02</b>Cómo funciona una radio</a>
+    <a href="#cp3"><b>03</b>Canales</a>
+    <a href="#cp4"><b>04</b>Conexión PC–radio</a>
+    <a href="#cp5"><b>05</b>Convivencia en el canal</a>
+    <a href="#cp6"><b>06</b>Cómo transmite la base</a>
+    <a href="#cp7"><b>07</b>El producto</a>
+    <a href="#cp8"><b>08</b>Qué hace con cada mensaje</a>
+    <a href="#cp9"><b>09</b>La demo</a>
+    <a href="#cp10"><b>10</b>Instalación y piloto</a>
+    <a href="#cp11"><b>11</b>Preguntas del jurado</a>
+    <a href="#cp12"><b>12</b>Estado del proyecto</a>
+  </nav>
+  <div class="doc-meta">H07 · Control de la tarea<br>Versión 8/12/2026</div>
+</aside>
+
+<main class="doc-main">
+
+<header class="doc-hero">
+  <div class="kick">Vaca Muerta Build · HSE · H07</div>
+  <h1>Centinela: la radio, la PC y el producto</h1>
+  <p class="sub">Una PC en la base, conectada a la radio de la cuadrilla, que entiende la consulta, decide con reglas fijas y responde por la misma radio en segundos, sin depender de internet.</p>
+  <div class="kpis">
+    <div><b>0</b><span>equipos nuevos para el operario</span></div>
+    <div><b>1</b><span>PC por base</span></div>
+    <div><b>3–5 s</b><span>de la pregunta a la respuesta (simulación)</span></div>
+    <div><b>0</b><span>frecuencias nuevas</span></div>
+  </div>
+</header>
+
+<!-- 01 -->
+<section id="cp1" class="dsec">
+  <div class="num">01</div>
+  <h2>Resumen</h2>
+  <p class="lead">En la locación muchas veces no hay señal y el supervisor no está. Lo que siempre hay es una radio. Centinela se suma al canal de radio como un operador más.</p>
+
+  <div class="dia">
+    <div class="node"><small>Campo</small><b>Handy</b><span>el que ya tiene el operario</span></div>
+    <div class="arr"><span>radio</span></div>
+    <div class="node"><small>Base</small><b>Radio de base</b><span>canal de la cuadrilla</span></div>
+    <div class="arr"><span>audio · PTT · COS</span></div>
+    <div class="node"><small>Base</small><b>Interfaz USB</b><span>sonido + botón de hablar</span></div>
+    <div class="arr"><span>USB</span></div>
+    <div class="node hi"><small>Centinela</small><b>PC de la base</b><span>voz a texto · reglas · respuesta</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h4>Qué hace</h4><ul>
+      <li>Escucha el canal y pasa la voz a texto en la PC.</li>
+      <li>Cruza permiso, habilitación y diagrama de quien pregunta.</li>
+      <li>Responde por radio con la frase fija de la regla.</li>
+      <li>Avisa al supervisor por WhatsApp cuando hay señal.</li></ul></div>
+    <div class="card"><h4>Qué no hace</h4><ul>
+      <li>No cambia handys, frecuencias, antenas ni repetidora.</li>
+      <li>No asigna canales: usa el que la cuadrilla ya tiene.</li>
+      <li>No habla encima de nadie ni le quita prioridad a una persona.</li>
+      <li>La IA nunca da la orden al aire.</li></ul></div>
+  </div>
+
+  <blockquote class="quote"><span>Para el jurado</span>"No tocamos las frecuencias: Centinela se suma al canal que la cuadrilla ya usa. La base escucha, nunca habla encima de nadie, contesta en segundos con la frase de la regla y, si se apaga, la radio sigue funcionando igual."</blockquote>
+</section>
+
+<!-- 02 -->
+<section id="cp2" class="dsec">
+  <div class="num">02</div>
+  <h2>Cómo funciona una radio de campo</h2>
+  <p>En petróleo y gas la comunicación de campo es por radio profesional en VHF o UHF. Estas son las piezas y los conceptos necesarios para entender Centinela.</p>
+
+  <h3>Las piezas</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Pieza</th><th>Qué es</th><th>Para Centinela</th></tr></thead>
+    <tbody>
+    <tr><td><b>Handy</b></td><td>La radio portátil de cada operario. En zonas con gas, modelos certificados que no generan chispa.</td><td>No se cambia.</td></tr>
+    <tr><td><b>Radio de base</b></td><td>Radio fija en la oficina o el tráiler, con fuente y antena alta exterior. Llega más lejos que un handy.</td><td>Donde se conecta la PC.</td></tr>
+    <tr><td><b>Radio móvil</b></td><td>La de las camionetas; muchas veces se usa también como base.</td><td>Opción económica para que la PC tenga su propia radio.</td></tr>
+    <tr><td><b>Repetidora</b></td><td>Equipo en un punto alto que retransmite y amplía el alcance.</td><td>Transparente: la PC es una radio más del canal.</td></tr>
+    <tr><td><b>Antena</b></td><td>Define buena parte del alcance.</td><td>No se toca.</td></tr>
+    </tbody></table></div>
+
+  <h3>Los conceptos</h3>
+  <dl class="defs">
+    <dt>Canal</dt><dd>Una frecuencia (o un par, si hay repetidora) más su configuración. Todos los que están en el mismo canal se escuchan.</dd>
+    <dt>Semidúplex</dt><dd>Habla una persona a la vez: se aprieta, se habla, se suelta. Por eso se dice "cambio" al terminar.</dd>
+    <dt>PTT</dt><dd><i>Push to talk</i>, el botón de hablar. Eléctricamente es un contacto que, al cerrarse, pone la radio a transmitir.</dd>
+    <dt>Squelch y COS</dt><dd>El squelch silencia el ruido cuando nadie habla. La radio sabe cuándo hay una transmisión y lo avisa con una señal eléctrica, el COS. Para Centinela es "alguien está hablando".</dd>
+    <dt>ID de radio</dt><dd>En radios digitales (DMR) cada equipo manda su número automáticamente en cada transmisión. En analógicas, hay sistemas de identificación o el operario dice su nombre: "Base, habla Martín".</dd>
+    <dt>Corte por tiempo</dt><dd>Las radios profesionales cortan solas una transmisión que dura demasiado (TOT). Evita que un botón trabado bloquee el canal.</dd>
+    <dt>Licencias</dt><dd>Las frecuencias se usan con autorización de ENACOM a nombre de la empresa. Cada radio se programa solo con sus canales autorizados.</dd>
+  </dl>
+  <div class="call"><b>Por qué importa</b>Centinela se apoya en tres señales que cualquier radio profesional ya tiene: el audio, el botón de hablar (PTT) y el aviso de canal ocupado (COS).</div>
+</section>
+
+<!-- 03 -->
+<section id="cp3" class="dsec">
+  <div class="num">03</div>
+  <h2>Canales: quién los asigna y cómo se usan</h2>
+  <p>Los canales los define la empresa, no Centinela. Hoy funciona así:</p>
+  <ol class="steps">
+    <li>La empresa tiene frecuencias licenciadas y arma un <b>plan de canales</b>: por ejemplo, operaciones, logística, la cuadrilla de cada locación y un canal reservado para emergencias.</li>
+    <li>Un <b>técnico de radio</b> programa cada handy y cada radio de base con esos canales.</li>
+    <li>El operario elige el canal con la perilla según dónde trabaja; la base escucha el de su locación.</li>
+    <li>Cada handy queda identificado con un <b>número de ID</b>.</li>
+  </ol>
+  <h3>Qué hace Centinela con los canales</h3>
+  <div class="faq">
+    <details open><summary>¿Centinela asigna canales?</summary><p><b>No.</b> Usa los canales que la empresa ya tiene licenciados y programados.</p></details>
+    <details open><summary>¿Qué canal atiende?</summary><p>El de la cuadrilla, que se define al instalar. En el piloto, uno solo.</p></details>
+    <details open><summary>¿Puede atender varios canales?</summary><p>Sí, pero una radio escucha <b>un canal a la vez</b>: cada canal necesita su propia radio y su interfaz, todas conectadas a la misma PC.</p></details>
+    <details open><summary>¿Y el canal de emergencias?</summary><p>No se toca. Centinela no transmite en canales que no le fueron asignados.</p></details>
+    <details open><summary>¿Por qué no escanear varios canales con una sola radio?</summary><p>Mientras escucha uno se pierde lo que pasa en otro, y la respuesta podría salir por el canal equivocado. Una radio por canal es lo confiable.</p></details>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="cp4" class="dsec">
+  <div class="num">04</div>
+  <h2>Cómo se conecta la PC con la radio</h2>
+  <p>Las radios profesionales de base y móviles (Motorola, Kenwood, Icom, Hytera y otras) tienen atrás un <b>conector de accesorios</b>, el mismo que usan las grabadoras de comunicaciones y los controladores de repetidoras. No hace falta una marca ni un modelo en particular.</p>
+
+  <h3>Radio de referencia: Motorola MOTOTRBO DM4600e</h3>
+  <p>Para que la simulación sea fiel tomamos un modelo real: la <b>MOTOTRBO DM4600e</b>, radio profesional de Motorola que se usa como base o móvil, digital (DMR) y analógica. La elegimos porque su conector trasero está documentado en la guía oficial de instalación (Motorola 6878362A01-DB, tabla 4). No verificamos qué modelo usa cada operadora de Vaca Muerta: en el piloto se adapta el cable al que tengan.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Pin</th><th>Nombre oficial</th><th>Qué hace</th><th>Lo usa Centinela para</th></tr></thead>
+    <tbody>
+    <tr><td><b>14</b></td><td>Rx Audio</td><td>Audio recibido de nivel fijo, independiente del volumen (aprox. 330 mVrms por kHz de desvío).</td><td>Escuchar el canal.</td></tr>
+    <tr><td><b>21</b></td><td>GP5-3</td><td>Salida de 5 V con función <i>Channel Activity</i>: indica que hay alguien transmitiendo.</td><td>Saber si el canal está ocupado (el COS).</td></tr>
+    <tr><td><b>17</b></td><td>GP5-1 (PTT)</td><td>Entrada de PTT: <b>al ponerla a masa, la radio transmite</b> usando la entrada de micrófono trasera.</td><td>Apretar el botón de hablar.</td></tr>
+    <tr><td><b>11</b></td><td>Tx Audio</td><td>Entrada de micrófono trasera (80 mVrms nominal), independiente del micrófono del frente.</td><td>Mandar la voz de la base.</td></tr>
+    <tr><td><b>12</b></td><td>Audio GND</td><td>Masa de audio.</td><td>Referencia del audio.</td></tr>
+    </tbody></table></div>
+  <div class="call"><b>Qué "toca" la PC para hablar</b>Nada físico. La interfaz USB tiene un transistor conectado al pin 17. La PC le manda una orden por USB, el transistor une el pin 17 con masa y la radio transmite, igual que cuando alguien aprieta el botón. Al soltar, el pin 17 vuelve a 5 V y la radio vuelve a escuchar. El canal no lo elige la PC: es el que tiene programado la radio.</div>
+  <p class="muted">Con el micrófono del frente conectado, el operador de la base sigue usando la radio como siempre: la entrada trasera es independiente.</p>
+
+  <h3>Las cuatro señales</h3>
+  <div class="sig">
+    <div class="s"><i class="in">Radio → PC</i><b>Audio de salida</b><span>Lo que se escucha por el canal.</span></div>
+    <div class="s"><i class="out">PC → radio</i><b>Audio de entrada</b><span>Lo que la base quiere decir.</span></div>
+    <div class="s"><i class="out">PC → radio</i><b>PTT</b><span>La PC "aprieta" el botón de hablar.</span></div>
+    <div class="s"><i class="in">Radio → PC</i><b>COS</b><span>Avisa que alguien está transmitiendo.</span></div>
+  </div>
+
+  <h3>La interfaz</h3>
+  <ul>
+    <li>Un aparato chico que combina una <b>placa de sonido USB</b> y <b>líneas de control</b> para PTT y COS. Existe desde hace años para repetidoras y pasarelas de radio; hay modelos armados (por ejemplo, basados en el chip CM108, o DigiRig).</li>
+    <li>Lo único que cambia según la marca es el <b>cable</b> al conector de accesorios.</li>
+    <li>Las radios <b>digitales (DMR)</b> también entregan audio común por ese conector.</li>
+    <li>Costo: decenas de dólares por canal; el precio exacto depende del modelo.</li>
+  </ul>
+
+  <h3>Cuidados de instalación</h3>
+  <div class="grid2">
+    <div class="card"><h4>Zumbido</h4><p>Unir PC y radio por cable de audio puede meter un zumbido eléctrico. Se evita con aislación de audio, que muchas interfaces ya traen.</p></div>
+    <div class="card"><h4>Interferencia</h4><p>Ferritas en los cables USB y la PC lejos de la antena.</p></div>
+    <div class="card"><h4>Nivel de audio</h4><p>Se ajusta una vez para que la voz no llegue saturada ni débil.</p></div>
+    <div class="card"><h4>Energía</h4><p>Radio con su fuente de 13,8 V, PC con la suya y, si se puede, una UPS.</p></div>
+  </div>
+  <div class="call ok"><b>Ya probado</b>La consola simula los pines 14, 21, 17 y 11 de la DM4600e en vivo. Antes, con la línea de control simulada por puerto serie: la PC detecta el COS, espera si el canal está ocupado, activa el PTT, responde y lo suelta. De punta a punta, 3 a 5 s, sin internet.</div>
+</section>
+
+<!-- 05 -->
+<section id="cp5" class="dsec">
+  <div class="num">05</div>
+  <h2>Convivencia de la PC y las personas en el canal</h2>
+  <p>Hay dos formas de instalarla. En las dos, <b>la persona siempre tiene prioridad</b>.</p>
+  <div class="grid2">
+    <div class="card opt rec"><div class="badge">Recomendada para el piloto</div><h4>A · Radio propia para la PC</h4>
+      <div class="mini"><span>Radio de base + operador</span><em>no se toca</em></div>
+      <div class="mini hi"><span>Radio de la PC + interfaz + PC</span><em>se agrega</em></div>
+      <ul><li>No se modifica nada de lo que ya funciona.</li><li>La PC escucha también al operador de la base.</li><li>Si la PC falla, la base sigue igual.</li><li>Cuidar: separar las antenas unos metros y sumar el equipo a la licencia.</li></ul></div>
+    <div class="card opt"><h4>B · Compartir la radio de base</h4>
+      <div class="mini"><span>Micrófono del operador</span><em>como siempre</em></div>
+      <div class="mini hi"><span>PC por el conector de accesorios</span><em>en paralelo</em></div>
+      <ul><li>No hace falta otra radio ni otra antena.</li><li>Si el operador aprieta su micrófono, la PC no transmite; si la PC está hablando, se corta.</li><li>La PC no escucha al operador de la base, salvo que se tome el audio de su micrófono.</li></ul></div>
+  </div>
+
+  <h3>Reglas de convivencia</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Regla</th><th>Cómo se cumple</th><th>Estado</th></tr></thead>
+    <tbody>
+    <tr><td><b>Nunca habla encima de nadie</b></td><td>Espera a que el COS indique canal libre.</td><td><span class="st sim">Probado en simulación</span></td></tr>
+    <tr><td><b>Transmisiones cortas</b></td><td>Frases fijas de 3 a 6 s; además, el corte por tiempo de la radio.</td><td><span class="st ok">Hecho</span></td></tr>
+    <tr><td><b>Solo contesta cuando la llaman</b></td><td>Responde si escucha "Base". Lo demás lo ignora o lo registra en silencio.</td><td><span class="st pend">Pendiente</span></td></tr>
+    <tr><td><b>La persona siempre gana</b></td><td>El operador o el supervisor pueden contradecir o cortar a la base.</td><td><span class="st ok">Por diseño</span></td></tr>
+    <tr><td><b>Modo automático / manual</b></td><td>En manual, la PC solo escucha y registra.</td><td><span class="st pend">Pendiente</span></td></tr>
+    <tr><td><b>Falla segura</b></td><td>Si la PC se apaga, el PTT queda suelto y la radio sigue normal.</td><td><span class="st ok">Por diseño</span></td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- 06 -->
+<section id="cp6" class="dsec">
+  <div class="num">06</div>
+  <h2>Cómo transmite la base</h2>
+  <p>La IA no "toma" el canal. La PC usa la radio como una persona sentada en la base: escucha, espera su turno, aprieta el botón, habla y suelta. El botón lo aprieta un pulso eléctrico.</p>
+
+  <div class="tline">
+    <div class="trow"><span class="lb">Martín (handy)</span><div class="tbar"><i class="g" style="left:0;width:46%">"Base, habla Martín, ¿puedo despresurizar la línea 3? Cambio."</i></div></div>
+    <div class="trow"><span class="lb">COS · canal ocupado</span><div class="tbar"><i class="a" style="left:0;width:46%"></i></div></div>
+    <div class="trow"><span class="lb">PC · procesa</span><div class="tbar"><i class="c" style="left:47%;width:10%">0,5–3 s</i></div></div>
+    <div class="trow"><span class="lb">PTT de la base</span><div class="tbar"><i class="r" style="left:58%;width:42%">"Martín, frená. Tu permiso no cubre apertura de línea…"</i></div></div>
+  </div>
+
+  <ol class="steps">
+    <li><b>Escucha.</b> Cuando alguien transmite, el COS se activa y la PC graba.</li>
+    <li><b>Identifica.</b> Por el ID del handy o el nombre dicho, y la asignación del turno.</li>
+    <li><b>Pasa la voz a texto</b> en la PC, con vocabulario petrolero. Medido: 0,4 a 0,6 s.</li>
+    <li><b>Entiende qué es:</b> consulta, observación, cambio en la tarea, incidente o respuesta a un repaso.</li>
+    <li><b>Decide con reglas fijas:</b> permiso, habilitación, diagrama. Autorizar, frenar o repetir. Ante la duda, nunca autoriza.</li>
+    <li><b>Espera el canal libre.</b></li>
+    <li><b>Transmite</b> la frase fija de la regla y suelta el PTT.</li>
+    <li><b>Avisa y registra:</b> WhatsApp al supervisor (en cola si no hay señal) y registro del turno.</li>
+  </ol>
+  <div class="call amb"><b>Por qué la frase es fija</b>En las pruebas, un modelo de lenguaje contradijo la regla: "frená y abrí la válvula". Por eso al aire sale siempre la frase de la regla. La IA local solo redacta el resumen para el supervisor.</div>
+</section>
+
+<!-- 07 -->
+<section id="cp7" class="dsec">
+  <div class="num">07</div>
+  <h2>El producto: base, canales, handys y turno</h2>
+  <p>Centinela se organiza en cuatro niveles. Cada uno lo configura quien ya tiene esa responsabilidad en la empresa.</p>
+  <div class="tree">
+    <div class="lv l1"><b>Base</b><span>una PC por locación</span><em>Locación 3</em></div>
+    <div class="lv l2"><b>Canal</b><span>una radio + una interfaz por canal</span><em>CH 3 · Cuadrilla A</em></div>
+    <div class="lv l3"><b>Handy</b><span>el ID que ya trae cada radio</span><em>1042 · 1017</em></div>
+    <div class="lv l4"><b>Persona del turno</b><span>quién lleva cada handy hoy</span><em>1042 = Martín → PT-2291 · día 13 · solo</em></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Nivel</th><th>Qué se define</th><th>Quién</th><th>Cuándo</th></tr></thead>
+    <tbody>
+    <tr><td><b>Base</b></td><td>La PC, su nombre y el WhatsApp del supervisor.</td><td>Proveedor e IT</td><td>Una vez</td></tr>
+    <tr><td><b>Canales</b></td><td>Qué canales atiende y cuáles nunca (emergencias).</td><td>Técnico de radio</td><td>Una vez</td></tr>
+    <tr><td><b>Handys</b></td><td>Los IDs de los equipos de la cuadrilla.</td><td>Técnico o pañol</td><td>Al dar de alta</td></tr>
+    <tr><td><b>Persona del turno</b></td><td>Quién lleva cada handy. Desde la consola o por radio: "Base, Martín con el 1042".</td><td>Supervisor</td><td>Cada turno</td></tr>
+    <tr><td><b>Permisos y habilitaciones</b></td><td>Qué cubre cada permiso, hasta cuándo, y qué tiene habilitado cada persona.</td><td>Sistemas de la operadora</td><td>Automático (piloto)</td></tr>
+    <tr><td><b>Diagrama</b></td><td>Qué día del diagrama es para cada persona.</td><td>Planificación</td><td>Automático (piloto)</td></tr>
+    </tbody></table></div>
+
+  <h3>Cómo sabe quién habla</h3>
+  <div class="grid3">
+    <div class="card"><h4>Radio digital</h4><p>El ID llega con cada transmisión. Con el turno, "1042" es "Martín, permiso PT-2291".</p></div>
+    <div class="card"><h4>Radio analógica</h4><p>Por el nombre dicho al empezar, que ya es la costumbre en radio.</p></div>
+    <div class="card warn"><h4>Si no coinciden</h4><p>El ID dice Juan y la voz dice Martín: no autoriza y pide repetir.</p></div>
+  </div>
+
+  <h3>Qué ve cada persona</h3>
+  <div class="tbl"><table><tbody>
+    <tr><td><b>Operario</b></td><td>Su handy de siempre. No instala ni aprende nada nuevo.</td></tr>
+    <tr><td><b>Operador de la base</b></td><td>La consola: estado del canal, equipos, registro, avisos generales y repasos.</td></tr>
+    <tr><td><b>Supervisor</b></td><td>WhatsApp con frenadas, cambios e incidentes, y el registro del turno.</td></tr>
+    <tr><td><b>HSE</b></td><td>El registro completo, para orientar capacitación y revisar reglas.</td></tr>
+  </tbody></table></div>
+  <div class="call"><b>Escala y precio</b>Se dimensiona por canal: una radio y una interfaz por canal atendido, y una PC por base. El piloto arranca con un canal.</div>
+</section>
+
+<!-- 08 -->
+<section id="cp8" class="dsec">
+  <div class="num">08</div>
+  <h2>Qué hace con cada mensaje</h2>
+  <div class="msgs">
+    <div class="m"><div class="q">"Base, habla Martín. ¿Puedo despresurizar la línea 3?"</div><div class="a">Chequea permiso, habilitación y diagrama. Autoriza, frena o pide repetir; si frena, avisa al supervisor.</div><div class="h">H07 · H05 · H09 · H10</div></div>
+    <div class="m"><div class="q">"Base, registro: pérdida en la brida del pozo 12."</div><div class="a">Crea la observación con quién, dónde y a qué hora, para el turno siguiente.</div><div class="h">H02</div></div>
+    <div class="m"><div class="q">"Base, cambió la presión en la línea 3, sube rápido."</div><div class="a">Indica detener la tarea y pide al supervisor que la reevalúe.</div><div class="h">H26</div></div>
+    <div class="m"><div class="q">"Base, derrame en la pileta 2."</div><div class="a">Indica alejarse y aislar; arma el borrador del primer parte y marca lo que falta confirmar.</div><div class="h">H27</div></div>
+    <div class="m"><div class="q">Aviso escrito en la consola</div><div class="a">Lo transmite por radio a todas las cuadrillas.</div><div class="h">H14</div></div>
+    <div class="m"><div class="q">Repaso antes de la tarea</div><div class="a">La base pregunta, escucha la respuesta y marca qué reforzar.</div><div class="h">H04 · H12</div></div>
+  </div>
+  <h3>Decisiones posibles ante una consulta</h3>
+  <div class="grid3">
+    <div class="dec g"><b>Autorizar</b><span>Permiso vigente que cubre la maniobra, persona habilitada, diagrama aceptable.</span></div>
+    <div class="dec a"><b>Repetir</b><span>No entendió la maniobra o la persona. Ante la duda, nunca autoriza.</span></div>
+    <div class="dec r"><b>Frenar</b><span>Falta una condición. Dice el motivo y avisa al supervisor.</span></div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section id="cp9" class="dsec">
+  <div class="num">09</div>
+  <h2>La demo: qué es real y qué está simulado</h2>
+  <p>En el escenario no hay locación ni frecuencia licenciada. Por eso <b>el celular hace de handy y el wifi hace de radio</b>. Todo lo demás es el producto real.</p>
+  <div class="cmp">
+    <div><small>En la demo</small>
+      <div class="dia sm"><div class="node"><b>Celular</b><span>hace de handy</span></div><div class="arr"><span>wifi</span></div><div class="node hi"><b>Laptop</b><span>la base</span></div><div class="arr"><span>internet</span></div><div class="node"><b>WhatsApp</b><span>supervisor</span></div></div></div>
+    <div><small>En campo</small>
+      <div class="dia sm"><div class="node"><b>Handy</b><span>el de siempre</span></div><div class="arr"><span>radio</span></div><div class="node"><b>Radio de base</b><span>+ interfaz</span></div><div class="arr"><span>USB</span></div><div class="node hi"><b>PC</b><span>la base</span></div></div></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Pieza</th><th>Demo</th><th>Detalle</th></tr></thead>
+    <tbody>
+    <tr><td>Voz a texto, reglas, respuesta por voz</td><td><span class="st ok">Real</span></td><td>Corre en la laptop, en Rust, con whisper local.</td></tr>
+    <tr><td>Consola de la base</td><td><span class="st ok">Real</span></td><td>Se actualiza en vivo con cada llamada.</td></tr>
+    <tr><td>Aviso al supervisor</td><td><span class="st ok">Real</span></td><td>WhatsApp a un teléfono del equipo. Único uso de internet.</td></tr>
+    <tr><td>Handy</td><td><span class="st sim">Simulado</span></td><td>Celular con botón de hablar, conectado por wifi.</td></tr>
+    <tr><td>Radio y antena</td><td><span class="st sim">Simulado</span></td><td>El wifi reemplaza el tramo de radio.</td></tr>
+    <tr><td>Permisos, habilitaciones, diagrama</td><td><span class="st pil">Ejemplo</span></td><td>Con el formato que pediríamos a una operadora.</td></tr>
+    </tbody></table></div>
+  <div class="grid2">
+    <div class="card"><h4>Sobre internet</h4><p>En el evento hay internet y no hace falta cortarlo: la voz, las reglas y la respuesta corren en la laptop. Internet solo saca el WhatsApp; sin señal, queda en cola.</p></div>
+    <div class="card"><h4>Aviso de certificado</h4><p>El celular solo usa el micrófono con https. La laptop genera su propio certificado y el celular dice "la conexión no es privada": se acepta una vez. La conexión va cifrada y no sale de la red local.</p></div>
+  </div>
+  <blockquote class="quote"><span>Cómo decirlo</span>"El celular hace de handy y el wifi hace de radio. La voz llega a esta laptop, que es la base: ahí corren la IA de voz y las reglas, sin ninguna nube. Internet se usa solo para el WhatsApp. En campo cambia solo el cable."</blockquote>
+</section>
+
+<!-- 10 -->
+<section id="cp10" class="dsec">
+  <div class="num">10</div>
+  <h2>Instalación y piloto</h2>
+  <div class="grid2">
+    <div class="card"><h4>Pedimos a la operadora</h4><ul><li>Un canal de una cuadrilla y acceso a su radio de base (o permiso para sumar una radio propia).</li><li>Los IDs de los handys de la cuadrilla.</li><li>Lectura del sistema de permisos y del legajo de habilitaciones.</li><li>El diagrama de trabajo.</li><li>Un supervisor y un referente HSE que validen las reglas.</li></ul></div>
+    <div class="card"><h4>No se toca</h4><ul><li>Handys</li><li>Frecuencias</li><li>Antenas y repetidora</li><li>Canal de emergencias</li></ul>
+      <h4 style="margin-top:14px">Hardware por base</h4><ul><li>PC: por ejemplo Mac mini M4 16 GB, US$ 799 (precio publicado 2026).</li><li>Interfaz USB y cable: una por canal.</li><li>Radio propia con antena (opción A).</li><li>UPS recomendada.</li></ul></div>
+  </div>
+  <h3>Plan de 90 días <span class="tagp">propuesta</span></h3>
+  <div class="phases">
+    <div><i>Días 1–15</i><b>Instalación</b><span>Un canal, ajuste de audio, 2 handys reales.</span><em>Valida: ruido real, alcance, tiempos.</em></div>
+    <div><i>Días 16–45</i><b>Modo manual</b><span>La base escucha y registra, no transmite. HSE revisa cada decisión.</span><em>Valida: aciertos de las reglas, sin riesgo.</em></div>
+    <div><i>Días 46–90</i><b>Modo automático</b><span>En el canal piloto, con revisión semanal de frenadas.</span><em>Valida: falsas alarmas, adopción.</em></div>
+  </div>
+  <h3>Riesgos</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Riesgo</th><th>Cómo se maneja</th></tr></thead>
+    <tbody>
+    <tr><td>Ruido de locación</td><td>Vocabulario petrolero, pedir repetir ante la duda, validación en días 1–15.</td></tr>
+    <tr><td>Falsas alarmas</td><td>Etapa en modo manual y revisión semanal de reglas con HSE.</td></tr>
+    <tr><td>Que se vea como control</td><td>Responde a quien pregunta, no sigue a nadie. El registro lo ve HSE, no se usa para sanciones. Se presenta con el gremio.</td></tr>
+    <tr><td>Falla de la PC</td><td>Falla segura: la radio sigue igual. UPS.</td></tr>
+    <tr><td>Interferencias</td><td>Aislación de audio, ferritas, antenas separadas.</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- 11 -->
+<section id="cp11" class="dsec">
+  <div class="num">11</div>
+  <h2>Preguntas del jurado</h2>
+  <p class="muted">Formato de la guía oficial: 30 segundos, una frase, un dato y volver a la idea central.</p>
+  <div class="faq">
+    <details><summary>¿Probaron con una radio real?</summary><p>Todavía no. Probamos el control de la radio simulado por puerto serie: detecta el canal ocupado, espera, activa el PTT y responde en 3 a 5 s. Probar con 2 handys y el ruido real es el primer paso del piloto.</p></details>
+    <details><summary>¿Hace falta una radio especial?</summary><p>No. Cualquier radio de base profesional trae un conector de accesorios; una interfaz USB conecta el audio y el botón de hablar. Es lo mismo que usan las repetidoras hace años.</p></details>
+    <details><summary>¿Cómo toma el control del canal?</summary><p>No lo toma: aprieta el botón de hablar como una persona, solo con el canal libre y con frases de pocos segundos. Si se apaga, la radio sigue igual.</p></details>
+    <details><summary>¿Quién asigna los canales?</summary><p>La empresa, como hoy. Centinela se suma al canal de la cuadrilla y no toca frecuencias.</p></details>
+    <details><summary>¿Cómo sabe quién habla?</summary><p>Por el ID del handy y la asignación del turno, o por el nombre dicho. Si no coinciden, no autoriza.</p></details>
+    <details><summary>¿Y si la IA se equivoca?</summary><p>La IA no decide. En una prueba dijo "frená y abrí la válvula": por eso al aire sale la frase de la regla. Si no entiende, pide repetir. El supervisor revisa cada frenada.</p></details>
+    <details><summary>¿Y si no hay internet?</summary><p>La respuesta por radio sale igual. Solo el WhatsApp queda en cola.</p></details>
+    <details><summary>¿Cuántos canales atiende?</summary><p>Uno por radio. Una PC puede atender varios, con una radio y una interfaz por canal.</p></details>
+    <details><summary>¿Ya existe algo así?</summary><p>Hoy se hace por radio con un supervisor que muchas veces no está. Lo nuevo es que la base contesta siempre, con el permiso y la habilitación a mano, sin señal.</p></details>
+  </div>
+</section>
+
+<!-- 12 -->
+<section id="cp12" class="dsec">
+  <div class="num">12</div>
+  <h2>Estado del proyecto</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Componente</th><th>Estado</th><th>Detalle</th></tr></thead>
+    <tbody>
+    <tr><td>Voz a texto local</td><td><span class="st ok">Medido</span></td><td>0,4–0,6 s, Mac M2 8 GB, sin internet (8/12/2026).</td></tr>
+    <tr><td>Respuesta lista desde que llega el audio</td><td><span class="st ok">Medido</span></td><td>1,3–3,1 s en el servidor de la base (Rust).</td></tr>
+    <tr><td>Control de radio (PTT y COS)</td><td><span class="st sim">Simulado</span></td><td>Puerto serie; 3–5 s de punta a punta.</td></tr>
+    <tr><td>Reglas: permiso, habilitación, diagrama</td><td><span class="st ok">Hecho</span></td><td>Con datos de ejemplo.</td></tr>
+    <tr><td>Observaciones, cambios, primer parte, avisos, repaso</td><td><span class="st ok">Hecho</span></td><td>Probados con audio.</td></tr>
+    <tr><td>Consola de la base</td><td><span class="st ok">Hecho</span></td><td>Canal, equipos, registro, decisiones.</td></tr>
+    <tr><td>WhatsApp al supervisor</td><td><span class="st ok">Hecho</span></td><td>Falta el número del equipo para la demo.</td></tr>
+    <tr><td>Responder solo cuando la llaman "Base"</td><td><span class="st pend">Pendiente</span></td><td>Necesario con radio real.</td></tr>
+    <tr><td>Interruptor automático / manual</td><td><span class="st pend">Pendiente</span></td><td>Para la etapa manual del piloto.</td></tr>
+    <tr><td>Asignación del turno en la consola</td><td><span class="st pend">Pendiente</span></td><td>Hoy fijo en los datos de ejemplo.</td></tr>
+    <tr><td>Radio real con handys</td><td><span class="st pil">Piloto</span></td><td>Días 1–15.</td></tr>
+    <tr><td>Conexión a permisos y legajo</td><td><span class="st pil">Piloto</span></td><td>Depende de la operadora.</td></tr>
+    </tbody></table></div>
+  <h3>Fuentes</h3>
+  <ul class="src">
+    <li>Accidentes en petróleo y minería, Neuquén 2021–2025: SRT, boletines estadísticos por jurisdicción.</li>
+    <li>Tiempos: pruebas propias del 8/12/2026, Mac M2 8 GB, sin internet.</li>
+    <li>PC de referencia: Mac mini M4 16 GB, US$ 799 (MacRumors, 5/2026).</li>
+    <li>Formato del pitch: guía oficial de Vaca Muerta Build.</li>
+  </ul>
+</section>
+
+</main>
+</div>
+<script>
+(()=>{const links=[...document.querySelectorAll('.doc-nav nav a')];const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('on'));map.get(e.target.id)?.classList.add('on')}}),{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('.dsec').forEach(s=>io.observe(s))})();
+</script>
+<!-- CENTINELA:FIN -->
+</body>
+</html>

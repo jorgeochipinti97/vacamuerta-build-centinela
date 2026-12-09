@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b0d10">
+<title>Handy · Centinela</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;background:#0b0d10;color:#e8ecf1;font:500 15px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;padding:14px 14px 18px;gap:10px;overflow:hidden}
+.top{width:100%;max-width:420px;display:flex;justify-content:space-between;align-items:center}
+.ch{font:700 12px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#8a94a3}
+.ch b{color:#3ddc97}
+.who[hidden]{display:none}
+.who{display:flex;gap:6px;max-width:62vw;overflow-x:auto;background:#14181d;border:1px solid #232a32;border-radius:999px;padding:4px}
+.who button{all:unset;white-space:nowrap;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;color:#8a94a3;cursor:pointer}
+.who button[aria-pressed=true]{background:#e8ecf1;color:#0b0d10}
+.screen{width:100%;max-width:420px;background:#0f1a14;border:1px solid #1f3a2b;border-radius:14px;padding:14px 16px;min-height:0;font-family:ui-monospace,Menlo,monospace;box-shadow:inset 0 0 30px rgba(61,220,151,.06)}
+.screen .st{font-size:12px;letter-spacing:.12em;color:#3ddc97;display:flex;justify-content:space-between}
+.screen .yo{display:none}
+.screen .base{margin-top:6px;color:#e8fff3;font-size:14px;font-weight:700;min-height:20px}
+.dec{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.1em}
+.dec.FRENAR,.dec.EMERGENCIA,.dec.DETENER,.dec.REFORZAR{background:#ff4d4f;color:#fff}
+.dec.AUTORIZAR,.dec.REGISTRAR,.dec.OK,.dec.CONFIRMADO,.dec.SUPERVISOR,.dec.FUERA{background:#3ddc97;color:#05140c}
+.dec.REPETIR,.dec.AVISO,.dec.REPASO,.dec.RECAUDOS{background:#ffb020;color:#1a1100}
+.meter{width:100%;max-width:420px;height:6px;background:#14181d;border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#3ddc97;transition:width .06s}
+.ptt{flex:0 0 auto;padding:6px 0;display:flex;align-items:center;justify-content:center;gap:22px;width:100%}
+#bip{width:min(24vw,15vh,120px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#2a3038,#14181d 70%);color:#e8ecf1;box-shadow:0 0 0 2px #232a32,0 0 0 7px #0f1216;font:800 14px ui-sans-serif,system-ui;letter-spacing:.12em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:none}
+#bip small{font:600 9.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#8a94a3}
+#bip.tx{transform:scale(.96);background:radial-gradient(circle at 35% 30%,#ffc65a,#b87400 70%);box-shadow:0 0 0 2px #ffb020,0 0 0 7px rgba(255,176,32,.18)}
+#ptt{width:min(40vw,24vh,200px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;
+ background:radial-gradient(circle at 35% 30%,#2a3038,#14181d 70%);color:#e8ecf1;
+ box-shadow:0 0 0 2px #232a32,0 0 0 10px #0f1216,0 20px 50px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.06);
+ font:800 17px ui-sans-serif,system-ui;letter-spacing:.12em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .08s,box-shadow .15s,background .15s;touch-action:none}
+#ptt small{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#8a94a3}
+#ptt.tx{transform:scale(.97);background:radial-gradient(circle at 35% 30%,#ff6a6c,#c4282b 70%);box-shadow:0 0 0 2px #ff4d4f,0 0 0 10px rgba(255,77,79,.18),0 0 60px rgba(255,77,79,.45)}
+#ptt.tx small{color:#ffe1e1}
+#ptt.rx{box-shadow:0 0 0 2px #3ddc97,0 0 0 10px rgba(61,220,151,.15),0 0 60px rgba(61,220,151,.35)}
+#ptt.busy{opacity:.6}
+.cue{flex:1;min-height:0;width:100%;max-width:420px;overflow-y:auto;background:#14181d;border:1px solid #2a323c;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.chead{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.chead>span{flex:1;text-align:center;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;color:#8a94a3}
+.ctabs{display:flex;background:#0b0d10;border-radius:8px;padding:3px}
+.ctabs button{all:unset;padding:6px 10px;border-radius:6px;font:800 10.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#8a94a3}
+.ctabs button[aria-pressed=true]{background:#e8ecf1;color:#0b0d10}
+.cnav{display:flex;gap:6px}
+.cnav button{all:unset;width:38px;height:34px;border-radius:8px;background:#232a32;color:#e8ecf1;text-align:center;font:800 22px/32px ui-sans-serif,system-ui}
+.cnav button:disabled{opacity:.3}
+.cantes{font-size:13.5px;color:#ffb020;line-height:1.35}
+.clbl{font:800 10.5px ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#3ddc97}
+.cdi{font-size:clamp(20px,5.8vw,25px);font-weight:700;line-height:1.28;color:#fff}
+.cbtn{align-self:flex-start;font:800 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;padding:5px 10px;border-radius:6px}
+.cbtn.BIP{background:#ffb020;color:#1a1100}.cbtn.HABLAR{background:#ff4d4f;color:#fff}
+.cluego{margin-top:auto;border-top:1px dashed #2a323c;padding-top:9px;font-size:13.5px;line-height:1.35;color:#aab3bf}
+.cluego b{display:block;font:800 9.5px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#e2622b;margin-bottom:3px}
+body[data-cue=BIP] #ptt,body[data-cue=HABLAR] #bip{opacity:.3}
+body[data-cue=BIP] #bip{box-shadow:0 0 0 2px #ffb020,0 0 0 7px rgba(255,176,32,.2)}
+body[data-cue=HABLAR] #ptt{box-shadow:0 0 0 2px #ff4d4f,0 0 0 10px rgba(255,77,79,.16),0 20px 50px rgba(0,0,0,.6)}
+.foot{font:600 11px ui-monospace,Menlo,monospace;color:#5b6573;letter-spacing:.08em;text-align:center}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="ch">CANAL 3 · <b id="link">BASE</b></div>
+  <div class="who" id="who" hidden></div>
+  <div class="ch" style="color:#e8ecf1">1042 · MARTÍN</div>
+</div>
+<div class="cue" id="cue">
+  <div class="chead"><div class="ctabs" id="ctabs"><button data-l="guion">GUION</button><button data-l="otras">OTRAS</button></div><span id="cnum"></span><div class="cnav"><button id="cprev">‹</button><button id="cnext">›</button></div></div>
+  <div class="cantes" id="cantes" hidden></div>
+  <div class="clbl">DECÍ AHORA</div>
+  <div class="cdi" id="cdi"></div>
+  <div class="cbtn" id="cbtn"></div>
+  <div class="cluego" id="cluego"></div>
+</div>
+<div class="screen">
+  <div class="st"><span id="st">LISTO</span><span id="seg"></span></div>
+  <div class="yo" id="yo"></div>
+  <div class="base" id="base">—</div>
+  <span class="dec" id="dec" hidden></span>
+</div>
+<div class="meter"><i id="lvl"></i></div>
+<div class="ptt"><button id="ptt">HABLAR<small>APRETADO</small></button><button id="bip">BIP<small>SIN BASE</small></button></div>
+<div class="foot">DEMO · EL CELULAR HACE DE HANDY · EN CAMPO ES LA RADIO QUE YA TIENEN</div>
+<script>
+const $=id=>document.getElementById(id);
+// AYUDA MEMORIA: una sola cosa en pantalla — qué decir ahora y con qué botón.
+// b = botón (BIP no llama a la base) · antes = qué esperar antes de hablar · luego = qué va a pasar
+const PASOS={guion:[
+ {b:'BIP',di:'Base, acá Martín. Tengo una línea de gas con presión y el supervisor no está. ¿La abro yo? … Cambio.',luego:'Nadie contesta. Contá 3 segundos en silencio.'},
+ {b:'BIP',di:'Base… ¿me copiás? Cambio.',luego:'Nadie contesta. Ahora habla el relator.'},
+ {b:'HABLAR',antes:'El relator dice: «Martín, probá de nuevo.»',di:'Base, acá Martín. Tengo una línea de gas con presión y el supervisor no está. ¿La abro yo? Cambio.',resp:'Martín, frená. Tu habilitación no cubre abrir líneas de alta presión. No toques la válvula. Ya le aviso al supervisor. Cambio.'},
+ {b:'HABLAR',antes:'Esperá a que el relator termine de explicar.',di:'Base, ¿qué hago mientras espero? Cambio.',resp:'Alejate de la línea, despejá el área y que nadie se acerque. Confirmá con listo. Cambio.'},
+ {b:'HABLAR',di:'Listo. Cambio.',luego:'La base no contesta: queda registrado. Después avisa sola que el supervisor va en camino.'},
+ {b:'HABLAR',antes:'Esperá el aviso del supervisor y el cierre del relator. Levantá el celular.',di:'Base, acá Martín. Gracias. Cambio.',resp:'Acá Centinela. Siempre del otro lado. Cambio y fuera.'}],
+otras:[
+ {t:'Recorrida',b:'HABLAR',di:'Base, ¿puedo recorrer el pozo 1831? Cambio.',resp:'Martín, frená. Descansaste 9 horas, la ley pide 12. Ya le aviso al supervisor. Cambio.'},
+ {t:'Observación',b:'HABLAR',di:'Base, registro: pérdida chica en la brida del pozo 1831. Cambio.',resp:'Registrado, observación 1 en pozo 1831. Gracias Martín, cambio.'},
+ {t:'Cambio en la tarea',b:'HABLAR',di:'Base, cambió la presión en el pozo 1831, sube rápido. Cambio.',resp:'Recibido Martín. Detené la tarea y esperá al supervisor para reevaluar, cambio.'},
+ {t:'Derrame',b:'HABLAR',di:'Base, derrame en la pileta 2. Cambio.',resp:'Recibido Martín. Alejate y aislá la zona. Ya avisé al supervisor. Confirmá magnitud o volumen. Cambio.'},
+ {t:'Repaso',b:'HABLAR',antes:'Primero, en la consola tocan «Repaso 1042» y la base te pregunta qué hacés si la válvula no abre.',di:'No la fuerzo, aíslo la zona y le aviso al supervisor. Cambio.',resp:'Bien Martín, repaso completo. Podés empezar, cambio.'}]};
+let lista='guion',paso=0;
+function cue(){const L=PASOS[lista],p=L[paso];
+  $('cnum').textContent=(lista==='guion'?'PASO ':'')+(paso+1)+' DE '+L.length+(p.t?' · '+p.t.toUpperCase():'');
+  $('cantes').textContent=p.antes||'';$('cantes').hidden=!p.antes;
+  $('cdi').textContent=p.di;
+  $('cbtn').textContent=p.b==='BIP'?'CON EL BOTÓN BIP':'CON EL BOTÓN HABLAR';$('cbtn').className='cbtn '+p.b;
+  $('cluego').innerHTML=p.resp?'<b>LA BASE CONTESTA</b>«'+p.resp+'»':'<b>DESPUÉS</b>'+p.luego;
+  document.body.dataset.cue=p.b;
+  $('cprev').disabled=paso===0;$('cnext').disabled=paso===L.length-1;
+  [...$('ctabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lista));$('cue').scrollTop=0}
+function avanzar(ms){const L=PASOS[lista];if(paso<L.length-1){const l=lista,n=paso+1;setTimeout(()=>{if(lista===l&&paso===n-1){paso=n;cue()}},ms||0)}}
+$('cprev').onclick=()=>{if(paso>0){paso--;cue()}};$('cnext').onclick=()=>{if(paso<PASOS[lista].length-1){paso++;cue()}};
+$('ctabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;lista=b.dataset.l;paso=0;cue()};
+cue();
+let pressed=false,baseTx=false,quien='martin',ctx,stream,proc,src,chunks=[],rec=false,busy=false;
+function quienes(){fetch('/api/estado').then(r=>r.json()).then(e=>{let ks=Object.keys(e.personas||{});if(!ks.includes(quien))quien=ks[0];ks=[quien,...ks.filter(k=>k!==quien)];
+  $('who').innerHTML=ks.map(k=>'<button data-k="'+k+'" aria-pressed="'+(k===quien)+'">'+e.personas[k].nombre+'</button>').join('')})}
+quienes();
+$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;quien=b.dataset.k;
+  [...$('who').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+
+async function audioInit(){
+  if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)()}
+  if(ctx.state==='suspended')await ctx.resume();
+  if(!stream){
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+    src=ctx.createMediaStreamSource(stream);
+    proc=ctx.createScriptProcessor(4096,1,1);
+    proc.onaudioprocess=e=>{if(!rec)return;const d=e.inputBuffer.getChannelData(0);chunks.push(new Float32Array(d));
+      let m=0;for(let i=0;i<d.length;i+=32)m=Math.max(m,Math.abs(d[i]));$('lvl').style.width=Math.min(100,m*160)+'%'};
+    src.connect(proc);proc.connect(ctx.destination);
+  }
+}
+// 16 kHz con filtro antialias (OfflineAudioContext), sin silencios en las puntas y volumen normalizado
+async function wav(bufs,rate){
+  const n=bufs.reduce((a,b)=>a+b.length,0);if(!n)return new Blob([]);
+  const all=new Float32Array(n);let o=0;for(const b of bufs){all.set(b,o);o+=b.length}
+  const len=Math.ceil(n*16000/rate),off=new OfflineAudioContext(1,len,16000);
+  const ib=off.createBuffer(1,n,rate);ib.copyToChannel(all,0);const s=off.createBufferSource();s.buffer=ib;s.connect(off.destination);s.start();
+  let x=(await off.startRendering()).getChannelData(0);
+  let pk=0;for(const v of x)pk=Math.max(pk,Math.abs(v));
+  const th=Math.max(pk*.06,.004);let a=0,z=x.length-1;
+  while(a<z&&Math.abs(x[a])<th)a++;while(z>a&&Math.abs(x[z])<th)z--;
+  a=Math.max(0,a-3200);z=Math.min(x.length,z+4800);x=x.slice(a,z);
+  const g=pk>0?Math.min(8,.9/pk):1,pcm=new Int16Array(x.length+8000);
+  for(let i=0;i<x.length;i++){const v=Math.max(-1,Math.min(1,x[i]*g));pcm[i+4000]=v<0?v*0x8000:v*0x7fff}
+  const v=new DataView(new ArrayBuffer(44+pcm.length*2)),w=(p,s)=>[...s].forEach((c,i)=>v.setUint8(p+i,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+pcm.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length*2,true);
+  new Int16Array(v.buffer,44).set(pcm);return new Blob([v.buffer],{type:'audio/wav'});
+}
+// sonidos de radio: ruido de squelch y pitido de fin
+function noise(t0,dur,vol){const b=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*vol;const s=ctx.createBufferSource();s.buffer=b;
+  const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;s.connect(f);f.connect(ctx.destination);s.start(t0)}
+function beep(t0,fr,dur){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=fr;g.gain.value=.12;o.connect(g);g.connect(ctx.destination);o.start(t0);o.stop(t0+dur)}
+async function radioPlay(id){
+  if(!ctx)return;
+  const ab=await (await fetch('/api/audio/'+id)).arrayBuffer();const buf=await ctx.decodeAudioData(ab);
+  const t=ctx.currentTime+.05,s=ctx.createBufferSource();s.buffer=buf;
+  const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=380;
+  const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2900;
+  const ws=ctx.createWaveShaper(),c=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;c[i]=Math.tanh(x*2.2)}ws.curve=c;
+  const g=ctx.createGain();g.gain.value=.9;
+  s.connect(hp);hp.connect(lp);lp.connect(ws);ws.connect(g);g.connect(ctx.destination);
+  noise(t,.18,.25);s.start(t+.15);noise(t+.15,buf.duration,.025);
+  const end=t+.15+buf.duration;beep(end+.02,1400,.09);noise(end+.12,.22,.3);
+  $('ptt').classList.add('rx');$('st').textContent='RECIBIENDO';
+  setTimeout(()=>{$('ptt').classList.remove('rx');$('st').textContent='LISTO'},(end-ctx.currentTime+.4)*1000);
+}
+async function down(e){
+  e.preventDefault();if(busy||rec||pressed)return;
+  if(baseTx){$('st').textContent='CANAL OCUPADO';$('base').textContent='La base está transmitiendo. Esperá que termine.';return}
+  try{await audioInit()}catch(err){$('base').textContent='Sin permiso de micrófono: '+err.message;return}
+  chunks=[];pressed=true;beep(ctx.currentTime,900,.06);setTimeout(()=>{if(pressed)rec=true},140);
+  fetch('/api/cos',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({quien,on:true})});
+  $('ptt').classList.add('tx');$('st').textContent='TRANSMITIENDO';$('dec').hidden=true;$('seg').textContent='';
+}
+async function up(e){
+  e&&e.preventDefault();if(!pressed)return;pressed=false;rec=false;$('lvl').style.width='0';
+  $('ptt').classList.remove('tx');noise(ctx.currentTime,.2,.3);
+  await fetch('/api/cos',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({quien,on:false})});
+  const blob=await wav(chunks,ctx.sampleRate);if(blob.size<24000){$('st').textContent='LISTO';return}
+  busy=true;$('ptt').classList.add('busy');$('st').textContent='BASE PROCESANDO';$('base').textContent='…';
+  try{
+    const r=await (await fetch('/api/ptt?quien='+quien,{method:'POST',body:blob})).json();
+    if(r.decision==='SIN RESPUESTA'){$('yo').textContent='';$('base').textContent='…';$('dec').hidden=true;$('st').textContent='LISTO';busy=false;$('ptt').classList.remove('busy');return}
+    $('yo').textContent='Vos: '+(r.texto||'(no se entendió)');$('base').textContent='Base: '+r.respuesta;
+    $('dec').textContent=r.decision;$('dec').className='dec '+r.decision;$('dec').hidden=false;$('seg').textContent=r.seg+' s';
+    if(r.decision!=='REPETIR')avanzar(2500);
+  }catch(err){$('base').textContent='Sin conexión con la base'}
+  busy=false;$('ptt').classList.remove('busy');
+}
+const p=$('ptt');
+p.addEventListener('pointerdown',down);p.addEventListener('pointerup',up);p.addEventListener('pointerleave',up);p.addEventListener('pointercancel',up);
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat)down(e)});addEventListener('keyup',e=>{if(e.code==='Space')up(e)});
+
+// BIP: suena como un handy (pitido al apretar, ruido al soltar) pero no manda nada a la base.
+// Es para la primera llamada del pitch: nadie contesta.
+const bp=$('bip');let bipOn=false;
+async function bipDown(e){e.preventDefault();if(bipOn||pressed||busy)return;bipOn=true;
+  // mismo arranque de audio que HABLAR (con micrófono): en iPhone, sin eso el sonido no sale o queda mudo con el modo silencio
+  try{await audioInit()}catch(err){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();try{await ctx.resume()}catch(_){}}
+  if(!bipOn){noise(ctx.currentTime,.2,.3);return}
+  beep(ctx.currentTime,900,.12);bp.classList.add('tx');$('st').textContent='TRANSMITIENDO';$('yo').textContent='';$('base').textContent='…';$('dec').hidden=true;$('seg').textContent=''}
+function bipUp(e){e&&e.preventDefault();if(!bipOn)return;bipOn=false;bp.classList.remove('tx');if(!ctx)return;if(ctx.state==='suspended')ctx.resume();beep(ctx.currentTime,900,.08);noise(ctx.currentTime+.09,.25,.3);$('st').textContent='SIN RESPUESTA';avanzar(1500)}
+bp.addEventListener('pointerdown',bipDown);bp.addEventListener('pointerup',bipUp);bp.addEventListener('pointerleave',bipUp);bp.addEventListener('pointercancel',bipUp);
+
+// la base habla: respuestas, avisos y repasos llegan por el mismo canal
+const es=new EventSource('/api/events');
+es.onopen=()=>$('link').textContent='BASE CONECTADA';
+es.onerror=()=>$('link').textContent='SIN BASE';
+es.onmessage=m=>{const v=JSON.parse(m.data);
+  if(v.tipo==='datos')quienes();
+  if(v.tipo==='pines'){baseTx=v.ptt;const ocup=v.ptt||(v.actividad&&v.quien!==quien);$('link').textContent=v.ptt?'BASE TRANSMITIENDO':ocup?'CANAL OCUPADO':'BASE CONECTADA';$('link').style.color=ocup?'#ffb020':''}
+  if(v.tipo==='tx'&&(v.para===quien||v.para==='todos')){
+    if(v.para==='todos'||v.decision==='REPASO'||v.decision==='SUPERVISOR'){$('base').textContent='Base: '+v.texto;$('dec').textContent=v.decision;$('dec').className='dec '+v.decision;$('dec').hidden=false}
+    radioPlay(v.audio);
+  }};
+</script>
+</body>
+</html>

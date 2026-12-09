@@ -1,0 +1,585 @@
+{
+  "_nota": "Simulación de un turno real. Lugares: pozos reales de LOMA CAMPANA (YPF S.A.), Capítulo IV, Secretaría de Energía. Personas, turno y permisos: de ejemplo, generados el 2026-12-09.",
+  "catalogos": {
+    "capacitaciones": [
+      {
+        "codigo": "INDUCCION",
+        "habilita": [
+          "INSPECCION"
+        ],
+        "nombre": "Inducción en seguridad",
+        "vigencia_meses": 12
+      },
+      {
+        "codigo": "LOTO",
+        "habilita": [
+          "AISLAMIENTO"
+        ],
+        "nombre": "Bloqueo y aislamiento de energías",
+        "vigencia_meses": 12
+      },
+      {
+        "codigo": "CONFINADO",
+        "habilita": [
+          "ESPACIO_CONFINADO"
+        ],
+        "nombre": "Espacios confinados",
+        "vigencia_meses": 12
+      },
+      {
+        "codigo": "ANULACION",
+        "habilita": [
+          "ANULAR_CONTROL"
+        ],
+        "nombre": "Anulación autorizada de controles",
+        "vigencia_meses": 12
+      },
+      {
+        "codigo": "IZAJE",
+        "habilita": [
+          "IZAJE"
+        ],
+        "nombre": "Operador de izaje certificado",
+        "vigencia_meses": 12
+      },
+      {
+        "codigo": "CALIENTE",
+        "habilita": [
+          "TRABAJO_CALIENTE"
+        ],
+        "nombre": "Trabajo en caliente",
+        "vigencia_meses": 12
+      },
+      {
+        "codigo": "ALTURA",
+        "habilita": [
+          "ALTURA"
+        ],
+        "nombre": "Trabajo en altura",
+        "vigencia_meses": 12
+      }
+    ],
+    "lugares": [
+      "pozo 1831",
+      "pozo 1832",
+      "pozo 1833",
+      "pozo 1834",
+      "pozo 1995",
+      "pozo 1996",
+      "bateria 1",
+      "tanque 1",
+      "tanque 2"
+    ],
+    "maniobras": [
+      {
+        "claves": [
+          "abr",
+          "liberar",
+          "despresur",
+          "purg",
+          "valvula",
+          "presion"
+        ],
+        "codigo": "AISLAMIENTO",
+        "critica": true,
+        "frase": "abrir líneas de alta presión",
+        "no_hacer": "No toques la válvula.",
+        "nombre": "apertura de línea",
+        "norma": "Dto. 351/79 art. 109 · Reglas de Oro SRT · IOGP 459",
+        "recaudos": "Alejate de la línea, despejá el área y que nadie se acerque.",
+        "regla_iogp": "Aislamiento de energía",
+        "requiere_permiso": true,
+        "requiere_vigia": false
+      },
+      {
+        "claves": [
+          "tanque",
+          "entrar",
+          "espacio confinado",
+          "pileta"
+        ],
+        "codigo": "ESPACIO_CONFINADO",
+        "critica": true,
+        "frase": "entrar a un espacio confinado",
+        "no_hacer": "No entres.",
+        "nombre": "espacio confinado",
+        "norma": "Res. SRT 953/10 (IRAM 3625) · Ficha SRT petrolera · IOGP 459",
+        "recaudos": "Quedate afuera, despejá el acceso y que nadie entre.",
+        "regla_iogp": "Espacio confinado",
+        "requiere_permiso": true,
+        "requiere_vigia": true
+      },
+      {
+        "claves": [
+          "bypass",
+          "by-pass",
+          "vipas",
+          "puentear",
+          "anular"
+        ],
+        "codigo": "ANULAR_CONTROL",
+        "critica": true,
+        "frase": "anular un control de seguridad",
+        "no_hacer": "No toques el control.",
+        "nombre": "anular un control de seguridad",
+        "norma": "IOGP 459",
+        "recaudos": "Dejá el control como está y que nadie lo toque.",
+        "regla_iogp": "Anulación de controles de seguridad",
+        "requiere_permiso": true,
+        "requiere_vigia": false
+      },
+      {
+        "claves": [
+          "izaje",
+          "izar",
+          "grua",
+          "levantar"
+        ],
+        "codigo": "IZAJE",
+        "critica": true,
+        "frase": "izaje",
+        "no_hacer": "No levantes la carga.",
+        "nombre": "izaje",
+        "norma": "Dto. 351/79 art. 114-123 · Reglas de Oro SRT · IOGP 459",
+        "recaudos": "Dejá la carga apoyada, despejá el área y que nadie pase por debajo.",
+        "regla_iogp": "Izaje mecánico seguro",
+        "requiere_permiso": true,
+        "requiere_vigia": false
+      },
+      {
+        "claves": [
+          "soldar",
+          "soldadura",
+          "amolar",
+          "amoladora",
+          "caliente",
+          "chispa"
+        ],
+        "codigo": "TRABAJO_CALIENTE",
+        "critica": true,
+        "frase": "trabajo en caliente",
+        "no_hacer": "No enciendas el equipo.",
+        "nombre": "trabajo en caliente",
+        "norma": "Dto. 351/79 art. 152 y 169 · IOGP 459",
+        "recaudos": "Dejá el equipo apagado, despejá el área y que nadie se acerque.",
+        "regla_iogp": "Trabajo en caliente",
+        "requiere_permiso": true,
+        "requiere_vigia": true
+      },
+      {
+        "claves": [
+          "altura",
+          "escalera",
+          "andamio",
+          "arnes"
+        ],
+        "codigo": "ALTURA",
+        "critica": true,
+        "frase": "trabajo en altura",
+        "no_hacer": "No subas.",
+        "nombre": "trabajo en altura",
+        "norma": "Res. SRT 61/23 (construcción, de referencia) · IOGP 459",
+        "recaudos": "Quedate abajo, despejá el área y que nadie suba.",
+        "regla_iogp": "Trabajo en altura",
+        "requiere_permiso": true,
+        "requiere_vigia": false
+      },
+      {
+        "claves": [
+          "inspecc",
+          "recorrida",
+          "recorrer",
+          "revisar"
+        ],
+        "codigo": "INSPECCION",
+        "critica": false,
+        "frase": "inspección",
+        "no_hacer": "",
+        "nombre": "inspección",
+        "norma": "",
+        "recaudos": "",
+        "regla_iogp": "",
+        "requiere_permiso": false,
+        "requiere_vigia": false
+      }
+    ],
+    "pozos": [
+      {
+        "alias": "pozo 1831",
+        "area": "LOMA CAMPANA",
+        "extraccion": "Surgencia Natural",
+        "idpozo": "167652",
+        "lat": -38.32112409,
+        "lon": -68.76658118,
+        "operadora": "YPF S.A.",
+        "sigla": "YPF.Nq.LLL-1831(h)",
+        "yacimiento": "LOMA CAMPANA-LLL"
+      },
+      {
+        "alias": "pozo 1832",
+        "area": "LOMA CAMPANA",
+        "extraccion": "Surgencia Natural",
+        "idpozo": "167653",
+        "lat": -38.32112389,
+        "lon": -68.76647815,
+        "operadora": "YPF S.A.",
+        "sigla": "YPF.Nq.LLL-1832(h)",
+        "yacimiento": "LOMA CAMPANA-LLL"
+      },
+      {
+        "alias": "pozo 1833",
+        "area": "LOMA CAMPANA",
+        "extraccion": "Surgencia Natural",
+        "idpozo": "167582",
+        "lat": -38.32112377,
+        "lon": -68.76637523,
+        "operadora": "YPF S.A.",
+        "sigla": "YPF.Nq.LLL-1833(h)",
+        "yacimiento": "LOMA CAMPANA-LLL"
+      },
+      {
+        "alias": "pozo 1834",
+        "area": "LOMA CAMPANA",
+        "extraccion": "Surgencia Natural",
+        "idpozo": "167583",
+        "lat": -38.32112356,
+        "lon": -68.76627174,
+        "operadora": "YPF S.A.",
+        "sigla": "YPF.Nq.LLL-1834(h)",
+        "yacimiento": "LOMA CAMPANA-LLL"
+      },
+      {
+        "alias": "pozo 1995",
+        "area": "LOMA CAMPANA",
+        "extraccion": "Surgencia Natural",
+        "idpozo": "167452",
+        "lat": -38.46559347,
+        "lon": -68.52307305,
+        "operadora": "YPF S.A.",
+        "sigla": "YPF.Nq.LLL-1995(h)",
+        "yacimiento": "LOMA CAMPANA-LLL"
+      },
+      {
+        "alias": "pozo 1996",
+        "area": "LOMA CAMPANA",
+        "extraccion": "Surgencia Natural",
+        "idpozo": "167453",
+        "lat": -38.46559296,
+        "lon": -68.52296982,
+        "operadora": "YPF S.A.",
+        "sigla": "YPF.Nq.LLL-1996(h)",
+        "yacimiento": "LOMA CAMPANA-LLL"
+      }
+    ],
+    "puestos": [
+      "operador",
+      "ayudante",
+      "recorredor",
+      "jefe de equipo",
+      "encargado de turno",
+      "company man",
+      "supervisor de seguridad"
+    ]
+  },
+  "permisos": [
+    {
+      "desde": "2026-12-09T00:04",
+      "ejecutantes": [
+        "martin"
+      ],
+      "emisor": "pablo",
+      "estado": "activo",
+      "hasta": "2026-12-09T12:34",
+      "lugar": "pozo 1831",
+      "maniobras": [
+        "INSPECCION"
+      ],
+      "numero": "PT-3101",
+      "tarea": "Recorrida de boca de pozo y manifold",
+      "tipo": "frío",
+      "vigia": ""
+    },
+    {
+      "desde": "2026-12-09T00:04",
+      "ejecutantes": [
+        "juan"
+      ],
+      "emisor": "pablo",
+      "estado": "activo",
+      "hasta": "2026-12-09T12:34",
+      "lugar": "tanque 1",
+      "maniobras": [
+        "ESPACIO_CONFINADO"
+      ],
+      "numero": "PT-3102",
+      "tarea": "Limpieza interior de tanque",
+      "tipo": "espacio confinado",
+      "vigia": "carlos"
+    },
+    {
+      "desde": "2026-12-09T00:04",
+      "ejecutantes": [
+        "lucia"
+      ],
+      "emisor": "pablo",
+      "estado": "activo",
+      "hasta": "2026-12-09T12:34",
+      "lugar": "pozo 1832",
+      "maniobras": [
+        "AISLAMIENTO"
+      ],
+      "numero": "PT-3103",
+      "tarea": "Despresurizar y cambiar válvula de línea de conducción",
+      "tipo": "rotura de contención",
+      "vigia": ""
+    },
+    {
+      "desde": "2026-12-09T00:04",
+      "ejecutantes": [
+        "diego"
+      ],
+      "emisor": "pablo",
+      "estado": "activo",
+      "hasta": "2026-12-09T12:34",
+      "lugar": "pozo 1833",
+      "maniobras": [
+        "TRABAJO_CALIENTE"
+      ],
+      "numero": "PT-3104",
+      "tarea": "Soldadura en soporte de línea",
+      "tipo": "caliente",
+      "vigia": "ramiro"
+    },
+    {
+      "desde": "2026-12-09T00:04",
+      "ejecutantes": [
+        "ramiro"
+      ],
+      "emisor": "pablo",
+      "estado": "activo",
+      "hasta": "2026-12-09T12:34",
+      "lugar": "pozo 1834",
+      "maniobras": [
+        "AISLAMIENTO"
+      ],
+      "numero": "PT-3105",
+      "tarea": "Purga de línea para mantenimiento de instrumentos",
+      "tipo": "rotura de contención",
+      "vigia": ""
+    }
+  ],
+  "personas": {
+    "carlos": {
+      "apto_medico_vence": "2027-01-18",
+      "capacitaciones": [
+        {
+          "codigo": "INDUCCION",
+          "fecha": "2026-02-12"
+        },
+        {
+          "codigo": "CONFINADO",
+          "fecha": "2026-05-23"
+        }
+      ],
+      "dni": "",
+      "empresa": "Contratista de ejemplo",
+      "id": "1033",
+      "nombre": "Carlos",
+      "puesto": "ayudante"
+    },
+    "diego": {
+      "apto_medico_vence": "2026-12-04",
+      "capacitaciones": [
+        {
+          "codigo": "INDUCCION",
+          "fecha": "2026-08-31"
+        },
+        {
+          "codigo": "CALIENTE",
+          "fecha": "2026-10-10"
+        },
+        {
+          "codigo": "LOTO",
+          "fecha": "2026-10-10"
+        }
+      ],
+      "dni": "",
+      "empresa": "Contratista de ejemplo",
+      "id": "1064",
+      "nombre": "Diego",
+      "puesto": "operador"
+    },
+    "juan": {
+      "apto_medico_vence": "2027-04-28",
+      "capacitaciones": [
+        {
+          "codigo": "INDUCCION",
+          "fecha": "2026-02-12"
+        },
+        {
+          "codigo": "LOTO",
+          "fecha": "2026-04-23"
+        },
+        {
+          "codigo": "CONFINADO",
+          "fecha": "2026-04-23"
+        }
+      ],
+      "dni": "",
+      "empresa": "Contratista de ejemplo",
+      "id": "1017",
+      "nombre": "Juan",
+      "puesto": "operador"
+    },
+    "lucia": {
+      "apto_medico_vence": "2027-06-27",
+      "capacitaciones": [
+        {
+          "codigo": "INDUCCION",
+          "fecha": "2026-08-31"
+        },
+        {
+          "codigo": "LOTO",
+          "fecha": "2025-11-24"
+        }
+      ],
+      "dni": "",
+      "empresa": "Contratista de ejemplo",
+      "id": "1051",
+      "nombre": "Lucía",
+      "puesto": "recorredor"
+    },
+    "martin": {
+      "apto_medico_vence": "2027-02-27",
+      "capacitaciones": [
+        {
+          "codigo": "INDUCCION",
+          "fecha": "2026-02-12"
+        }
+      ],
+      "dni": "",
+      "empresa": "Contratista de ejemplo",
+      "id": "1042",
+      "nombre": "Martín",
+      "puesto": "ayudante"
+    },
+    "pablo": {
+      "apto_medico_vence": "2027-08-16",
+      "capacitaciones": [
+        {
+          "codigo": "INDUCCION",
+          "fecha": "2026-09-10"
+        }
+      ],
+      "dni": "",
+      "empresa": "Operadora de ejemplo",
+      "id": "1001",
+      "nombre": "Pablo",
+      "puesto": "company man"
+    },
+    "ramiro": {
+      "apto_medico_vence": "2027-10-05",
+      "capacitaciones": [
+        {
+          "codigo": "INDUCCION",
+          "fecha": "2026-10-20"
+        },
+        {
+          "codigo": "LOTO",
+          "fecha": "2026-10-20"
+        },
+        {
+          "codigo": "CALIENTE",
+          "fecha": "2026-10-20"
+        }
+      ],
+      "dni": "",
+      "empresa": "Contratista de ejemplo",
+      "id": "1078",
+      "nombre": "Ramiro",
+      "puesto": "operador"
+    }
+  },
+  "repaso": {
+    "pregunta": "Antes de empezar: si la válvula no abre, ¿qué hacés y a quién avisás?",
+    "puntos": [
+      {
+        "claves": [
+          "forz",
+          "fuerz",
+          "no la toco",
+          "no toco",
+          "furz"
+        ],
+        "texto": "no forzar la válvula"
+      },
+      {
+        "claves": [
+          "aisl",
+          "despej",
+          "alej",
+          "zona"
+        ],
+        "texto": "aislar o despejar la zona"
+      },
+      {
+        "claves": [
+          "supervisor",
+          "aviso",
+          "avisar",
+          "aviso a la base",
+          "llamo"
+        ],
+        "texto": "avisar al supervisor antes de seguir"
+      }
+    ]
+  },
+  "supervisor_whatsapp": "",
+  "turno": {
+    "fecha": "2026-12-09",
+    "personas": {
+      "carlos": {
+        "dia_diagrama": 4,
+        "fin_turno_anterior": "2026-12-08T12:34",
+        "inicio": "2026-12-09T00:34",
+        "solo": false
+      },
+      "diego": {
+        "dia_diagrama": 2,
+        "fin_turno_anterior": "2026-12-08T11:34",
+        "inicio": "2026-12-09T00:34",
+        "solo": false
+      },
+      "juan": {
+        "dia_diagrama": 4,
+        "fin_turno_anterior": "2026-12-08T12:34",
+        "inicio": "2026-12-09T00:34",
+        "solo": false
+      },
+      "lucia": {
+        "dia_diagrama": 6,
+        "fin_turno_anterior": "2026-12-08T10:34",
+        "inicio": "2026-12-09T00:34",
+        "solo": true
+      },
+      "martin": {
+        "dia_diagrama": 13,
+        "fin_turno_anterior": "2026-12-08T12:34",
+        "inicio": "2026-12-09T00:34",
+        "solo": true
+      },
+      "pablo": {
+        "dia_diagrama": 3,
+        "fin_turno_anterior": "2026-12-08T12:34",
+        "inicio": "2026-12-09T00:34",
+        "solo": false
+      },
+      "ramiro": {
+        "dia_diagrama": 9,
+        "fin_turno_anterior": "2026-12-08T11:34",
+        "inicio": "2026-12-09T00:34",
+        "solo": false
+      }
+    }
+  }
+}

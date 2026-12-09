@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "generated_from": [
+    "ypf_autogestion.pdf (ESKER V 2.0, oct 2025)",
+    "ypf_condiciones.pdf (Condiciones Generales de Compra y Contratación, jul 2024)",
+    "ypf_contratistas.pdf (Gestión de Registro y Control SRC, dic 2025)",
+    "unsj_la_calera.pdf (Proyecto La Calera, feb 2025)"
+  ],
+  "rules": [
+    {
+      "id": "R01_DOBLE_FACTURACION",
+      "codigo_desafio": "L08",
+      "severidad": "BLOQUEADO",
+      "titulo": "Doble facturación distribuida",
+      "descripcion": "Un mismo Parte Diario o Remito no puede respaldar más de una Certificación o Factura distinta (grado de salida hacia certificaciones/facturas > 1).",
+      "fuente": "ypf_condiciones.pdf §7.2 y §11.7; ypf_autogestion.pdf §4",
+      "parametros": {
+        "max_certificaciones_por_respaldo": 1,
+        "max_facturas_por_respaldo": 1
+      }
+    },
+    {
+      "id": "R02_CERTIFICACION_TOTAL_NO_PARCIAL",
+      "codigo_desafio": "L08",
+      "severidad": "BLOQUEADO",
+      "titulo": "Certificación parcial inválida",
+      "descripcion": "Las certificaciones o pedidos vinculados a una factura deben ser TOTALES y NO PARCIALES, y el saldo (Total - Neto - Impuestos) debe ser $0.",
+      "fuente": "ypf_autogestion.pdf §4 (Carga de pedidos/certificaciones y Saldo $0)",
+      "parametros": {
+        "permitir_certificacion_parcial": false,
+        "tolerancia_saldo_cents": 0
+      }
+    },
+    {
+      "id": "R03_STANDBY_CON_AVAL",
+      "codigo_desafio": "L08",
+      "severidad": "OBSERVADO",
+      "titulo": "Standby sin firma de comitente o sin respaldo en Parte Diario",
+      "descripcion": "Las horas de standby requieren Parte Diario con doble firma (Contratista y Comitente) y coincidencia con la Asistencia Diaria para habilitar certificación.",
+      "fuente": "unsj_la_calera.pdf §8.1.2 y §8.2.1; ypf_condiciones.pdf §16.1",
+      "parametros": {
+        "requiere_firma_contratista": true,
+        "requiere_firma_comitente": true,
+        "requiere_asistencia_validada": true
+      }
+    },
+    {
+      "id": "R04_TOPE_Y_TARIFA_OC",
+      "codigo_desafio": "L08",
+      "severidad": "BLOQUEADO",
+      "titulo": "Desvío de tarifa, cantidad, vigencia o tope de OC Marco",
+      "descripcion": "No se reconocen importes fuera del Pedido/Contrato, fuera de vigencia o por encima de la cantidad respaldada sin revisión escrita previa.",
+      "fuente": "ypf_condiciones.pdf §7.1, §7.2 y §10.1",
+      "parametros": {
+        "tolerancia_desvio_pct": 0.0,
+        "validar_vigencia": true,
+        "validar_tope_oc": true
+      }
+    },
+    {
+      "id": "R05_TRABAJO_SIN_CERTIFICAR",
+      "codigo_desafio": "L22",
+      "severidad": "OBSERVADO",
+      "titulo": "Trabajo ejecutado y firmado sin certificar (Nodo huérfano)",
+      "descripcion": "Partes Diarios o Remitos aprobados y firmados en campo que aún no están vinculados a ninguna Certificación ni Factura.",
+      "fuente": "unsj_la_calera.pdf §8.1.2; ypf_condiciones.pdf §11.4",
+      "parametros": {
+        "dias_alerta_sin_certificar": 7
+      }
+    },
+    {
+      "id": "R06_TIPO_CAMBIO_BNA",
+      "codigo_desafio": "L08",
+      "severidad": "OBSERVADO",
+      "titulo": "Referencia de tipo de cambio BNA Vendedor Divisa",
+      "descripcion": "Para comprobantes en moneda extranjera o conversión, considerar la cotización BNA Vendedor Divisa del día anterior a la emisión de la factura.",
+      "fuente": "ypf_autogestion.pdf §4 (Detalles de la factura)",
+      "parametros": {
+        "fuente_tc": "BNA Vendedor Divisa D-1"
+      }
+    }
+  ]
+}

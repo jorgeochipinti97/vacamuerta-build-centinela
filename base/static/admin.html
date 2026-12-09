@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datos de la locación · Centinela</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("tema")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")</script>
+<link rel="stylesheet" href="/kit.css">
+</head>
+<body>
+<div id="lock" hidden><b>Centinela · Administración</b><p>Ingresá el PIN que muestra la PC de la base al arrancar.</p><input id="pin" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn save" id="pinok" style="position:static">Entrar</button><span id="lockerr"></span></div>
+<header>
+  <div class="top">
+    <a class="back" href="/" id="back" style="display:none">← CONSOLA</a>
+    <a class="brand" href="#/" title="Ver todas las locaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M7.4 7.4a6.5 6.5 0 0 0 0 9.2M16.6 7.4a6.5 6.5 0 0 1 0 9.2M4.2 4.2a11 11 0 0 0 0 15.6M19.8 4.2a11 11 0 0 1 0 15.6"/></svg>Centinela <span id="crumb">Administración</span></a>
+    <div class="sp"></div>
+    <span id="st">Cargando…</span>
+    <button class="btn ic" id="iab" aria-pressed="true" aria-label="Abrir o cerrar el asistente" title="Asistente"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path d="M18.5 13.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg></button>
+    <button class="btn ic" id="thm" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+    <button class="btn save" id="save" disabled>Guardar</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <i id="tind" aria-hidden="true"></i>
+    <button class="tab" data-t="conversaciones" aria-selected="true">Conversaciones<small id="nc"></small></button>
+    <button class="tab" data-t="permisos" aria-selected="false">Permisos de hoy<small id="np"></small></button>
+    <button class="tab" data-t="turno" aria-selected="false">Turno</button>
+    <button class="tab" data-t="personas" aria-selected="false">Personas<small id="npe"></small></button>
+    <button class="tab" data-t="catalogos" aria-selected="false">Catálogos</button>
+  </nav>
+</header>
+
+<div class="shell">
+<main>
+  <div id="errs"><b>No se guardó. Corregí esto:</b><ul id="errl"></ul></div>
+  <div id="view"></div>
+</main>
+<aside id="ia" aria-label="Asistente">
+<div class="ia-in">
+  <div class="ia-h"><i class="ia-logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path d="M18.5 13.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg></i><div><h2>Centinela AI</h2><small id="iamot">Asistente de la base</small></div></div>
+  <div class="ia-m" id="iam" aria-live="polite"></div>
+  <div class="ia-chip" id="iachip" hidden></div>
+  <form class="ia-f" id="iaf"><input type="file" id="iafile" accept=".csv,.txt,.json,.jsonl,.toml,.md,.tsv" hidden><button type="button" class="btn ic" id="iaadj" aria-label="Adjuntar un archivo de texto" title="Adjuntar archivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.8 1.8 0 0 1-2.5-2.5l7.6-7.6"/></svg></button><input id="iaq" placeholder="Preguntá o pedí un alta" autocomplete="off" aria-label="Pregunta"><button class="btn save ic" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.500 6.500"/></svg></button></form>
+</div>
+</aside>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=x=>String(x).padStart(2,'0');
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')||'persona';
+const isoDT=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const isoD=d=>isoDT(d).slice(0,10);
+let D=null,tab='conversaciones',PIN=localStorage.getItem('pin')||'';
+
+const get=p=>p.split('.').reduce((o,k)=>o?.[k],D);
+function set(p,v){const ks=p.split('.'),last=ks.pop();const o=ks.reduce((o,k)=>o[k]??=({}),D);o[last]=v}
+function dirty(){$('st').textContent='Cambios sin guardar';$('st').className='dirty';$('save').disabled=false}
+
+const inp=(p,label,o={})=>`<label class="f"><span>${label}${o.src?` <em class="src">· ${o.src}</em>`:''}</span><input data-p="${p}" ${o.t?`type="${o.t}"`:''} ${o.k?`data-k="${o.k}"`:''} ${o.cls?`class="${o.cls}"`:''} ${o.list?`list="${o.list}"`:''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.min!=null?`min="${o.min}" max="${o.max}"`:''} value="${esc(o.k==='list'?(get(p)||[]).join(', '):get(p))}"></label>`;
+const sel=(p,label,opts,o={})=>`<label class="f"><span>${label}${o.src?` <em class="src">· ${o.src}</em>`:''}</span><select data-p="${p}">${opts.map(([v,t])=>`<option value="${esc(v)}" ${String(get(p)??'')===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const sw=(p,label)=>`<label class="sw"><input type="checkbox" data-p="${p}" data-k="bool" ${get(p)?'checked':''}><span></span>${label}</label>`;
+const chips=(p,opts)=>`<div class="chips">${opts.map(([v,t,crit])=>`<span class="chip ${crit?'crit':''} ${(get(p)||[]).includes(v)?'on':''}" data-tog="${p}" data-v="${esc(v)}">${esc(t)}</span>`).join('')}</div>`;
+const del=p=>`<button class="btn x" data-del="${p}" title="Quitar">✕</button>`;
+
+const mans=()=>D.catalogos.maniobras;
+const manOpts=()=>mans().map(m=>[m.codigo,m.nombre,m.critica]);
+const pers=()=>Object.entries(D.personas);
+
+function capEstado(c){const def=D.catalogos.capacitaciones.find(x=>x.codigo===c.codigo);if(!def||!c.fecha)return['no','Sin dato'];
+  const v=new Date(c.fecha+'T00:00');v.setMonth(v.getMonth()+(def.vigencia_meses||12));const dias=Math.floor((v-new Date())/864e5);
+  return dias<0?['no','Vencida']:dias<30?['wa','Vence '+isoD(v)]:['ok','Hasta '+isoD(v)]}
+
+let rid=null;
+function ruta(){const m=location.hash.match(/^#\/([a-z]+)(?:\/(.+))?/);tab=m&&V[m[1]]?m[1]:'locaciones';rid=m&&m[2]!=null?decodeURIComponent(m[2]):null}
+const tagE={activo:'ok',suspendido:'no',borrador:'wa',cerrado:''};
+const cap1=s=>s?s[0].toUpperCase()+s.slice(1):'—';
+const nom=k=>D.personas[k]?.nombre||k;
+const fh=s=>s?`${esc(s.slice(11,16))}<span>${esc(s.slice(0,10))}</span>`:'—';
+const sino=(v,cl='ok')=>v?`<em class="tag ${cl}">Sí</em>`:'No';
+const tbl=(hs,rows,vacio)=>rows.length?`<div class="cv-t"><table><thead><tr>${hs.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(([href,cs,off])=>`<tr class="${href?'':'nl'} ${off?'off':''}">${cs.map((c,j)=>`<td>${j===0&&href?`<a href="${href}">${c}</a>`:c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<p class="cv-empty">${vacio}</p>`;
+const cab=(t,sub,accion='')=>`<div class="cv-top"><div><h1>${t}</h1><p>${sub}</p></div><div class="cv-dl">${accion}</div></div>`;
+const sec=(t,accion='')=>`<div class="h sec"><h2>${t}</h2>${accion}</div>`;
+const norma=h=>`<details class="norma"><summary>Normativa y quién carga estos datos</summary><p>${h}</p></details>`;
+const pag=(back,backT,t,sub,body,delP,delT)=>`<section class="cv cv-d"><nav class="row"><a class="btn" href="#/${back}">‹ ${backT}</a><span class="sp"></span>${delP?`<button class="btn x" data-del="${delP}" data-back="#/${back}">${delT}</button>`:''}</nav><div class="cv-top"><div><h1>${t}</h1><p>${sub}</p></div></div>${body}</section>`;
+
+function permisoDet(i){const pm=D.permisos[i],P='permisos.'+i,vig=mans().filter(m=>pm.maniobras.includes(m.codigo)).some(m=>m.requiere_vigia);
+  return pag('permisos','Permisos',esc(pm.numero||'Permiso nuevo'),`<em class="tag ${tagE[pm.estado]||''}">${cap1(pm.estado)}</em> ${esc(pm.tarea||'')}`,
+  `<div class="card"><div class="h"><h2>Datos del permiso</h2></div><div class="grid">
+   ${inp(P+'.numero','Número',{cls:'id',ph:'PT-0000'})}${sel(P+'.estado','Estado',[['borrador','Borrador'],['activo','Activo'],['suspendido','Suspendido'],['cerrado','Cerrado']])}
+   ${inp(P+'.tipo','Tipo',{ph:'frío, caliente, confinado…'})}${inp(P+'.lugar','Lugar',{list:'lugares',ph:'ej. tanque 4'})}${inp(P+'.desde','Desde',{t:'datetime-local'})}${inp(P+'.hasta','Hasta',{t:'datetime-local'})}</div>
+   <div class="grid w" style="margin-top:12px">${inp(P+'.tarea','Tarea',{ph:'qué se hace'})}</div></div>
+  <div class="card"><div class="h"><h2>Maniobras que incluye</h2><span class="hint">▲ crítica: nunca estando solo</span></div>${chips(P+'.maniobras',manOpts())}</div>
+  <div class="card"><div class="h"><h2>Personas</h2></div><div class="lbl" style="margin-bottom:8px">Ejecutantes</div>${chips(P+'.ejecutantes',pers().map(([k,p])=>[k,p.id+' · '+p.nombre]))}
+   <div class="grid w" style="margin-top:16px">${sel(P+'.emisor','Emitió y firmó',[['','— elegir —'],...pers().filter(([k])=>!pm.ejecutantes.includes(k)).map(([k,p])=>[k,p.nombre+' · '+p.puesto])])}
+   ${sel(P+'.vigia','Vigía'+(vig?' · obligatorio':''),[['','— sin vigía —'],...pers().filter(([k])=>!pm.ejecutantes.includes(k)).map(([k,p])=>[k,p.id+' · '+p.nombre])])}</div></div>`,P,'Eliminar permiso')}
+
+function turnoDet(k){const p=D.personas[k],T='turno.personas.'+k,t=D.turno.personas[k];
+  if(!t)return pag('turno','Turno',esc(p.nombre),`handy ${esc(p.id)} · fuera del turno`,`<div class="card"><p style="margin-bottom:14px;color:var(--tx2)">No está en el turno de hoy.</p><button class="btn save" data-addturno="${k}">+ Está en el turno</button></div>`);
+  const h=t.inicio&&t.fin_turno_anterior?(new Date(t.inicio)-new Date(t.fin_turno_anterior))/36e5:null;
+  return pag('turno','Turno',esc(p.nombre),`handy ${esc(p.id)} ${h==null?'':`<em class="tag ${h>=12?'ok':'no'}">Descanso ${h.toFixed(0)} h</em>`}`,
+  `<div class="card"><div class="h"><h2>Jornada</h2></div><div class="grid">${inp(T+'.inicio','Empieza',{t:'datetime-local'})}${inp(T+'.fin_turno_anterior','Terminó el anterior',{t:'datetime-local'})}
+   ${inp(T+'.dia_diagrama','Día de diagrama',{t:'number',k:'num',min:1,max:28})}${sw(T+'.solo','Trabaja solo')}</div></div>`,T,'Sacar del turno')}
+
+function personaDet(k){const p=D.personas[k],P='personas.'+k,apto=p.apto_medico_vence&&new Date(p.apto_medico_vence+'T23:59')>=new Date();
+  return pag('personas','Personas',esc(p.nombre||'Persona nueva'),`handy ${esc(p.id)} · ${esc(p.puesto||'')} ${apto?'':'<em class="tag no">Apto médico vencido</em>'}`,
+  `<div class="card"><div class="h"><h2>Legajo</h2></div><div class="grid">${inp(P+'.id','ID radio',{cls:'id'})}${inp(P+'.nombre','Nombre')}${inp(P+'.dni','DNI',{ph:'sin puntos'})}
+   ${sel(P+'.puesto','Puesto',(D.catalogos.puestos.includes(p.puesto)?D.catalogos.puestos:[p.puesto,...D.catalogos.puestos]).map(r=>[r,r]))}${inp(P+'.empresa','Empresa')}${inp(P+'.apto_medico_vence','Apto médico vence',{t:'date'})}</div></div>
+  <div class="card"><div class="h"><h2>Capacitaciones</h2><button class="btn sm" data-addcap="${k}">+ Capacitación</button></div>
+   <div class="caps">${(p.capacitaciones||[]).map((c,j)=>{const[cl,tx]=capEstado(c);return`<div class="cap">${sel(P+'.capacitaciones.'+j+'.codigo','',D.catalogos.capacitaciones.map(x=>[x.codigo,x.nombre]))}${inp(P+'.capacitaciones.'+j+'.fecha','',{t:'date'})}<span class="tag ${cl}">${tx}</span>${del(P+'.capacitaciones.'+j)}</div>`}).join('')||'<p class="hint">Sin capacitaciones: no puede hacer ninguna maniobra.</p>'}</div></div>`,P,'Eliminar persona')}
+
+function maniobraDet(i){const m=mans()[i],P='catalogos.maniobras.'+i;
+  return pag('catalogos/maniobras','Maniobras',esc(m.nombre||'Maniobra nueva'),esc(m.regla_iogp||''),
+  `<div class="card"><div class="h"><h2>Maniobra</h2></div><div class="grid">${inp(P+'.codigo','Código',{ph:'MAYUSCULAS_Y_GUION'})}${inp(P+'.nombre','Nombre')}${inp(P+'.regla_iogp','Regla IOGP')}</div>
+   <div class="row" style="gap:22px;margin-top:10px">${sw(P+'.critica','Crítica')}${sw(P+'.requiere_permiso','Pide permiso')}${sw(P+'.requiere_vigia','Pide vigía')}</div>
+   <div class="grid w" style="margin-top:12px">${inp(P+'.norma','Norma')}</div></div>
+  <div class="card"><div class="h"><h2>Por radio</h2></div><div class="grid w">${inp(P+'.claves','Cómo la piden (palabras separadas por coma)',{k:'list'})}${inp(P+'.frase','Cómo la nombra la base',{ph:'ej. abrir líneas de alta presión'})}
+   ${inp(P+'.no_hacer','Al frenar dice',{ph:'ej. No toques la válvula.'})}${inp(P+'.recaudos','Qué hacer mientras espera · lo define HSE',{ph:'sin distancias ni valores inventados'})}</div></div>`,P,'Eliminar maniobra')}
+
+function capacitacionDet(i){const c=D.catalogos.capacitaciones[i],P='catalogos.capacitaciones.'+i;
+  return pag('catalogos/capacitaciones','Capacitaciones',esc(c.nombre||'Capacitación nueva'),esc(c.codigo||''),
+  `<div class="card"><div class="h"><h2>Capacitación</h2></div><div class="grid">${inp(P+'.codigo','Código')}${inp(P+'.nombre','Nombre')}${inp(P+'.vigencia_meses','Vigencia (meses)',{t:'number',k:'num',min:1,max:60})}</div></div>
+  <div class="card"><div class="h"><h2>Habilita para</h2></div>${chips(P+'.habilita',manOpts())}</div>`,P,'Eliminar capacitación')}
+
+const V={
+permisos:()=>rid!=null&&D.permisos[+rid]?permisoDet(+rid):`<section class="cv">${cab('Permisos de hoy','La base solo autoriza con un permiso activo, vigente, para esa maniobra y ese lugar.','<button class="btn save" data-add="permiso">+ Nuevo permiso</button>')}
+${tbl(['Número','Estado','Tipo','Lugar','Tarea','Ejecutantes','Vence'],D.permisos.map((p,i)=>['#/permisos/'+i,[`<b class="mono">${esc(p.numero||'Sin número')}</b>`,`<em class="tag ${tagE[p.estado]||''}">${cap1(p.estado)}</em>`,esc(p.tipo||'—'),esc(p.lugar||'—'),`<div class="w">${esc(p.tarea||'—')}</div>`,`<div class="w">${esc(p.ejecutantes.map(nom).join(', ')||'—')}</div>`,fh(p.hasta)],p.estado!=='activo']),'No hay permisos cargados.')}
+${norma('<b>Lo carga quien emite el permiso</b> (supervisor de la operadora o jefe de equipo); nadie se emite un permiso a sí mismo (HSG250 §26). Campos según la Ficha Técnica SRT de la actividad petrolera, las Reglas de Oro (SRT · Neuquén · sindicato) y HSG250. El vigía es obligatorio según la maniobra (Ficha SRT · OSHA).')}</section>`,
+
+turno:()=>rid!=null&&D.personas[rid]?turnoDet(rid):`<section class="cv">${cab('Turno','Quién trabaja hoy y cuánto descansó. Con menos de 12 h de descanso, la base frena.',`<div style="width:170px">${inp('turno.fecha','Fecha del turno',{t:'date'})}</div>`)}
+${tbl(['Persona','Estado','Empieza','Descanso','Día de diagrama','Trabaja solo'],pers().map(([k,p])=>{const t=D.turno.personas[k],h=t&&t.inicio&&t.fin_turno_anterior?(new Date(t.inicio)-new Date(t.fin_turno_anterior))/36e5:null;
+  return['#/turno/'+encodeURIComponent(k),[`${esc(p.nombre)}<span>handy ${esc(p.id)}</span>`,t?'<em class="tag ok">En turno</em>':'<em class="tag">Fuera</em>',t?fh(t.inicio):'—',h==null?'—':`<em class="tag ${h>=12?'ok':'no'}">${h.toFixed(0)} h</em>`,t?.dia_diagrama??'—',t?(t.solo?'<em class="tag wa">Solo</em>':'Acompañado'):'—'],!t]}),'No hay personas cargadas.')}
+${norma('<b>Lo carga el jefe de equipo</b> (criterio del producto: es quien reparte las funciones de la cuadrilla, Manual SRT de la industria petrolera). La ley pide 12 h de descanso entre jornadas (LCT art. 197). Día de diagrama y trabajo solo se marcan como alerta; maniobra crítica estando solo se frena (criterio del producto: no hay norma general).')}</section>`,
+
+personas:()=>rid!=null&&D.personas[rid]?personaDet(rid):`<section class="cv">${cab('Personas','Legajo mínimo de cada persona con handy.','<button class="btn save" data-add="persona">+ Agregar persona</button>')}
+${tbl(['Persona','Puesto','Empresa','Apto médico','Capacitaciones'],pers().map(([k,p])=>{const apto=p.apto_medico_vence&&new Date(p.apto_medico_vence+'T23:59')>=new Date(),cs=p.capacitaciones||[],mal=cs.filter(c=>capEstado(c)[0]==='no').length;
+  return['#/personas/'+encodeURIComponent(k),[`${esc(p.nombre||'Sin nombre')}<span>handy ${esc(p.id)}</span>`,esc(p.puesto||'—'),esc(p.empresa||'—'),p.apto_medico_vence?(apto?'<em class="tag ok">Vigente</em>':'<em class="tag no">Vencido</em>'):'<em class="tag wa">Sin dato</em>',cs.length?(mal?`<em class="tag no">${mal} vencida${mal>1?'s':''}</em>`:`<em class="tag ok">${cs.length} al día</em>`):'<em class="tag no">Ninguna</em>']]}),'No hay personas cargadas.')}
+${norma('<b>Lo carga cada empleador</b> (la contratista por su gente): capacitación y examen médico son su obligación (Ley 19.587 art. 9 a y k); la operadora responde solidariamente (art. 3). Las capacitaciones vencen según el catálogo (CCT 644/12 art. 13: al menos anual). Apto médico vigente (Ley 19.587 art. 9 · CCT art. 15). Registro con DNI y puesto (Res. SRT 905/15, Anexo I, 15.2.3).')}</section>`,
+
+catalogos:()=>{const[q,i]=(rid||'').split('/');if(q==='maniobra'&&mans()[+i])return maniobraDet(+i);if(q==='capacitacion'&&D.catalogos.capacitaciones[+i])return capacitacionDet(+i);
+const pz=D.catalogos.pozos||[],S=[['maniobras','Maniobras',mans().length],['capacitaciones','Capacitaciones',D.catalogos.capacitaciones.length],...(pz.length?[['pozos','Pozos',pz.length]]:[]),['ajustes','Ajustes','']],s=S.some(x=>x[0]===q)?q:'maniobras';
+return `<section class="cv">${cab('Catálogos','Lo define Higiene y Seguridad una sola vez.',s==='maniobras'?'<button class="btn save" data-add="maniobra">+ Maniobra</button>':s==='capacitaciones'?'<button class="btn save" data-add="capacitacion">+ Capacitación</button>':'')}
+<nav class="tabs seg" id="seg"><i aria-hidden="true"></i>${S.map(([k,t,c])=>`<a class="tab" href="#/catalogos/${k}" aria-selected="${k===s}">${t}<small>${c}</small></a>`).join('')}</nav>
+${s!=='maniobras'?'':`${tbl(['Maniobra','Regla IOGP','Crítica','Pide permiso','Pide vigía','Cómo la piden por radio'],mans().map((m,j)=>['#/catalogos/maniobra/'+j,[esc(m.nombre||'Sin nombre'),`<div class="w">${esc(m.regla_iogp||'—')}</div>`,sino(m.critica,'wa'),sino(m.requiere_permiso),sino(m.requiere_vigia),`<div class="w">${esc((m.claves||[]).join(', ')||'—')}</div>`]]),'No hay maniobras cargadas.')}`}
+${s!=='capacitaciones'?'':`${tbl(['Capacitación','Código','Vigencia','Habilita para'],D.catalogos.capacitaciones.map((c,j)=>['#/catalogos/capacitacion/'+j,[esc(c.nombre||'Sin nombre'),`<span class="mono">${esc(c.codigo)}</span>`,(c.vigencia_meses||12)+' meses',`<div class="w">${esc(c.habilita.map(h=>mans().find(m=>m.codigo===h)?.nombre||h).join(', ')||'—')}</div>`]]),'No hay capacitaciones cargadas.')}`}
+${s!=='pozos'?'':tbl(['Pozo','Sigla','Yacimiento','Operadora','Extracción','Ubicación'],D.catalogos.pozos.map(p=>[null,[`<b class="mono">${esc(p.alias)}</b>`,esc(p.sigla),esc(p.yacimiento),esc(p.operadora),esc(p.extraccion),`<a href="https://www.google.com/maps?q=${p.lat},${p.lon}" target="_blank" rel="noopener">${(+p.lat).toFixed(4)}, ${(+p.lon).toFixed(4)} ↗</a>`]]),'')+'<p class="cap2">Fuente: Capítulo IV · Secretaría de Energía</p>'}
+${s!=='ajustes'?'':`<div class="card"><div class="grid w">${inp('catalogos.puestos','Puestos de la cuadrilla (separados por coma)',{k:'list'})}${inp('catalogos.lugares','Lugares de la locación (separados por coma)',{k:'list'})}
+ ${inp('supervisor_whatsapp','WhatsApp del supervisor',{ph:'5492991234567'})}${inp('repaso.pregunta','Pregunta de repaso')}</div></div>`}
+${norma('<b>Lo define el Servicio de Higiene y Seguridad</b> (Dto. 1338/96 art. 10 · Res. SRT 905/15). Maniobras alineadas a las 9 Life-Saving Rules de IOGP (Report 459) y a la normativa argentina de cada una. Crítica: nunca estando solo.')}</section>`}};
+
+let REG=[],cf='',cq='';
+const DCOL=d=>/FRENAR|DETENER|EMERGENCIA/.test(d)?'r':/AUTORIZ|CONFIRMADO|OK/.test(d)?'g':/REPETIR|SIN RESPUESTA/.test(d)?'a':'c';
+const det=(e,t)=>(e.detalle||[]).filter(x=>x.tipo===t).map(x=>x.valor);
+const cuenta=f=>{const m={};REG.forEach(e=>[].concat(f(e)).filter(Boolean).forEach(k=>m[k]=(m[k]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const barras=(tit,rows,col)=>`<div class="cv-box"><h3>${tit}</h3>${rows.length?rows.slice(0,6).map(([k,n])=>`<div class="cv-bar"><span>${esc(k)}</span><i><u class="${col?col(k):'c'}" style="width:${Math.round(n/rows[0][1]*100)}%"></u></i><b>${n}</b></div>`).join(''):'<p class="cv-empty">Sin datos todavía</p>'}</div>`;
+function cvLista(){const q=cq.toLowerCase();const L=REG.map((e,i)=>[e,i]).filter(([e])=>(!cf||e.decision===cf)&&(!q||JSON.stringify(e).toLowerCase().includes(q))).reverse();
+  return L.length?`<div class="cv-t"><table><thead><tr><th>Hora</th><th>Persona</th><th>Maniobra</th><th>Qué dijo</th><th>Decisión</th><th>Qué contestó la base</th><th class="n">Tiempo</th></tr></thead><tbody>${L.map(([e,i])=>{const man=det(e,'maniobra')[0],h=(e.hora||'').split('T');
+    return `<tr><td><a href="#/conversaciones/${i}" aria-label="Abrir la conversación">${esc(h[1]||'')}</a><span>${esc(h[0]||'')}</span></td><td><b>${esc(e.quien||'Sin identificar')}</b><span>handy ${esc(e.handy||'—')}</span></td><td>${esc(man||'—')}</td><td class="x">${esc(e.dijo||'(sin audio entendible)')}</td><td><em class="tag ${({r:'no',g:'ok',a:'wa',c:''})[DCOL(e.decision||'')]}">${esc((e.decision||'—').toLowerCase())}</em></td><td class="x">${e.respuesta?esc(e.respuesta):'<span>No contestó</span>'}</td><td class="n">${e.segundos!=null?e.segundos+' s':'—'}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="cv-empty">No hay conversaciones con ese filtro.</p>'}
+function cvDet(i){const e=REG[i],man=det(e,'maniobra')[0],regs=det(e,'regla'),ped=det(e,'intent')[0],h=(e.hora||'').split('T');
+  return `<section class="cv cv-d"><nav class="row"><a class="btn" href="#/conversaciones">‹ Conversaciones</a><span class="sp"></span>${i>0?`<a class="btn" href="#/conversaciones/${i-1}">Anterior</a>`:''}${i<REG.length-1?`<a class="btn" href="#/conversaciones/${i+1}">Siguiente</a>`:''}</nav>
+  <div class="cv-top"><div><h1>${esc(e.quien||'Sin identificar')}</h1><p>${esc(h[0]||'')} · ${esc(h[1]||'')} · handy ${esc(e.handy||'—')}</p></div><em class="tag ${({r:'no',g:'ok',a:'wa',c:''})[DCOL(e.decision||'')]}">${esc((e.decision||'—').toLowerCase())}</em></div>
+  <div class="cv-kpi"><div><b>${e.segundos!=null?e.segundos:'—'}<i> s</i></b><span>Tiempo de respuesta</span></div><div><b class="t">${esc(man||'—')}</b><span>Maniobra</span></div><div><b class="t">${esc(ped||'—')}</b><span>Qué pidió</span></div></div>
+  <article class="cv-it"><p class="cv-q">${esc(e.dijo||'(sin audio entendible)')}</p>${e.respuesta?`<p class="cv-a">${esc(e.respuesta)}</p>`:'<p class="cv-a no">La base no contestó</p>'}</article>
+  <div class="cv-box"><h3>Reglas que se revisaron</h3>${regs.length?`<ul>${regs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:'<p class="cv-empty">Esta llamada no pasó por reglas.</p>'}</div></section>`}
+function cvResumen(){const n=REG.length,fr=REG.filter(e=>DCOL(e.decision||'')==='r').length,au=REG.filter(e=>/AUTORIZ/.test(e.decision||'')).length,ne=REG.filter(e=>/REPETIR|SIN RESPUESTA/.test(e.decision||'')).length;
+  const seg=[['Frenadas',fr,'--stop'],['Autorizadas',au,'--go'],['No entendió',ne,'--warn'],['Otras',n-fr-au-ne,'--tx3']];
+  const dec=x=>x.toFixed(1).replace('.',','),pc=v=>n?Math.round(v/n*100)+' %':'—';
+  const R=54,C=2*Math.PI*R;let acc=0;
+  const arcos=seg.filter(s=>s[1]).map(([t,v,c])=>{const l=v/n*C,a=`<circle r="${R}" cx="70" cy="70" fill="none" stroke-width="13" stroke-linecap="round" style="stroke:var(${c})" stroke-dasharray="${Math.max(l-9,.1).toFixed(1)} ${(C-Math.max(l-9,.1)).toFixed(1)}" stroke-dashoffset="${(-acc-4.5).toFixed(1)}"><title>${t}: ${v}</title></circle>`;acc+=l;return a}).join('');
+  const ts=REG.map(e=>e.segundos).filter(x=>typeof x==='number'&&x>0),tm=ts.length?ts.reduce((a,b)=>a+b,0)/ts.length:null,mn=Math.min(...ts),mx=Math.max(...ts),sp=(mx-mn)||1;
+  const P=ts.map((v,i)=>[ts.length>1?6+i/(ts.length-1)*288:150,54-(v-mn)/sp*24]);
+  const ln=P.map((p,i)=>{if(!i)return`M${p[0].toFixed(1)} ${p[1].toFixed(1)}`;const q=P[i-1],mxx=((q[0]+p[0])/2).toFixed(1);return`C${mxx} ${q[1].toFixed(1)} ${mxx} ${p[1].toFixed(1)} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`}).join(' '),u=P[P.length-1]||[0,0];
+  const filas=(tit,rows,num,uni,av)=>{const top=rows.slice(0,4),resto=rows.slice(4).reduce((a,r)=>a+r[1],0),L=resto?[...top,['Otros',resto]]:top,m=Math.max(...L.map(r=>r[1]),1);
+    return `<div class="cv-box"><h3>${tit}</h3><p class="big">${num}<small> ${uni}</small></p><div class="rw">${L.length?L.map(([k,c])=>`<div class="r1 ${av?'':'na'}">${av?`<i class="av">${esc((k||'?')[0].toUpperCase())}</i>`:''}<span>${esc(k)}</span><b>${c}</b><u><s style="width:${Math.max(4,Math.round(c/m*100))}%"></s></u></div>`).join(''):'<p class="cv-empty">Sin datos todavía</p>'}</div></div>`};
+  const qp=cuenta(e=>e.quien),qm=cuenta(e=>det(e,'maniobra')).map(([k,c])=>[cap1(k),c]),qi=cuenta(e=>det(e,'intent')).map(([k,c])=>[cap1(k),c]);
+  return `<div class="rs">
+   <div class="cv-box"><h3>Llamadas en el registro</h3><div class="dn">
+     <svg viewBox="0 0 140 140" role="img" aria-label="${seg.map(s=>s[0]+' '+s[1]).join(', ')}"><circle r="${R}" cx="70" cy="70" fill="none" stroke-width="13" style="stroke:var(--fill)"/><g transform="rotate(-90 70 70)">${arcos}</g><text x="70" y="74" text-anchor="middle" class="dn-n">${n}</text><text x="70" y="94" text-anchor="middle" class="dn-l">llamadas</text></svg>
+     <ul class="lg">${seg.map(([t,v,c])=>`<li><i style="background:var(${c})"></i><span>${t}</span><b>${v}</b><em>${pc(v)}</em></li>`).join('')}</ul></div></div>
+   <div class="cv-box rs-b"><h3>Tiempo de respuesta</h3><p class="big">${tm==null?'—':dec(tm)}<small> s de media</small></p>
+    ${ts.length>1?`<svg viewBox="0 0 300 76" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".3"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path d="${ln} L${u[0].toFixed(1)} 76 L6 76 Z" fill="url(#spg)"/><path d="${ln}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+    <p class="cap2"><span>Más rápida ${dec(mn)} s</span><span>Más lenta ${dec(mx)} s</span></p>`:'<p class="cv-empty">Hace falta más de una llamada para ver la evolución.</p>'}</div>
+  </div>
+  <div class="rs rs3">${filas('Quién llamó',qp,qp.length,qp.length===1?'persona':'personas',1)}${filas('Maniobras consultadas',qm,qm.reduce((a,r)=>a+r[1],0),'consultas')}${filas('Qué pidieron',qi,qi.length,'tipos de pedido')}</div>`}
+V.conversaciones=()=>{if(rid!=null&&REG[+rid])return cvDet(+rid);const n=REG.length,fr=REG.filter(e=>DCOL(e.decision||'')==='r').length,au=REG.filter(e=>/AUTORIZ/.test(e.decision||'')).length,ne=REG.filter(e=>/REPETIR|SIN RESPUESTA/.test(e.decision||'')).length;
+  const ts=REG.map(e=>e.segundos).filter(x=>typeof x==='number'&&x>0),tm=ts.length?(ts.reduce((a,b)=>a+b,0)/ts.length).toFixed(1):'—';
+  const decs=cuenta(e=>e.decision);
+  return `<section class="cv">
+  <div class="cv-top"><div><h1>Conversaciones</h1><p>Todo lo que se habló por radio con la base. Se actualiza solo.</p></div>
+    <div class="cv-dl"><button class="btn" data-dl="csv">Descargar CSV</button><button class="btn" data-dl="jsonl">Descargar JSONL</button><button class="btn" data-dl="toml">Descargar TOML</button></div></div>
+  ${cvResumen()}
+  <div class="cv-fil"><button class="cv-ch${cf?'':' on'}" data-cf="">Todas · ${n}</button>${decs.map(([k,c])=>`<button class="cv-ch${cf===k?' on':''}" data-cf="${esc(k)}">${esc(k)} · ${c}</button>`).join('')}<input id="cvq" placeholder="Buscar por persona, maniobra o frase" value="${esc(cq)}"></div>
+  <div id="cvl">${cvLista()}</div></section>`};
+async function cargarReg(){try{const r=await fetch('/api/registro',{headers:{'x-pin':PIN}});if(!r.ok)return;const j=await r.json();const ch=j.length!==REG.length;REG=j;$('nc').textContent=REG.length;if(ch&&(tab==='conversaciones'||tab==='locaciones')&&D&&rid==null&&document.activeElement?.id!=='cvq')render()}catch(e){}}
+setInterval(cargarReg,5000);
+addEventListener('hashchange',()=>{if(!D)return;const pt=tab,pr=rid;render();if(tab==='catalogos'&&pt===tab&&!/\d/.test((rid||'')+(pr||'')))return;scrollTo(0,0);const v=$('view');v.classList.remove('in');void v.offsetWidth;v.classList.add('in')});
+function bajar(nombre,txt,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cf]');if(c){cf=c.dataset.cf;render();return}
+  const d=e.target.closest('[data-dl]');if(!d)return;const f=new Date().toISOString().slice(0,10);
+  if(d.dataset.dl==='toml'){const s=x=>JSON.stringify(String(x??''));bajar(`centinela-conversaciones-${f}.toml`,`# Centinela · conversaciones por radio, para entrenar o evaluar modelos\n# entrada = lo que dijo el operario · decision = lo que resolvió la regla · respuesta = lo que contestó la base\n\n[dataset]\nnombre = "centinela-conversaciones"\ngenerado = ${s(new Date().toISOString())}\ntotal = ${REG.length}\nidioma = "es-AR"\n\n`+REG.map(x=>`[[conversacion]]\nhora = ${s(x.hora)}\nhandy = ${s(x.handy)}\nquien = ${s(x.quien)}\nentrada = ${s(x.dijo)}\ndecision = ${s(x.decision)}\nrespuesta = ${s(x.respuesta)}\nsegundos = ${typeof x.segundos==='number'?x.segundos:0}\nmaniobra = ${s(det(x,'maniobra')[0])}\npedido = ${s(det(x,'intent')[0])}\nreglas = [${det(x,'regla').map(s).join(', ')}]\n`).join('\n'),'application/toml');return}
+  if(d.dataset.dl==='jsonl')bajar(`centinela-conversaciones-${f}.jsonl`,REG.map(x=>JSON.stringify(x)).join('\n')+'\n','application/x-ndjson');
+  else{const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const rows=[['hora','handy','quien','dijo','decision','respuesta','segundos','maniobra','pedido','reglas']].concat(REG.map(x=>[x.hora,x.handy,x.quien,x.dijo,x.decision,x.respuesta,x.segundos,det(x,'maniobra').join(' | '),det(x,'intent').join(' | '),det(x,'regla').join(' | ')]));
+    bajar(`centinela-conversaciones-${f}.csv`,'﻿'+rows.map(r=>r.map(q).join(',')).join('\n')+'\n','text/csv')}});
+document.addEventListener('input',e=>{if(e.target.id==='cvq'){cq=e.target.value;$('cvl').innerHTML=cvLista()}});
+
+const SPK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path d="M18.5 13.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/></svg>';
+const techo=m=>{const p=[5,10,20,30,40,50,80,100,150,200,300,500,1000];return p.find(x=>x>=m)||Math.ceil(m/500)*500};
+function xyBarras(tit,L,S){const W=600,H=290,ml=38,mr=8,mt=14,mb=50,pw=W-ml-mr,ph=H-mt-mb,tope=techo(Math.max(...L.flatMap(l=>S.map(s=>l[s.k])),1)),y=v=>mt+ph-v/tope*ph,gw=pw/L.length,bw=Math.min(34,(gw-26)/S.length);
+  return `<div class="cv-box xy"><div class="xy-h"><h3>${tit}</h3><ul>${S.map(s=>`<li><i style="background:var(${s.c})"></i>${s.t}</li>`).join('')}</ul></div>
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(tit+': '+L.map(l=>l.nombre+' '+S.map(s=>s.t+' '+l[s.k]).join(', ')).join('; '))}">
+  ${[0,.2,.4,.6,.8,1].map(f=>`<line x1="${ml}" x2="${W-mr}" y1="${y(tope*f)}" y2="${y(tope*f)}" class="xy-g"/><text x="${ml-8}" y="${y(tope*f)+4}" text-anchor="end" class="xy-t">${Math.round(tope*f)}</text>`).join('')}
+  ${L.map((l,i)=>{const cx=ml+gw*i+gw/2,x0=cx-(bw*S.length+4*(S.length-1))/2;return S.map((s,j)=>{const v=l[s.k],h=Math.max(v/tope*ph,2),x=x0+j*(bw+4);
+    return `<rect x="${x.toFixed(1)}" y="${(mt+ph-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="6" style="fill:var(${s.c})" opacity="1"><title>${esc(l.nombre)} · ${s.t}: ${v}</title></rect><text x="${(x+bw/2).toFixed(1)}" y="${(mt+ph-h-7).toFixed(1)}" text-anchor="middle" class="xy-v">${v}</text>`}).join('')+
+    `<text x="${cx}" y="${H-26}" text-anchor="middle" class="xy-x">${esc(l.nombre)}</text>`}).join('')}</svg></div>`}
+function xyPuntos(tit,L,kx,tx,ky,ty){const W=1200,H=330,ml=56,mr=30,mt=18,mb=52,pw=W-ml-mr,ph=H-mt-mb,mxX=techo(Math.max(...L.map(l=>l[kx]),1)),mxY=techo(Math.max(...L.map(l=>l[ky]),1)),X=v=>ml+v/mxX*pw,Y=v=>mt+ph-v/mxY*ph;
+  return `<div class="cv-box xy xy-w"><div class="xy-h"><h3>${tit}</h3></div>
+  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(tit+': '+L.map(l=>`${l.nombre} ${tx} ${l[kx]}, ${ty} ${l[ky]}`).join('; '))}">
+  ${[0,.2,.4,.6,.8,1].map(f=>`<line x1="${ml}" x2="${W-mr}" y1="${Y(mxY*f)}" y2="${Y(mxY*f)}" class="xy-g"/><text x="${ml-10}" y="${Y(mxY*f)+4}" text-anchor="end" class="xy-t">${Math.round(mxY*f)}</text><line y1="${mt}" y2="${mt+ph}" x1="${X(mxX*f)}" x2="${X(mxX*f)}" class="xy-g"/><text y="${mt+ph+20}" x="${X(mxX*f)}" text-anchor="middle" class="xy-t">${Math.round(mxX*f)}</text>`).join('')}
+  <text x="${ml+pw/2}" y="${H-6}" text-anchor="middle" class="xy-a">${tx}</text><text transform="translate(15 ${mt+ph/2}) rotate(-90)" text-anchor="middle" class="xy-a">${ty}</text>
+  ${L.map(l=>`<circle cx="${X(l[kx]).toFixed(1)}" cy="${Y(l[ky]).toFixed(1)}" r="20" style="fill:var(--brand)" opacity=".16"/><circle cx="${X(l[kx]).toFixed(1)}" cy="${Y(l[ky]).toFixed(1)}" r="8" style="fill:var(--brand)"><title>${esc(l.nombre)}: ${l[kx]} ${tx.toLowerCase()}, ${l[ky]} ${ty.toLowerCase()}</title></circle><text x="${(X(l[kx])+(l[kx]>mxX*.85?-16:16)).toFixed(1)}" y="${(Y(l[ky])+5).toFixed(1)}" text-anchor="${l[kx]>mxX*.85?'end':'start'}" class="xy-x">${esc(l.nombre)}</text>`).join('')}</svg></div>`}
+function locs(){const pz=(D.catalogos.pozos||[])[0]||{},ts=REG.map(e=>e.segundos).filter(x=>typeof x==='number'&&x>0);
+  return[{nombre:'Locación 3',yac:pz.yacimiento||'—',oper:pz.operadora||'—',personas:Object.keys(D.personas).length,turno:Object.keys(D.turno.personas||{}).length,permisos:D.permisos.filter(p=>p.estado==='activo').length,
+    llamadas:REG.length,frenadas:REG.filter(e=>DCOL(e.decision||'')==='r').length,tm:ts.length?ts.reduce((a,b)=>a+b,0)/ts.length:null,href:'#/conversaciones'},
+    {ej:1,nombre:'Locación 7',yac:'LA AMARGA CHICA',oper:'YPF S.A.',personas:12,turno:10,permisos:6,llamadas:27,frenadas:5,tm:1.6},
+    {ej:1,nombre:'Locación 12',yac:'BANDURRIA SUR',oper:'YPF S.A.',personas:14,turno:11,permisos:8,llamadas:34,frenadas:8,tm:1.8},
+    {ej:1,nombre:'Locación 4',yac:'AGUADA DEL CHAÑAR',oper:'YPF S.A.',personas:9,turno:7,permisos:4,llamadas:13,frenadas:2,tm:1.4},
+    {ej:1,nombre:'Locación 9',yac:'LOMA LA LATA-SIERRA BARROSA',oper:'YPF S.A.',personas:11,turno:9,permisos:5,llamadas:19,frenadas:3,tm:1.5}]}
+V.locaciones=()=>{const L=locs(),dec=x=>x==null?'—':x.toFixed(1).replace('.',',')+' s';
+  const M=[['Llamadas','llamadas'],['Frenadas','frenadas'],['Permisos activos','permisos'],['Personas en turno','turno']];
+  const hr=new Date().getHours(),sal=hr<6?'Buenas noches':hr<13?'Buen día':hr<20?'Buenas tardes':'Buenas noches',r=L[0],hoy=cap1(new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}));
+  return `<section class="cv"><div class="hola"><p>${hoy}</p><h1>${sal}. Qué bueno verte por acá.</h1></div>
+  ${sec('Locaciones','<span class="hint">Entrá a una para ver sus conversaciones y sus datos</span>')}
+  ${tbl(['Locación','Yacimiento','Operadora','Personas','En turno','Permisos activos','Llamadas','Frenadas','Tiempo medio'],L.map(l=>[l.href,[esc(l.nombre),esc(l.yac),esc(l.oper),l.personas,l.turno,l.permisos,l.llamadas,l.frenadas?`<em class="tag no">${l.frenadas}</em>`:'0',dec(l.tm)]]),'No hay bases conectadas.')}
+  <p class="cap2" style="justify-content:flex-start;margin-top:12px">Datos de demostración: los yacimientos y la operadora son reales; la actividad es simulada.</p>
+  ${sec('Comparativa')}
+  ${L.length>1?`<div class="rs xys">${xyBarras('Llamadas y frenadas',L,[{k:'llamadas',t:'Llamadas',c:'--brand'},{k:'frenadas',t:'Frenadas',c:'--stop'}])}${xyBarras('Permisos activos y personas en turno',L,[{k:'permisos',t:'Permisos activos',c:'--info'},{k:'turno',t:'En turno',c:'--warn'}])}${xyPuntos('Frenadas según la cantidad de llamadas',L,'llamadas','Llamadas','frenadas','Frenadas')}</div>`
+   :`<div class="card"><h2 style="margin-bottom:6px">Hay una sola base conectada</h2><p style="color:var(--tx2);max-width:70ch">La comparativa entre locaciones (llamadas, frenadas, permisos activos y personas en turno) aparece acá cuando se conecta una segunda base.</p></div>`}</section>`};
+
+function render(){
+  ruta();
+  $('view').innerHTML=V[tab]()+`<datalist id="lugares">${D.catalogos.lugares.map(l=>`<option value="${esc(l)}">`).join('')}</datalist>`;
+  $('np').textContent=D.permisos.filter(p=>p.estado==='activo').length+' activos';$('npe').textContent=Object.keys(D.personas).length;
+  [...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  $('tabs').hidden=tab==='locaciones';$('crumb').textContent=tab==='locaciones'?'Administración':'Locación 3';hh();
+  segInd();
+}
+$('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;location.hash='#/'+b.dataset.t};
+
+$('view').addEventListener('input',e=>{const el=e.target,p=el.dataset.p;if(!p)return;const k=el.dataset.k;
+  let v=k==='bool'?el.checked:k==='num'?(el.value===''?null:Number(el.value)):k==='list'?el.value.split(',').map(s=>s.trim()).filter(Boolean):el.value;
+  if(p==='supervisor_whatsapp')v=v.replace(/\D/g,'');
+  if(/^catalogos\.maniobras\.\d+\.codigo$/.test(p)){const viejo=get(p);v=v.toUpperCase().replace(/[^A-Z_]/g,'_');
+    D.permisos.forEach(x=>x.maniobras=x.maniobras.map(c=>c===viejo?v:c));D.catalogos.capacitaciones.forEach(x=>x.habilita=x.habilita.map(c=>c===viejo?v:c))}
+  if(/^catalogos\.capacitaciones\.\d+\.codigo$/.test(p)){const viejo=get(p);Object.values(D.personas).forEach(x=>(x.capacitaciones||[]).forEach(y=>{if(y.codigo===viejo)y.codigo=v}))}
+  set(p,v);dirty()});
+$('view').addEventListener('change',e=>{if(e.target.dataset.p&&e.target.type!=='text')render()});
+$('view').addEventListener('click',e=>{const t=e.target.closest('[data-tog],[data-del],[data-add],[data-addcap],[data-addturno]');if(!t)return;
+  if(t.dataset.tog){const l=get(t.dataset.tog)||[];const v=t.dataset.v,i=l.indexOf(v);i<0?l.push(v):l.splice(i,1);set(t.dataset.tog,l);
+    const pm=t.dataset.tog.match(/^permisos\.(\d+)\.ejecutantes$/);if(pm){const x=D.permisos[+pm[1]];if(x.ejecutantes.includes(x.vigia))x.vigia=''}}
+  if(t.dataset.del){const ks=t.dataset.del.split('.'),last=ks.pop(),o=ks.reduce((o,k)=>o[k],D);
+    if(Array.isArray(o))o.splice(+last,1);else{delete o[last];
+      if(ks.join('.')==='personas'){delete D.turno.personas[last];D.permisos.forEach(x=>{x.ejecutantes=x.ejecutantes.filter(y=>y!==last);if(x.vigia===last)x.vigia='';if(x.emisor===last)x.emisor=''})}}}
+  if(t.dataset.addcap)(D.personas[t.dataset.addcap].capacitaciones??=[]).push({codigo:D.catalogos.capacitaciones[0]?.codigo||'',fecha:isoD(new Date())});
+  if(t.dataset.addturno){const h=new Date();h.setHours(7,0,0,0);const f=new Date(h-12*36e5);D.turno.personas[t.dataset.addturno]={inicio:isoDT(h),fin_turno_anterior:isoDT(f),dia_diagrama:1,solo:false}}
+  const a=t.dataset.add;
+  if(a==='permiso'){const n=Math.max(0,...D.permisos.map(p=>+((p.numero||'').match(/\d+/)||[0])[0]))+1,d=new Date(),h=new Date(+d+12*36e5);
+    D.permisos.unshift({numero:'PT-'+n,tipo:'',maniobras:[],lugar:'',tarea:'',emisor:'',ejecutantes:[],vigia:'',desde:isoDT(d),hasta:isoDT(h),estado:'borrador'})}
+  if(a==='persona'){let k='nuevo',i=1;while(D.personas[k])k='nuevo_'+(++i);const ids=Object.values(D.personas).map(p=>+p.id||0);
+    D.personas[k]={id:String(Math.max(1000,...ids)+1),nombre:'',dni:'',puesto:D.catalogos.puestos[0]||'',empresa:'',apto_medico_vence:'',capacitaciones:[]}}
+  if(a==='maniobra')D.catalogos.maniobras.push({codigo:'',nombre:'',regla_iogp:'',critica:true,requiere_permiso:true,requiere_vigia:false,claves:[],norma:'',frase:'',no_hacer:'',recaudos:''});
+  if(a==='capacitacion')D.catalogos.capacitaciones.push({codigo:'',nombre:'',habilita:[],vigencia_meses:12});
+  render();dirty()});
+
+$('view').addEventListener('click',e=>{const t=e.target.closest('[data-add],[data-del][data-back]');if(!t)return;const a=t.dataset.add;
+  location.hash=t.dataset.back||(a==='permiso'?'#/permisos/0':a==='persona'?'#/personas/'+Object.keys(D.personas).pop():a==='maniobra'?'#/catalogos/maniobra/'+(mans().length-1):'#/catalogos/capacitacion/'+(D.catalogos.capacitaciones.length-1))});
+
+$('save').onclick=async()=>{
+  const ren={},P={};for(const[k,p]of Object.entries(D.personas)){let nk=k.startsWith('nuevo')&&p.nombre?slug(p.nombre):k,b=nk,i=1;while(P[nk])nk=b+'_'+(++i);P[nk]=p;if(nk!==k)ren[k]=nk}
+  D.personas=P;for(const[o,n]of Object.entries(ren)){if(D.turno.personas[o]){D.turno.personas[n]=D.turno.personas[o];delete D.turno.personas[o]}
+    D.permisos.forEach(x=>{x.ejecutantes=x.ejecutantes.map(y=>y===o?n:y);if(x.vigia===o)x.vigia=n;if(x.emisor===o)x.emisor=n})}
+  const r=await fetch('/api/datos',{method:'PUT',headers:{'content-type':'application/json','x-pin':PIN},body:JSON.stringify(D)});
+  if(r.status===401){localStorage.removeItem('pin');location.reload();return}
+  const j=await r.json();
+  if(j.ok){$('errs').classList.remove('on');$('st').textContent='Guardado · la base ya usa estos datos';$('st').className='ok';$('save').disabled=true;render()}
+  else{$('errl').innerHTML=j.errores.map(x=>'<li>'+esc(x)+'</li>').join('');$('errs').classList.add('on');$('st').textContent=j.errores.length+' ERRORES';$('st').className='err';scrollTo({top:0,behavior:'smooth'})}
+};
+addEventListener('beforeunload',e=>{if(!$('save').disabled)e.preventDefault()});
+if(location.port==='8091'||location.hostname.endsWith('trycloudflare.com'))$('back').hidden=true;
+async function cargar(){const r=await fetch('/api/datos',{headers:{'x-pin':PIN}});const j=await r.json();
+  if(!r.ok){$('lock').hidden=false;$('lockerr').textContent=PIN?(j.errores||[''])[0]:'';$('pin').focus();return}
+  localStorage.setItem('pin',PIN);$('lock').hidden=true;D=j;await cargarReg();render();$('st').textContent='Al día';$('st').className='ok'}
+$('pinok').onclick=()=>{PIN=$('pin').value.trim();cargar()};$('pin').onkeydown=e=>{if(e.key==='Enter')$('pinok').click()};
+cargar();
+const vt=f=>document.startViewTransition?document.startViewTransition(f):f();
+$('thm').onclick=()=>vt(()=>{const l=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=l;localStorage.setItem('tema',l)});
+let segP=null;
+function segInd(){const n=document.getElementById('seg');if(!n){segP=null;return}const b=n.querySelector('[aria-selected=true]'),i=n.querySelector('i'),to={x:b.offsetLeft,w:b.offsetWidth},de=segP||to;
+  i.style.transition='none';i.style.width=de.w+'px';i.style.transform=`translateX(${de.x}px)`;void i.offsetWidth;i.style.transition='';i.style.width=to.w+'px';i.style.transform=`translateX(${to.x}px)`;segP=to}
+function tind(){const b=$('tabs').querySelector('.tab[aria-selected=true]'),i=$('tind');if(!b)return;i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}
+const hh=()=>{document.documentElement.style.setProperty('--hh',document.querySelector('body>header').offsetHeight+'px');tind()};addEventListener('resize',hh);hh();
+const iaSet=on=>{document.body.classList.toggle('ia-off',!on);$('iab').setAttribute('aria-pressed',on)};
+iaSet(innerWidth>1100);$('iab').onclick=()=>{iaSet(document.body.classList.contains('ia-off'));if(!document.body.classList.contains('ia-off'))$('iaq').focus()};
+const IA=[];let iaBusy=false,iaPaso='',iaT=0;
+function iaPensar(q,arch){const corto=!arch&&q.length<14,P=corto?['Pensando']:[...(arch?['Leyendo '+arch.nombre]:[]),'Revisando conversaciones, permisos y turno','Eligiendo herramientas','Armando la respuesta'];let i=0;iaPaso=P[0];
+  clearInterval(iaT);iaT=setInterval(()=>{if(i<P.length-1){iaPaso=P[++i];const n=document.getElementById('iath');if(n)n.textContent=iaPaso}},1400)}
+const IAS=[['Preguntá',['Resumime el turno de hoy','¿Qué maniobra se frenó más?','¿Quién llamó más veces?']],['Pedí un alta',['Agregá el lugar "batería 2"','Creá una maniobra de excavación, crítica y con permiso']]];
+function iaRender(){const m=$('iam');
+  m.innerHTML=IA.length?IA.map((x,i)=>x.a?accHtml(x,i):(x.t==='b'?`<div class="md"${x.w!=null?' id="iaw"':''}>${x.w!=null?'':fmt(x.s)}</div>`:`<p class="${x.t}">${esc(x.s)}</p>`)).join('')+(iaBusy&&iaPaso?`<div class="ia-th" role="status">${SPK}<span id="iath">${esc(iaPaso)}</span></div>`:'')
+   :`<div class="ia-e"><b>Hola. ¿En qué te ayudo hoy?</b>Conozco las conversaciones, los permisos y el turno de esta base.${IAS.map(([t,l])=>`<h4>${t}</h4><div class="ia-s">${l.map(s=>`<button data-ias="${esc(s)}"><span>${esc(s)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`).join('')}</div>`).join('')}<p class="ia-n">También podés adjuntar un archivo. Cada alta la confirmás vos. No autoriza maniobras.</p></div>`;
+  m.scrollTop=m.scrollHeight}
+function fmt(s){if((s.match(/\*\*/g)||[]).length%2)s+='**';let h='',ul=0;for(const l of s.split('\n')){const t=l.trim(),li=/^[-•]\s+/.test(t);if(ul&&!li){h+='</ul>';ul=0}if(!t)continue;const c=esc(t.replace(/^[-•]\s+/,'')).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/<strong><\/strong>/g,'');if(li){if(!ul){h+='<ul>';ul=1}h+=`<li>${c}</li>`}else h+=`<p>${c}</p>`}return h+(ul?'</ul>':'')}
+async function iaEscribir(ms){const P=ms.s.split(/(?<=\s)/),m=$('iam'),paso=matchMedia('(prefers-reduced-motion:reduce)').matches?0:Math.max(16,Math.min(48,3200/P.length));
+  if(paso)for(let i=1;i<=P.length;i++){ms.w=i;if(!P[i-1].trim())continue;const n=document.getElementById('iaw');if(n){n.innerHTML=fmt(P.slice(0,i).join(''));const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let u=null;while(w.nextNode())u=w.currentNode;
+      if(u){const k=u.data.trimEnd().lastIndexOf(' ')+1,f=k?u.splitText(k):u,sp=document.createElement('span');sp.className='iw';f.replaceWith(sp);sp.appendChild(f)}m.scrollTop=m.scrollHeight}await new Promise(r=>setTimeout(r,paso))}
+  delete ms.w}
+async function iaAsk(q){q=q.trim();if(!q&&iaFile)q='Cargá lo que hay en este archivo.';if(!q||iaBusy)return;const arch=iaFile;iaFile=null;iaChip();IA.push({t:'u',s:q+(arch?'\nArchivo: '+arch.nombre:'')});iaBusy=true;iaPensar(q,arch);iaRender();$('iaq').value='';
+  try{const r=await fetch('/api/preguntar',{method:'POST',headers:{'content-type':'application/json','x-pin':PIN},body:JSON.stringify({pregunta:q,archivo:arch})});const j=await r.json();
+    if(!r.ok)throw new Error((j.errores||['No se pudo responder.'])[0]);const ac=(j.acciones||[]).filter(a=>a&&ACC[a.tipo]);if(ac.length)IA.push({t:'st',s:ac.length===1?'Usó 1 herramienta':'Usó '+ac.length+' herramientas'});clearInterval(iaT);iaPaso='';const ms={t:'b',s:String(j.respuesta||''),w:0};IA.push(ms);iaRender();await iaEscribir(ms);ac.forEach(a=>IA.push({a}));$('iamot').textContent='Respondió con '+j.motor}
+  catch(e){IA.push({t:'b e',s:(e.message||'No se pudo responder.')+' Probá de nuevo.'})}
+  iaBusy=false;clearInterval(iaT);iaRender()}
+let iaFile=null;
+const buscaP=n=>pers().find(([k,p])=>(p.nombre||'').toLowerCase()===String(n||'').toLowerCase())?.[0];
+const buscaM=n=>mans().find(m=>[m.nombre,m.codigo].some(x=>(x||'').toLowerCase()===String(n||'').toLowerCase()))?.codigo;
+const cod=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]+/g,'_').replace(/^_|_$/g,'');
+const ACC={
+ crear_persona:{t:'Nueva persona',d:'Da de alta una persona',v:a=>[['Nombre',a.nombre],['ID radio',a.id],['DNI',a.dni],['Puesto',a.puesto],['Empresa',a.empresa]],ok:a=>!!a.nombre,
+  go:a=>{let k='nuevo',i=1;while(D.personas[k])k='nuevo_'+(++i);const ids=Object.values(D.personas).map(p=>+p.id||0);D.personas[k]={id:String(a.id||Math.max(1000,...ids)+1),nombre:a.nombre,dni:String(a.dni||''),puesto:a.puesto||D.catalogos.puestos[0]||'',empresa:a.empresa||'',apto_medico_vence:'',capacitaciones:[]};return'#/personas/'+k}},
+ crear_maniobra:{t:'Nueva maniobra',d:'Agrega una maniobra al catálogo',v:a=>[['Nombre',a.nombre],['Cómo la piden',(a.claves||[]).join(', ')],['Crítica',a.critica?'Sí':'No'],['Pide permiso',a.requiere_permiso?'Sí':'No'],['Pide vigía',a.requiere_vigia?'Sí':'No']],ok:a=>!!a.nombre,
+  go:a=>{mans().push({codigo:cod(a.nombre),nombre:a.nombre,regla_iogp:'',critica:!!a.critica,requiere_permiso:!!a.requiere_permiso,requiere_vigia:!!a.requiere_vigia,claves:(a.claves||[]).map(String),norma:'',frase:'',no_hacer:'',recaudos:''});return'#/catalogos/maniobra/'+(mans().length-1)}},
+ crear_permiso:{t:'Nuevo permiso',d:'Abre un permiso en borrador',v:a=>[['Número',a.numero],['Tipo',a.tipo_permiso],['Lugar',a.lugar],['Tarea',a.tarea],['Maniobras',(a.maniobras||[]).join(', ')],['Ejecutantes',(a.ejecutantes||[]).join(', ')]],ok:a=>!!(a.tarea||a.lugar||a.numero),
+  go:a=>{const n=Math.max(0,...D.permisos.map(p=>+((p.numero||'').match(/\d+/)||[0])[0]))+1,d=new Date(),h=new Date(+d+12*36e5);D.permisos.unshift({numero:a.numero||'PT-'+n,tipo:a.tipo_permiso||'',maniobras:(a.maniobras||[]).map(buscaM).filter(Boolean),lugar:a.lugar||'',tarea:a.tarea||'',emisor:'',ejecutantes:(a.ejecutantes||[]).map(buscaP).filter(Boolean),vigia:'',desde:isoDT(d),hasta:isoDT(h),estado:'borrador'});return'#/permisos/0'}},
+ crear_capacitacion:{t:'Nueva capacitación',d:'Agrega una capacitación',v:a=>[['Nombre',a.nombre],['Código',a.codigo||cod(a.nombre)],['Vigencia',(a.vigencia_meses||12)+' meses'],['Habilita para',(a.habilita||[]).join(', ')]],ok:a=>!!a.nombre,
+  go:a=>{D.catalogos.capacitaciones.push({codigo:a.codigo||cod(a.nombre),nombre:a.nombre,habilita:(a.habilita||[]).map(buscaM).filter(Boolean),vigencia_meses:+a.vigencia_meses||12});return'#/catalogos/capacitacion/'+(D.catalogos.capacitaciones.length-1)}},
+ agregar_lugar:{t:'Nuevo lugar',d:'Suma un lugar de la locación',v:a=>[['Nombre',a.nombre]],ok:a=>!!a.nombre,go:a=>{if(!D.catalogos.lugares.includes(a.nombre))D.catalogos.lugares.push(a.nombre);return'#/catalogos/ajustes'}}};
+const accHtml=(x,i)=>{const d=ACC[x.a.tipo];if(!d)return'';const f=d.v(x.a).filter(r=>r[1]!==undefined&&r[1]!==''&&r[1]!==null);
+  return `<div class="ac ${x.e||''}"><p class="ac-t"><code>${x.a.tipo}</code></p><h4>${d.t}</h4><dl>${f.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${x.e==='ok'?'<p class="ac-s">Aplicado. Falta Guardar.</p>':x.e==='no'?'<p class="ac-s">Descartado</p>':!d.ok(x.a)?'<p class="ac-s">Faltan datos para crearlo.</p>':`<div class="row"><button class="btn save sm" data-acc="${i}">Aplicar</button><button class="btn sm" data-accno="${i}">Descartar</button></div>`}</div>`};
+$('iam').addEventListener('click',e=>{const b=e.target.closest('[data-acc],[data-accno]');if(!b)return;const i=+(b.dataset.acc??b.dataset.accno),x=IA[i];
+  if(b.dataset.acc!=null){const h=ACC[x.a.tipo].go(x.a);x.e='ok';dirty();if(location.hash===h)render();else location.hash=h}else x.e='no';iaRender()});
+$('iaadj').onclick=()=>$('iafile').click();
+$('iafile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>400000){IA.push({t:'b e',s:'El archivo es muy grande. Subí uno de texto de menos de 400 KB.'});iaRender();return}
+  iaFile={nombre:f.name,texto:await f.text()};iaChip()};
+function iaChip(){$('iachip').hidden=!iaFile;$('iachip').innerHTML=iaFile?`<span>${esc(iaFile.nombre)}</span><button type="button" class="btn x sm" aria-label="Quitar el archivo">✕</button>`:''}
+$('iachip').onclick=e=>{if(e.target.closest('button')){iaFile=null;iaChip()}};
+
+$('iaf').onsubmit=e=>{e.preventDefault();iaAsk($('iaq').value)};
+$('iam').onclick=e=>{const b=e.target.closest('[data-ias]');if(b)iaAsk(b.dataset.ias)};
+iaRender();
+addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||'')&&!(e.target&&e.target.isContentEditable)){e.preventDefault();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+
+</script>
+</body>
+</html>

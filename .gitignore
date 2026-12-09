@@ -1,0 +1,17 @@
+backend/target/
+backend/.env
+web/node_modules/
+web/.next/
+whatsapp-bridge/node_modules/
+whatsapp-bridge/auth_info/
+data-prep/raw/
+.DS_Store
+*.log
+*.key
+respaldo-*.tgz
+base/target/
+demo-radio/.env
+demo-radio/models/
+demo-radio/.puerto
+__pycache__/
+base/registro*.jsonl

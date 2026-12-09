@@ -1,0 +1,4 @@
+tipo_doc,id,oc_id,pozo,fecha,horas_operativas,horas_standby,cantidad,unidad,tarifa_unitaria_usd,monto_usd,firma_contratista,firma_comitente
+parte_diario,PD-409,OC-9041,LCav-12,2026-06-23,10,0,,,,4500,J. Morales,Ing. R. Gómez
+remito,REM-995,OC-9041,LCav-12,2026-06-23,,,75,tn,165,,,
+parte_diario,PD-410,OC-9042,LACh-856,2026-07-22,0,4,,,,1280,Capataz,
